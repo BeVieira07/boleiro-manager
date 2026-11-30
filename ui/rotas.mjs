@@ -1,6 +1,6 @@
 /* ================= endereço de cada tela (#476) =================
    Rotas com # (o GitHub Pages serve sempre o index.html): #/menu, #/inicio, #/ligas, #/config fora do jogo;
-   #/jogo/<save>/<tela> no solo e #/liga/<id>/<tela> na liga online. render() grava a rota da tela desenhada; o Voltar e o
+   #/jogo/<tela> no solo e #/liga/<tela> na liga online (sem o código do save, #478: o F5 abre o jogo mais recente). render() grava a rota da tela desenhada; o Voltar e o
    Avançar do navegador (popstate) e o F5 (iniciar) seguem a rota. O jogo ao vivo não tem rota: Voltar no meio dele não faz nada. */
 import { S } from '../core/estado.mjs';
 import { ui } from './estado.mjs';
@@ -18,9 +18,9 @@ const ehRota = h => !h || h === '#' || h.startsWith('#/');
 export function rotaAtual() {
   if (SEM_ROTA.has(ui.view)) return null;
   if (!S) return ui.view === 'landing' ? '#/' : `#/${ui.view}`;
-  return ui.liga ? `#/liga/${ui.liga.id}/${ui.view}` : `#/jogo/${S.saveId}/${ui.view}`;
+  return `#/${ui.liga ? 'liga' : 'jogo'}/${ui.view}`;
 }
-/** Partes da rota: ['jogo', id, tela], ['liga', id, tela], ['menu'] ou [''] (landing). */
+/** Partes da rota: ['jogo', tela], ['liga', tela], ['menu'] ou [''] (landing). */
 export const partesDaRota = (hash = navegador() ? location.hash : '') => hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
 
 /** Chamada no fim de render(): uma tela nova vira uma entrada no histórico; redesenhar a mesma tela não. */
@@ -40,14 +40,15 @@ export function seguirRota() {
   try { irPara(partesDaRota()) } finally { seguindo = false }
   return true;
 }
-function irPara([tipo, id, tela]) {
+function irPara([tipo, tela]) {
   if (ui.view === 'aovivo') { history.pushState(null, '', ultima || '#/'); return } // o jogo ao vivo continua
   if (S) {
-    const mesmoJogo = ui.liga ? tipo === 'liga' && id === ui.liga.id : tipo === 'jogo' && id === S.saveId;
+    const mesmoJogo = tipo === (ui.liga ? 'liga' : 'jogo');
     if (mesmoJogo && tela) { if (tela !== ui.view) go(tela); return }
     voltarMenu(); // outro destino: sai do jogo, salvando
   }
-  if (tipo === 'jogo' && id && indiceSaves().list.some(x => x.id === id)) { abrirSave(id); if (tela && S) go(tela); return }
+  const recente = tipo === 'jogo' && indiceSaves().list.reduce((a, x) => !a || (Date.parse(x.data) || 0) > (Date.parse(a.data) || 0) ? x : a, null);
+  if (recente) { abrirSave(recente.id); if (tela && S) go(tela); return } // o mesmo do Continuar (só os saves deste navegador)
   if (tipo === 'liga') { go('ligas'); return } // entrar na liga pede login e o servidor: começa pela lista
   go(FORA.includes(tipo) ? tipo : tipo === '' ? 'landing' : 'menu');
 }
