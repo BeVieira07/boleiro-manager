@@ -23,11 +23,11 @@ test('trocar de tela muda o endereço e o Voltar do navegador volta à tela ante
     j.run('zerarRotas()');
     j.run(`newGame('${clubeDaSerie(j)}')`);
     const id = j.run('S.saveId');
-    assert.equal(location.hash, `#/jogo/${id}/clube`);
+    assert.equal(location.hash, `#/jogo/clube`);
     j.acao('go|elenco');
-    assert.equal(location.hash, `#/jogo/${id}/elenco`);
+    assert.equal(location.hash, `#/jogo/elenco`);
     j.acao('go|mercado');
-    assert.equal(location.hash, `#/jogo/${id}/mercado`);
+    assert.equal(location.hash, `#/jogo/mercado`);
     j.run('render()'); // redesenhar a mesma tela não cria entrada nova
     const n = nav.posicao();
     j.run('render()');
@@ -53,24 +53,24 @@ test('voltar até o menu sai do jogo salvando; F5 numa rota abre o save na tela 
     assert.equal(j.run('S'), null);
     assert.equal(j.run('ui.view'), 'menu');
     // F5 com o endereço de uma tela do jogo
-    location.hash = `#/jogo/${id}/financas`;
+    location.hash = `#/jogo/financas`;
     j.run('zerarRotas(); iniciar()');
     assert.equal(j.run('S.saveId'), id);
     assert.equal(j.run('S.round'), 1, 'o save foi aberto com a rodada jogada');
     assert.equal(j.run('ui.view'), 'financas');
-    assert.equal(location.hash, `#/jogo/${id}/financas`);
+    assert.equal(location.hash, `#/jogo/financas`);
   } finally { semNavegador() }
 });
 
-test('rota de save que não existe cai no menu; rota de liga cai na lista de ligas; o jogo ao vivo não tem rota', () => {
+test('sem jogo salvo, rota do jogo cai no menu; rota de liga cai na lista de ligas; o jogo ao vivo não tem rota', () => {
   navegadorFalso();
   try {
     const j = carregarJogo({ boot: true });
-    location.hash = '#/jogo/nao-existe/elenco';
+    location.hash = '#/jogo/elenco';
     j.run('zerarRotas(); iniciar()');
     assert.equal(j.run('S'), null);
     assert.equal(j.run('ui.view'), 'menu');
-    location.hash = '#/liga/abc/clube';
+    location.hash = '#/liga/clube';
     j.run('zerarRotas(); iniciar()');
     assert.equal(j.run('ui.view'), 'ligas');
     j.run(`newGame('${clubeDaSerie(j)}')`);
