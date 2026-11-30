@@ -30,6 +30,7 @@ import { crest, detalhePenaltis, newSeason, seasonEnd } from './partida/partida.
 import { vMenu } from './inicio/saves.mjs';
 import { vLanding } from './inicio/landing.mjs';
 import { vTecnico } from './clube/tecnico.mjs';
+import { gravarRota } from './rotas.mjs';
 
 /* ================= telas ================= */
 // #65: ao trocar de tela, o foco vai para o conteúdo (teclado e leitor de tela começam pelo título)
@@ -89,6 +90,7 @@ export function render(){
     window.scrollTo(pag[0],pag[1]);
   }
   telaDesenhada=ui.view;
+  gravarRota(); // #476
   if(chave&&at.isConnected===false){
     const n=document.querySelector(`[${chave[0]}="${(globalThis.CSS&&CSS.escape?CSS.escape(chave[1]):chave[1])}"]`);
     if(n?.focus){n.focus({preventScroll:true});if(selecao&&typeof n.selectionStart==='number')n.setSelectionRange(...selecao)}
