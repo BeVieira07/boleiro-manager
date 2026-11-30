@@ -107,7 +107,8 @@ export function novoJogo({ pais = BRASIL, serie = '', id = '' } = {}) {
 /* ---------- tela inicial (#104, maquete do front): continuar, começar algo novo e jogos salvos ---------- */
 export function vMenu(){
   const idx=indiceSaves(),eu=usuarioAtual(),online=onlineConfigurado();
-  const clube=id=>(getData().clubs||[]).find(c=>c.id===id);
+  // #480: clube europeu (id e<n>) não está nos dados brasileiros; o escudo dele fica em img/escudos/eu-<n>.png
+  const clube=(id,nome='')=>(getData().clubs||[]).find(c=>c.id===id)||(/^e\d+$/.test(id||'')?{name:nome,logo:`img/escudos/eu-${id.slice(1)}.png`}:null);
   const quando=d=>{try{return new Date(d).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}catch(e){return ''}};
   // #31: logado, junta os saves da nuvem; quando há os dois, diz qual é o mais recente
   const nv=savesNuvem(),naNuvem=id=>(nv||[]).find(n=>n.id===id),t=d=>Date.parse(d)||0;
@@ -124,13 +125,13 @@ export function vMenu(){
   const dataSave = x => Math.max(t(x.data), t(naNuvem(x.id)?.atualizado_em));
   const todos = [...idx.list, ...soNuvem].sort((a, b) => dataSave(b) - dataSave(a));
   const cur = todos[0];
-  const clubeAtual = cur && clube(cur.clubId);
+  const clubeAtual = cur && clube(cur.clubId,cur.clube);
   const destaque = cur ? `<div class="continuar">
     <button type="button" class="menu-acao continuar-btn" data-acao="abrirMaisNovo|${esc(cur.id)}">Continuar</button>
     <div class="continuar-clube">${clubeAtual ? crest(clubeAtual, 'm') : ''}<div><b>${esc(cur.clube)}</b>${serie(cur)}
     <span class="muted">Rodada ${cur.round} de ${cur.total}${cur.posicao ? ` · ${cur.posicao}º lugar` : ''} · ${quando(dataSave(cur))}</span>${nuvem(cur,cur.soNaNuvem)}</div></div></div>` : '';
-  const linha=x=>{const c=clube(x.clubId);
-    return `<li class="save-linha">${c?crest(c,'m'):''}<div class="save-clube"><b>${esc(x.clube)}</b>${serie(x)}${x.tecnicos?`<br><span class="muted">${x.tecnicos.map(esc).join(', ')}</span>`:''}<br>${nuvem(x,x.soNaNuvem)}</div>
+  const linha=x=>{const c=clube(x.clubId,x.clube);
+    return `<li class="save-linha"><div class="save-clube">${c?crest(c,'m'):''}<div><b>${esc(x.clube)}</b>${serie(x)}${x.tecnicos?`<br><span class="muted">${x.tecnicos.map(esc).join(', ')}</span>`:''}<br>${nuvem(x,x.soNaNuvem)}</div></div>
     <dl class="save-dados"><div><dt>Temporada</dt><dd>${x.season}</dd></div><div><dt>Rodada</dt><dd>${x.round} / ${x.total}</dd></div><div><dt>Último acesso</dt><dd>${quando(x.data)}</dd></div></dl>
     <div class="save-acoes"><button class="btn" data-acao="abrirMaisNovo|${esc(x.id)}">Abrir</button><button class="btn fantasma icone-so perigo-texto" data-acao="excluirSave|${esc(x.id)}" aria-label="Excluir o jogo salvo do ${esc(x.clube)}" title="Excluir">${icone('lixo',{tam:18})}</button></div></li>`};
   return `<div class="inicio">

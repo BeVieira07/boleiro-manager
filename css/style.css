@@ -791,7 +791,7 @@ body.em-jogo .avisos{bottom:24px}
 .saves{list-style:none;margin:0;padding:0;background:var(--painel);border:1px solid var(--linha);border-radius:var(--r-lg);overflow:hidden}
 .save-linha{display:flex;align-items:center;gap:var(--e4);padding:14px 18px;flex-wrap:wrap}
 .save-linha+.save-linha{border-top:1px solid var(--linha2)}
-.save-clube{flex:1 1 180px;min-width:0;line-height:1.45}
+.save-clube{flex:1 1 180px;min-width:0;line-height:1.45;display:flex;align-items:center;gap:var(--e3)} /* #480: o escudo fica dentro da coluna do clube */
 .save-dados{display:flex;gap:28px;flex-wrap:wrap;flex:2 1 320px;margin:0;font-variant-numeric:tabular-nums}
 .save-dados div{display:flex;flex-direction:column;gap:2px}
 .save-dados dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
