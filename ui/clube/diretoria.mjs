@@ -17,8 +17,10 @@ export function vCarreira() {
   const t = tec(), antigo = esc(clubDo(t).name);
   if (!t.demitido) return `<section class="card"><p>Você é o técnico do ${antigo}.</p></section>`;
   const ids = t.propostasClube || [], n = ids.length;
-  const linha = id => { const { c, pos, meta } = detalheProposta(id);
-    return `<li class="proposta-clube">${crest(c, 'm')}<div class="cresce"><b>${esc(c.name)}</b> <span class="muted">· ${DIVS[divOf(c)]} · ${pos}º lugar</span><br><span class="texto2">Meta da diretoria: ${esc(meta.texto)}</span></div>
+  const linha = id => { const d = detalheProposta(id); if (!d) return ''; const { c, pos, meta } = d;
+    const info = d.fora ? `${esc(d.liga)} · ${esc(d.pais)}` : `${DIVS[divOf(c)]} · ${pos}º lugar`;
+    const texto = d.fora ? `Proposta de fora: a carreira muda de país e começa a próxima temporada lá.` : `Meta da diretoria: ${esc(meta.texto)}`;
+    return `<li class="proposta-clube">${crest(c, 'm')}<div class="cresce"><b>${esc(c.name)}</b> <span class="muted">· ${info}</span><br><span class="texto2">${texto}</span></div>
       <button class="btn" data-acao="escolherClubeNovo|${esc(id)}" aria-label="Assumir o ${esc(c.name)}">Assumir</button></li>` };
   return `<section class="card"><h2>${t.saida === 'pediu' ? `Você deixou o ${antigo}` : `Você foi demitido do ${antigo}`}</h2>
     <p class="muted">${t.recusouClubes ? 'Aguardando a rodada para receber novas propostas.' : n ? 'Escolha onde continuar a carreira ou avance para avaliar novas propostas.' : 'Nenhum clube disponível nesta rodada.'}</p>
@@ -35,6 +37,7 @@ export function recusarClubesUI() {
 export async function escolherClubeNovo(id) {
   if (ui.liga) { await mercadoLiga({ tipo: 'escolherClube', clubeId: id }); if (!tec().demitido) go('clube'); return }
   const r = escolherClube(id); if (r.erro) { avisar(r.erro, 'erro'); return }
+  if (r.novoPais) Object.assign(ui, { vDiv: null, lastRound: null, jogosRound: null, compSel: {}, compRodada: null, mf: { ...ui.mf, liga: '', club: '' } }); // #482: o jogo é outro
   save(); go('clube'); avisar(r.msg, 'ok');
 }
 export function pedirDemissaoUI() {

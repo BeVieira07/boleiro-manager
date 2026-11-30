@@ -16,8 +16,9 @@
      do clube mais fraco da série mais baixa. */
 import { garantirBase } from './base.mjs';
 import { CONF_INICIO, definirMeta, metaDe } from './diretoria.mjs';
-import { DIVS, S, addNewsTodos, clubById, clubDo, divOf, divisions, table, tec, tecDoClube, tecnicos, zonasDaDivisao } from './estado.mjs';
-import { regraLiga } from './campeonatos.mjs';
+import { DIVS, S, addNewsTodos, clubById, clubDo, criarJogo, divOf, divisions, table, tec, tecDoClube, tecnicos, zonasDaDivisao } from './estado.mjs';
+import { CAMPEONATOS, regraLiga } from './campeonatos.mjs';
+import { baseEuropa, clubeEuropeu, clubesEuropa, nomeLigaEuropa } from './europa.mjs';
 import { promovidoNoPlayoff } from './playoffs.mjs';
 import { autoXI } from './motor.mjs';
 import { clamp, rnd } from './utils.mjs';
@@ -129,11 +130,41 @@ export function gerarPropostas(t, rep = reputacao(t)) {
   }
   return escolhidos.sort((a, b) => idx(a) - idx(b) || b.strength - a.strength).map(c => c.id); // a melhor primeiro
 }
+/* ---------- propostas de outro país (#482) ----------
+   Só no jogo solo (um técnico, 'local': a liga online e o jogo de vários técnicos não trocam de país) e com a base europeia
+   carregada. Reputação a partir de Consagrado (REP_FORA): 1 proposta (2 a partir de 90) de clubes das ligas jogáveis de outro
+   país, com força até a do clube deixado mais (rep - REP_FORA) / 6. Aceitar recomeça o jogo no país do clube, na temporada
+   seguinte: o resto da temporada atual fica para trás e o país antigo sai do jogo (a Europa segue como mercado). */
+export const REP_FORA = 70;
+const soloLocal = () => tecnicos().length === 1 && tecnicos()[0].id === 'local';
+export const propostaDeFora = id => !clubById(id) && /^e\d+$/.test(id);
+export function propostasDeFora(t, rep = reputacao(t)) {
+  if (!soloLocal() || rep < REP_FORA) return [];
+  const teto = clubDo(t).strength + (rep - REP_FORA) / 6;
+  const pool = clubesEuropa().filter(c => c.pais !== S.pais && Object.hasOwn(CAMPEONATOS[c.pais] || {}, c.liga) && c.strength <= teto)
+    .sort((a, b) => b.strength - a.strength).slice(0, 12); // os mais fortes que cabem no teto
+  const escolhidos = [];
+  for (let n = rep >= 90 ? 2 : 1; n > 0 && pool.length; n--) escolhidos.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0].id);
+  return escolhidos;
+}
+const todasPropostas = (t, rep) => [...gerarPropostas(t, rep), ...propostasDeFora(t, rep)];
+/** Assume um clube de outro país: monta o jogo novo do país dele e leva o técnico (nome, carreira, histórico). */
+function trocarDePais(t, c) {
+  const velho = S, base = baseEuropa(), pais = c.pais, antigo = clubDo(t).name;
+  criarJogo(c.id, base, { pais });
+  const nt = tec();
+  Object.assign(nt, { nome: t.nome, carreira: t.carreira, historico: t.historico, news: [...nt.news, ...t.news].slice(0, 40) });
+  Object.assign(S, { saveId: velho.saveId, season: velho.season + 1 });
+  abrirPassagem(nt);
+  definirMeta(nt);
+  addNewsTodos(`✈️ ${nt.nome} deixou o ${antigo} e assumiu o ${c.name} (${nomeLigaEuropa(c.liga)}, ${pais}). Meta: ${nt.meta.texto}.`);
+  return { ok: true, msg: `Você é o novo técnico do ${c.name}. A carreira continua: ${pais}, temporada ${S.season}.`, clube: c.id, novoPais: pais };
+}
 /** O técnico deixa o clube (demitido pela diretoria ou a pedido) e recebe as propostas. */
 export function sairDoClube(t, motivo) {
   if (t.demitido) return;
   fecharPassagem(t, motivo);
-  t.saida = motivo; t.demitido = true; t.propostasClube = gerarPropostas(t, reputacao(t, motivo));
+  t.saida = motivo; t.demitido = true; t.propostasClube = todasPropostas(t, reputacao(t, motivo));
   t.pronto = false;
   S.propostas = (S.propostas || []).filter(p => p.de !== t.id && p.para !== t.id); // propostas entre técnicos (#36) deixam de valer
   const c = clubDo(t);
@@ -156,13 +187,18 @@ export function recusarClubes(t = tec()) {
 
 export function renovarPropostasDeClubes() {
   for (const t of tecnicos().filter(t => t.demitido && t.recusouClubes)) {
-    t.propostasClube = gerarPropostas(t);
+    t.propostasClube = todasPropostas(t, reputacao(t));
     delete t.recusouClubes;
   }
 }
 /** Regra: o técnico (padrão: o da vez) assume um dos clubes que fizeram proposta. Devolve {erro} ou {ok, msg, clube}. */
 export function escolherClube(clubeId, t = tec()) {
   if (!t.demitido) return { erro: 'Você já tem clube.' };
+  if (propostaDeFora(clubeId)) {
+    const c = clubeEuropeu(clubeId);
+    if (!c || !soloLocal() || !(t.propostasClube || []).includes(clubeId)) return { erro: 'Essa proposta não está disponível agora.' };
+    return trocarDePais(t, c);
+  }
   const c = clubById(clubeId);
   if (!c || !(t.propostasClube || []).includes(clubeId)) return { erro: 'Esse clube não fez proposta.' };
   if (tecnicos().some(o => o.clubId === c.id)) return { erro: `${c.name} já tem vínculo com um técnico. Escolha outra proposta.` };
@@ -177,7 +213,10 @@ export function escolherClube(clubeId, t = tec()) {
   return { ok: true, msg: `Você é o novo técnico do ${c.name}.`, clube: c.id };
 }
 /** O que a tela mostra de cada proposta. */
-export const detalheProposta = id => { const c = clubById(id); return { c, pos: posNaTabela(c), meta: metaDe(c) } };
+export const detalheProposta = id => {
+  if (propostaDeFora(id)) { const c = clubeEuropeu(id); return c && { c, fora: true, liga: nomeLigaEuropa(c.liga), pais: c.pais } } // null: a base europeia ainda não carregou
+  const c = clubById(id); return { c, pos: posNaTabela(c), meta: metaDe(c) };
+};
 /** Fim de temporada: guarda a campanha na carreira e nas últimas dez temporadas para a reputação. */
 export function registrarTemporada(t, pos) {
   const c = clubDo(t), temporada = { s: S.season, div: divOf(c), pos, alvo: t.meta ? t.meta.alvo : pos };
