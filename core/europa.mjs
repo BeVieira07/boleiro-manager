@@ -16,6 +16,7 @@ let BASE = null, REG = { para: null, clubes: {} };
 /** Recebe DADOS_EUROPA (ou null, para desligar). A próxima montagem do índice (reindex) monta os clubes. */
 export function definirBaseEuropa(dados) { BASE = dados; REG = { para: null, clubes: {} } }
 export const europaCarregada = () => !!BASE;
+export const baseEuropa = () => BASE; // #482: a carreira que troca de país monta o jogo novo com ela
 export const ehEuropaDoMercado = c => !!c?.pais && !c.division;
 /** As ligas europeias: [{id, nome, pais, divisao}]. */
 export const ligasEuropa = () => (BASE ? BASE.ligas : []);
