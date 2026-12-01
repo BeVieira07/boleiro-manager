@@ -1,3 +1,4 @@
+import { checarRevelacoes } from './base.mjs';
 import { jogarContinentais } from './continental.mjs';
 import { concluirCopa, jogarCopa } from './copa.mjs';
 import { renovarPropostasDeClubes } from './carreira.mjs';
@@ -204,6 +205,7 @@ export function noticiarPenaltisDaLiga(g, rodada) {
 
 function concluirRodada(games){
   processLoans();
+  checarRevelacoes(); // #497
   for(const t of tecnicos().filter(t=>!t.demitido)){
     const uc=clubDo(t), jogo=games.find(g=>g.h===uc.id||g.a===uc.id);
     if(jogaNoBrasil()||S.round<=rodadasDaDivisao(divOf(uc))||jogo)atualizarConfianca(t,jogo);
