@@ -40,6 +40,7 @@ export function wageBill(c){
   let w=0;
   for(const p of c.players){const l=loanOf(p.id);w+=l&&l.to===c.id?p.wage*parte(l,false):p.wage}
   for(const l of loansOut(c))if(P[l.pid])w+=P[l.pid].wage*parte(l,true);
+  for(const p of c.base||[])if(p.salarioPro)w+=p.salarioPro; // #499: jovem da base com contrato profissional
   return w;
 }
 /* #142: só jogador da lista de empréstimo (p.emprestar). A IA põe na lista as sobras jovens (#103); o técnico põe os

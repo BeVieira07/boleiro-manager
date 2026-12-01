@@ -111,6 +111,7 @@ export function virarBase() {
     if (manut > 0) addFin(`Manutenção da base (nível ${nivelBase(c)})`, -manut, c); // #490
     for (const p of c.base || []) {
       p.age++; p.ovr = Math.min(tetoOvr(p), p.ovr + treinar(p, c, ri(a, b))); refreshEconomics(p); estreitar(p, c);
+      if (p.age === IDADE_PROFISSIONAL && !p.salarioPro && !p.pedido) pedirContrato(p, c); // #499
       if (p.age > BASE_IDADE_MAX) addNews(`🚪 ${p.name} passou da idade da base e foi dispensado.`, c.id); else fica.push(p);
     }
     c.base = fica; gerarBase(c);
@@ -196,6 +197,38 @@ export function propostasPelaBase(t, uc, marca = '') {
 /** O jogador de uma proposta: da base (proposta da #498) ou do elenco. */
 export const jogadorDaOferta = (o, t = tec()) => o.base ? (clubById(t.clubId)?.base || []).find(p => p.id === o.pid) : P[o.pid];
 
+/* ---------- primeiro contrato profissional (#499) ----------
+   Na virada em que faz IDADE_PROFISSIONAL anos, o jovem da base pede o primeiro contrato (p.pedido = {salario, ate}); o mais
+   promissor pede mais. O técnico tem até a rodada PRAZO_PEDIDO da temporada nova para assinar (assinarContratoBase): assinado,
+   p.salarioPro entra na folha (wageBill) enquanto ele estiver na base. Sem assinar no prazo, ele sai de graça para um clube
+   da IA (escolhido por sorteio fixo pelo id, sem gastar o da rodada). */
+export const IDADE_PROFISSIONAL = 18, PRAZO_PEDIDO = 10;
+function pedirContrato(p, c) {
+  const n = estrelasPot(p), salario = Math.round(Math.max(0.005, p.wage) * (n >= 5 ? 2 : n >= 4 ? 1.5 : 1) * 1000) / 1000;
+  p.pedido = { salario, ate: { s: S.season + 1, r: PRAZO_PEDIDO } };
+  addNews(`✍️ ${p.name}, da base, fez ${p.age} anos e pede o primeiro contrato profissional (${money(salario)} por rodada). Assine até a rodada ${PRAZO_PEDIDO}.`, c.id);
+}
+/** Regra: assina o primeiro contrato profissional pedido por um jovem da base. Devolve {erro} ou {ok, msg}. */
+export function assinarContratoBase(id) {
+  const p = daBase(id); if (!p) return NAO;
+  if (!p.pedido) return { erro: `${p.name} não está pedindo contrato.` };
+  p.salarioPro = p.pedido.salario; p.contrato = CONTRATO_NOVO; delete p.pedido;
+  addNews(`✍️ ${p.name} assinou o primeiro contrato profissional (${money(p.salarioPro)} por rodada).`);
+  return { ok: true, msg: `${p.name} agora é profissional. O salário entra na folha.` };
+}
+const venceu = a => S.season > a.s || (S.season === a.s && S.round >= a.r);
+/** A cada rodada: quem pediu contrato e não foi atendido no prazo sai de graça. */
+export function checarPedidosBase() {
+  for (const c of S.clubs) for (const p of [...(c.base || [])]) {
+    if (!p.pedido || !venceu(p.pedido.ate)) continue;
+    const vagas = S.clubs.filter(x => !ehHumano(x) && x.players.length < ELENCO_MAX); if (!vagas.length) continue;
+    const b = vagas[hashStr(p.id + '|sai|' + S.season) % vagas.length];
+    c.base = c.base.filter(x => x !== p); delete p.pedido; delete p.faixa; p.formadoEm = c.id;
+    p.number = numeroLivre(b, p); b.players.push(p); p.clubId = b.id; P[p.id] = p; refreshEconomics(p);
+    addNews(`🚪 ${p.name} não recebeu o contrato profissional e saiu de graça da base para o ${b.name}.`, c.id);
+  }
+}
+
 const daBase = id => (userClub().base || []).find(p => p.id === id);
 const NAO = { erro: 'Jogador da base não encontrado.' };
 
@@ -231,7 +264,7 @@ function treinar(p, c, d) {
 export function promoverDaBase(id) {
   const uc = userClub(), p = daBase(id); if (!p) return NAO;
   if (uc.players.length >= ELENCO_MAX) return { erro: `Seu elenco já tem ${ELENCO_MAX} jogadores. Venda alguém antes.` };
-  uc.base = uc.base.filter(x => x !== p); delete p.faixa; p.formadoEm = uc.id; p.number = numeroLivre(uc, p); uc.players.push(p); P[p.id] = p; // #496
+  uc.base = uc.base.filter(x => x !== p); delete p.faixa; delete p.pedido; p.formadoEm = uc.id; p.number = numeroLivre(uc, p); uc.players.push(p); P[p.id] = p; // #496
   addNews(`⬆️ ${p.name} (${POSD[p.pd].nome}, ${p.age} anos) foi promovido da base.`);
   return { ok: true, msg: `${p.name} agora faz parte do elenco principal.` };
 }
