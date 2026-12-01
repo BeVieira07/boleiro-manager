@@ -11,7 +11,7 @@ import { esc, money } from '../../core/utils.mjs';
 import { energiaBarra, ovrChip } from '../componentes.mjs';
 import { loanBtn, loanTag, vLoans } from './emprestimos.mjs';
 import { avisar, confirmar } from '../avisos.mjs';
-import { potTag } from './base.mjs';
+import { criaTag, potTag } from './base.mjs';
 import { save, ui } from '../estado.mjs';
 import { botaoProposta, mercadoLiga } from '../liga/ligajogo.mjs';
 import { tendenciaTag } from './forma.mjs';
@@ -24,7 +24,7 @@ import { render } from '../telas.mjs';
 function status(p, tit) {
   const u = unavailable(p);
   if (u) return `<span class="st erro">${icone('lesao', { tam: 12 })}${esc(u[0].toUpperCase() + u.slice(1))}</span>`;
-  return `<span class="st ${tit ? 'ok' : ''}">${tit ? 'Titular' : 'Reserva'}</span>`;
+  return `<span class="st ${tit ? 'ok' : ''}">${tit ? 'Titular' : 'Reserva'}</span>${criaTag(p)}`;
 }
 
 function amarelos(p) {
