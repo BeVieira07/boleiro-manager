@@ -161,13 +161,13 @@ test('telas: base em aba própria com resumo, atributos, promoção e venda no m
   assert.match(j.run('lateral()'), /data-acao="go\|base" aria-current="page">Base/);
   assert.match(h, /<h1>Base<\/h1>/);
   assert.match(h, /Jovens na base[\s\S]*stat-valor">4<\/span><span class="stat-unid">de 12/);
-  assert.match(h, /Vagas na base[\s\S]*stat-valor">8<\/span>/);
-  assert.match(h, new RegExp(`Chegada de jovens[\\s\\S]*stat-valor">${j.run('S.season+1')}<\\/span>[\\s\\S]*No início da temporada`));
+  assert.match(h, /Elenco principal[\s\S]*stat-valor">28<\/span><span class="stat-unid">de 32/);
+  assert.ok(h.includes(`novos jovens em ${j.run('S.season+1')}`));
   assert.match(h, /class="pos [GDMA]"/);
-  assert.match(h, /<dt>Idade<\/dt><dd>\d+ anos<\/dd>/);
-  assert.match(h, /<dt>Overall<\/dt><dd><span class="ovr /);
+  assert.match(h, /\d+ anos · (Pode ficar até \d+|Sai da base na virada)/);
+  assert.match(h, /Overall<\/span><span class="ovr /);
   assert.match(h, /Potencial: 5 de 5 estrelas/);
-  assert.ok(h.includes(`<dt>Valor de mercado</dt><dd>${j.run('money(userClub().base[0].value)')}</dd>`));
+  assert.ok(h.includes(` · ${j.run('money(userClub().base[0].value)')}</p>`));
   assert.ok(h.includes(`aria-label="Promover ${j.run('esc(userClub().base[0].name)')} ao elenco"`));
   assert.equal((h.match(/data-acao="promoverBase\|/g) || []).length, 4);
   assert.equal((h.match(/data-acao="venderBase\|/g) || []).length, 4);
@@ -178,7 +178,7 @@ test('telas: base em aba própria com resumo, atributos, promoção e venda no m
   j.acao(`venderBase|${j.run('userClub().base[0].id')}`);
   assert.equal(j.run('userClub().base.length'), 2);
   assert.ok(j.alertas.some(a => /metade do valor de mercado/.test(a)));
-  assert.match(j.html(), /Vagas na base[\s\S]*stat-valor">10<\/span>/);
+  assert.match(j.html(), /Jovens na base[\s\S]*stat-valor">2<\/span>/);
   j.run('userClub().base=[];render()');
   assert.ok(j.html().includes(`Nenhum jovem na base agora. Novos jovens chegam no início da temporada ${j.run('S.season+1')}.`));
   assert.doesNotMatch(j.html(), /data-acao="(?:promover|vender)Base\|/);
