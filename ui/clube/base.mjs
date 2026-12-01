@@ -1,13 +1,15 @@
 /* ================= categorias de base e potencial na tela (#50) ================= */
-import { BASE_IDADE_MAX, BASE_MAX, estrelasPot, promoverDaBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, estrelasPot, promoverDaBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
 import { S, userClub } from '../../core/estado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { confirmar } from '../avisos.mjs';
-import { ovrChip, stat } from '../componentes.mjs';
+import { chip, ovrChip, stat } from '../componentes.mjs';
 import { ui } from '../estado.mjs';
 import { mercadoLiga } from '../liga/ligajogo.mjs';
 import { feito } from './mercado.mjs';
+import { chipsGrupo, filtrar } from './jogadores.mjs';
 import { posTag } from './posicoes.mjs';
+import { render } from '../telas.mjs';
 
 /** Potencial como faixa de 1 a 5 estrelas (o número não aparece). */
 export function potTag(p) {
@@ -15,40 +17,60 @@ export function potTag(p) {
   return `<span class="estrelas" aria-hidden="true">${'★'.repeat(n)}<span class="apagada">${'★'.repeat(5 - n)}</span></span><span class="sr">Potencial: ${n} de 5 estrelas</span>`;
 }
 
-function jovem(p) {
-  const nome = esc(p.name), id = esc(p.id);
-  return `<li class="base-jovem">
-    <div class="base-jogador">${posTag(p)} <b>${nome}</b></div>
-    <dl class="base-dados">
-      <div><dt>Idade</dt><dd>${p.age} anos</dd></div>
-      <div><dt>Overall</dt><dd>${ovrChip(p.ovr)}</dd></div>
-      <div><dt>Potencial</dt><dd>${potTag(p)}</dd></div>
-      <div><dt>Valor de mercado</dt><dd>${money(p.value)}</dd></div>
-    </dl>
+// selos do cartão: joia (5 estrelas), promissor (4) e último ano (dispensado na virada)
+function selos(p) {
+  const n = estrelasPot(p), L = [];
+  if (n === 5) L.push('<span class="tag aviso">Joia</span>');
+  else if (n === 4) L.push('<span class="tag ok">Promissor</span>');
+  if (p.age >= BASE_IDADE_MAX) L.push('<span class="tag erro">Último ano</span>');
+  return L.join('');
+}
+const permanencia = p => p.age >= BASE_IDADE_MAX ? 'Sai da base na virada' : `Pode ficar até ${S.season + BASE_IDADE_MAX - p.age}`;
+
+function jovem(p, cheio) {
+  const nome = esc(p.name), id = esc(p.id), n = estrelasPot(p);
+  return `<li class="base-card${n === 5 ? ' joia' : ''}">
+    <div class="base-card-topo">${posTag(p)} <b>${nome}</b><span class="base-selos">${selos(p)}</span></div>
+    <div class="base-card-meio">
+      <div class="base-ovr"><span class="muted">Overall</span>${ovrChip(p.ovr)}</div>
+      <div class="base-pot"><span class="muted">Potencial</span>${potTag(p)}</div>
+    </div>
+    <p class="base-card-info muted">${p.age} anos · ${permanencia(p)} · ${money(p.value)}</p>
     <div class="acoes">
-      <button type="button" class="btn sm" data-acao="promoverBase|${id}" aria-label="Promover ${nome} ao elenco">Promover</button>
+      <button type="button" class="btn sm" data-acao="promoverBase|${id}" aria-label="Promover ${nome} ao elenco"${cheio ? ` disabled title="Elenco principal cheio (${ELENCO_MAX})"` : ''}>Promover</button>
       <button type="button" class="btn sec sm" data-acao="venderBase|${id}" aria-label="Vender ${nome}">Vender</button>
     </div>
   </li>`;
 }
 
+const ORDENS = [['pot', 'Potencial'], ['ovr', 'Overall'], ['idade', 'Idade']];
 export function vBase() {
-  const base = [...(userClub().base || [])].sort((a, b) => estrelasPot(b) - estrelasPot(a) || b.ovr - a.ovr);
-  const proxima = S.season + 1;
+  const uc = userClub(), todos = uc.base || [], f = ui.bf, cheio = uc.players.length >= ELENCO_MAX;
+  const base = filtrar(todos, f), proxima = S.season + 1;
+  const joias = todos.filter(p => estrelasPot(p) >= 4).length, ultimo = todos.filter(p => p.age >= BASE_IDADE_MAX).length;
   return `<div class="figma-base">
     <div class="stats">
-      ${stat({ rotulo: 'Jovens na base', valor: base.length, unid: `de ${BASE_MAX}` })}
-      ${stat({ rotulo: 'Vagas na base', valor: Math.max(0, BASE_MAX - base.length) })}
-      ${stat({ rotulo: 'Chegada de jovens', valor: proxima, sub: 'No início da temporada' })}
+      ${stat({ rotulo: 'Jovens na base', valor: todos.length, unid: `de ${BASE_MAX}`, pct: todos.length / BASE_MAX * 100 })}
+      ${stat({ rotulo: 'Promissores', valor: joias, sub: '4 ou 5 estrelas de potencial' })}
+      ${stat({ rotulo: 'No último ano', valor: ultimo, sub: ultimo ? 'Promova ou venda antes da virada' : 'Ninguém sai na virada', cor: ultimo ? 'var(--perigo-claro)' : '' })}
+      ${stat({ rotulo: 'Elenco principal', valor: uc.players.length, unid: `de ${ELENCO_MAX}`, sub: cheio ? 'Cheio: venda alguém para promover' : `${ELENCO_MAX - uc.players.length} vagas para promover` })}
     </div>
     <section class="card" aria-labelledby="titulo-base">
       <header class="card-topo"><h2 class="t3" id="titulo-base" tabindex="-1">Jovens da base</h2>
-        <span class="muted">Sub-${BASE_IDADE_MAX}</span></header>
-      ${base.length ? `<ul class="base-lista" role="list">${base.map(jovem).join('')}</ul>`
+        <span class="muted">Sub-${BASE_IDADE_MAX} · novos jovens em ${proxima}</span></header>
+      ${todos.length ? `<div class="filtros">${chipsGrupo(todos, f, 'filtrarBase')}
+        <div class="chips" role="group" aria-label="Ordenar"><span class="muted">Ordenar</span>${ORDENS.map(([k, r]) => chip(r, `filtrarBase|ord|${k}`, f.ord === k)).join('')}</div></div>
+      ${base.length ? `<ul class="base-lista" role="list">${base.map(p => jovem(p, cheio)).join('')}</ul>` : '<p class="muted">Nenhum jovem nessa posição.</p>'}`
         : `<p class="muted">Nenhum jovem na base agora. Novos jovens chegam no início da temporada ${proxima}.</p>`}
     </section>
     <p class="muted nota">Jovens da base ficam fora da folha salarial. Quem passa dos ${BASE_IDADE_MAX} anos sem ser promovido é dispensado.</p>
   </div>`;
+}
+
+/** Filtro da base: posição ou ordem (sempre da maior para a menor). */
+export function filtrarBase(campo, valor) {
+  ui.bf[campo] = valor; if (campo === 'ord') ui.bf.dir = -1;
+  render();
 }
 
 export function promoverBase(id) {

@@ -7,7 +7,7 @@ import { dadosEuropa, go, render } from './telas.mjs';
 import { avisar } from './avisos.mjs';
 
 // estado só da tela (não vai para o save)
-export const ui={view:'clube',lastRound:null,selEsc:null,vDiv:null,jogosRound:null,mf:{grupo:'',q:'',max:'',club:'',liga:'',aba:'todos',ord:'ovr',dir:-1},ef:{grupo:'',q:'',ord:'pos',dir:1},tvAoVivo:null,vivo:null,compSel:{},compPainel:'estat',compRodada:null,novos:[],liga:null}; // liga: jogando uma liga online (#34)
+export const ui={view:'clube',lastRound:null,selEsc:null,vDiv:null,jogosRound:null,mf:{grupo:'',q:'',max:'',club:'',liga:'',aba:'todos',ord:'ovr',dir:-1},ef:{grupo:'',q:'',ord:'pos',dir:1},bf:{grupo:'',ord:'pot',dir:-1},tvAoVivo:null,vivo:null,compSel:{},compPainel:'estat',compRodada:null,novos:[],liga:null}; // liga: jogando uma liga online (#34)
 ui.escolhaClube = { pais: BRASIL, serie: '', busca: '', ordem: 'forca', id: '' };
 ui.albumClubes = { pais: BRASIL, serie: '' };
 export const chaveJogoAtual=()=>ui.liga?`liga:${ui.liga.id}`:`save:${S.saveId}`;
