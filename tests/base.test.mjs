@@ -149,7 +149,7 @@ test('save antigo: recebe potencial pela idade e pelo overall, e a base do clube
 
 test('telas: base em aba própria com resumo, atributos, promoção e venda no modo solo', () => {
   const j = novo();
-  j.run('userClub().players.splice(28);userClub().players[0].pot=94;userClub().players[0].ovr=60;userClub().base[0].pot=93');
+  j.run('userClub().players.splice(28);userClub().players[0].pot=94;userClub().players[0].ovr=60;userClub().base[0].pot=93;userClub().base.forEach(p=>delete p.faixa)');
   j.acao('go|elenco');
   assert.match(j.html(), /filtrarElenco\|ord\|pot/);
   assert.match(j.html(), /Potencial: 5 de 5 estrelas/);
