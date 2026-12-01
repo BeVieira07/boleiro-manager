@@ -5,7 +5,8 @@
    Todo ano a base cresce, quem passa da idade é dispensado e chegam jovens novos. Os clubes da IA continuam usando ensureSquad. */
 import { CONTRATO_NOVO } from './contratos.mjs';
 import { fakePlayer, refreshEconomics, valueOf } from './dados.mjs';
-import { P, S, addFin, addNews, bilheteriaBase, clubById, ehHumano, tecnicos, tvQuota, userClub } from './estado.mjs';
+import { clubesEuropa } from './europa.mjs';
+import { P, S, addFin, addNews, bilheteriaBase, clubById, ehHumano, tec, tecnicos, tvQuota, userClub } from './estado.mjs';
 import { numeroLivre, POSD, sorteiaPosD } from './posicoes.mjs';
 import { clamp, hashStr, money, mulberry32, pick, ri, rnd } from './utils.mjs';
 
@@ -174,6 +175,26 @@ export function checarRevelacoes() {
     }
   }
 }
+
+/* ---------- propostas por jovens da base (#498) ----------
+   Clubes maiores (da IA no país, força 3+ acima, e europeus de força igual ou maior) mandam propostas pelos jovens de 4 ou 5
+   estrelas reais da base (os olheiros deles sabem), às vezes acima do valor. Sorteio próprio (semente do jogo, temporada,
+   rodada e técnico), sem gastar o da rodada. A proposta ({base: true}) é aceita ou recusada como as do elenco. */
+export const CHANCE_PROPOSTA_BASE = 0.05;
+export function propostasPelaBase(t, uc, marca = '') {
+  const r = mulberry32(hashStr(`${S.seed}|${S.season}|${S.round}|${marca}|base|${t.id}`));
+  const grandes = [...S.clubs.filter(c => !ehHumano(c) && c.strength >= uc.strength + 3), ...clubesEuropa().filter(c => c.strength >= uc.strength)];
+  for (const p of uc.base || []) {
+    if (estrelasPot(p) < 4 || t.offers.some(o => o.pid === p.id) || r() >= CHANCE_PROPOSTA_BASE) continue;
+    const valor = Math.round(Math.max(0.1, valueOf(p)) * (1 + r() * 0.8) * 100) / 100;
+    const quer = grandes.filter(c => c.balance >= valor && c.players.length < ELENCO_MAX), quem = quer[Math.floor(r() * quer.length)];
+    if (!quem) continue;
+    t.offers.push({ id: `ob${S.season}_${S.round}_${marca}${p.id}`, pid: p.id, from: quem.id, amount: valor, until: S.round + 3, base: true });
+    addNews(`🔎 ${quem.name} quer ${p.name}, da base, e ofereceu ${money(valor)}. Responda no painel do clube.`, uc.id);
+  }
+}
+/** O jogador de uma proposta: da base (proposta da #498) ou do elenco. */
+export const jogadorDaOferta = (o, t = tec()) => o.base ? (clubById(t.clubId)?.base || []).find(p => p.id === o.pid) : P[o.pid];
 
 const daBase = id => (userClub().base || []).find(p => p.id === id);
 const NAO = { erro: 'Jogador da base não encontrado.' };

@@ -1,3 +1,4 @@
+import { jogadorDaOferta } from '../../core/base.mjs';
 /* ================= tela do Clube como painel (#59) =================
    Responde "como estamos e o que preciso fazer agora": indicadores, próximo jogo, forma recente,
    o que pede atenção, mini classificação e notícias. */
@@ -46,7 +47,7 @@ export function alertas() {
   const cans = cansados(xi, P);
   if (cans.length) out.push({ tipo: 'aviso', titulo: `${cans.length} titular${cans.length > 1 ? 'es' : ''} cansado${cans.length > 1 ? 's' : ''}`, texto: cans.map(p => `${p.name} (${Math.round(energiaDe(p))})`).join(', ') + '. Com pouca energia rendem menos e se lesionam mais.', acao: 'go|escalacao', rotulo: 'Poupar' });
   for (const o of propostasAbertas()) {
-    const p = P[o.pid], clube = clubeDe(o.from)?.name || 'Um clube';
+    const p = jogadorDaOferta(o), clube = clubeDe(o.from)?.name || 'Um clube';
     out.push({ tipo: 'aviso', titulo: `Proposta ${o.emprestimo ? 'de empréstimo ' : ''}por ${p.name}`, texto: o.emprestimo ? `${clube} quer ele emprestado por 1 ano, com o salário dividido 50/50. Vale até a rodada ${o.until + 1}.` : `${clube} oferece ${money(o.amount)} (valor de mercado ${money(p.value)}). Vale até a rodada ${o.until + 1}.`,
       botoes: `<button class="btn sm" data-acao="acceptOffer|${o.id}">Aceitar</button><button class="btn sec sm" data-acao="rejectOffer|${o.id}">Recusar</button>` });
   }

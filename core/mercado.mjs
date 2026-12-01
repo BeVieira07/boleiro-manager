@@ -138,6 +138,7 @@ const caixaIA=(c,v)=>{if(!ehHumano(c)&&c.balance!=null)c.balance=Math.round((c.b
 const emprestado=pid=>loanOf(pid)?{erro:`${P[pid].name} está emprestado: só o clube de origem pode negociá-lo.`}:null;
 export function aceitarOferta(oid){
   const o=tec().offers.find(x=>x.id===oid);if(!o)return {erro:'Proposta não encontrada.'};const p=P[o.pid],b=clubeDe(o.from); // #355: a proposta pode ser de um clube europeu
+  if(o.base)return aceitarOfertaBase(o,b); // #498
   const e=emprestado(o.pid);if(e)return e;
   const m=saidaAbaixoDoMinimo(userClub(),p);if(m)return {erro:m}; // #410: vale para venda e empréstimo; antes dos 16, que esconderia a posição
   if(userClub().players.length<=16)return {erro:'Seu elenco ficaria pequeno demais (mínimo 16).'};
@@ -150,6 +151,16 @@ export function aceitarOferta(oid){
   if(!ehHumano(b)&&b.balance<o.amount){recusarOferta(oid);return {erro:`${b.name} gastou o caixa em outros negócios e desistiu da proposta.`}}
   addFin(`Venda de ${p.name} (${b.name})`,o.amount);caixaIA(b,-o.amount);movePlayer(p,b);
   addNews(`💰 ${p.name} vendido ao ${b.name} por ${money(o.amount)}.`);return {ok:true};
+}
+// #498: proposta por um jovem da base: ele sai da base (cria da casa, #496) direto para o comprador
+function aceitarOfertaBase(o,b){
+  const uc=userClub(),p=(uc.base||[]).find(x=>x.id===o.pid);recusarOferta(o.id);
+  if(!p||!b)return {erro:'Proposta não encontrada.'};
+  if(b.players.length>=32)return {erro:`${b.name} ficou sem vaga no elenco e desistiu da proposta.`};
+  if(!ehHumano(b)&&b.balance<o.amount)return {erro:`${b.name} gastou o caixa em outros negócios e desistiu da proposta.`};
+  uc.base=uc.base.filter(x=>x!==p);delete p.faixa;p.formadoEm=uc.id;uc.players.push(p);P[p.id]=p;p.clubId=uc.id;
+  addFin(`Venda de ${p.name} (base, ${b.name})`,o.amount);caixaIA(b,-o.amount);movePlayer(p,b);
+  addNews(`💰 ${p.name}, da base, vendido ao ${b.name} por ${money(o.amount)}.`);return {ok:true};
 }
 export function recusarOferta(oid){tec().offers=tec().offers.filter(o=>o.id!==oid);return {ok:true}}
 export const valorVendaRapida=pid=>Math.round(P[pid].value*0.7*10)/10;
