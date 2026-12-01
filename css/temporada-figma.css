@@ -203,3 +203,6 @@
 .base-nivel td.melhora { color: var(--verde-claro); font-weight: 700; }
 .base-nivel .acoes { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; margin-top: var(--e3); }
 @media (max-width: 520px) { .base-nivel table { font-size: 13px; } .base-nivel th, .base-nivel td { padding-inline: 6px; } }
+.base-regiao { margin-top: var(--e4); padding-top: var(--e4); border-top: 1px solid var(--linha2); }
+.base-regiao p { margin: var(--e2) 0 var(--e3); }
+.base-regiao .chip:disabled { opacity: .45; cursor: not-allowed; }

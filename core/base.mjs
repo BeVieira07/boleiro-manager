@@ -52,13 +52,45 @@ export function investirBase() {
   return { ok: true, msg: `Base no nível ${n}. Manutenção: ${money(manutencaoBase(uc))} por temporada.` };
 }
 
+/* ---------- região de captação dos olheiros (#491) ----------
+   c.baseRegiao: de onde vêm os jovens da virada. pos: quantas fichas de cada posição no sorteio (sem pos: o de antes),
+   pot: pontos a mais no potencial, craque: chance a mais de craque. Fora do Brasil, só com a base no nível REGIAO_FORA_NIVEL.
+   Trocar custa meia rodada de receita (uma no exterior) e só uma vez por temporada. */
+export const REGIAO_FORA_NIVEL = 4;
+export const REGIOES_BASE = {
+  brasil: { nome: 'Todo o Brasil', desc: 'Equilibrado' },
+  sudeste: { nome: 'Sudeste', desc: 'Mais meias', pos: 'GDDMMMA' },
+  nordeste: { nome: 'Nordeste', desc: 'Mais atacantes', pos: 'GDMMAAA' },
+  sul: { nome: 'Sul', desc: 'Mais goleiros e defensores', pos: 'GGDDDMMA' },
+  norte: { nome: 'Norte e Centro-Oeste', desc: 'Mais chance de craque', craque: 0.05 },
+  argentina: { nome: 'Argentina', desc: 'Meias e atacantes, mais potencial', pos: 'GDDMMMAA', pot: 1, fora: true },
+  uruguai: { nome: 'Uruguai', desc: 'Defensores, mais potencial', pos: 'GDDDMMA', pot: 1, fora: true },
+  africa: { nome: 'África', desc: 'Atacantes, mais potencial', pos: 'GDDMMAAA', pot: 1, fora: true },
+};
+export const regiaoBase = c => REGIOES_BASE[c?.baseRegiao] || REGIOES_BASE.brasil;
+export const custoRegiao = (c, id) => emReais(c, REGIOES_BASE[id]?.fora ? 1 : 0.5);
+/** Regra: o técnico manda os olheiros para outra região. Devolve {erro} ou {ok, msg}. */
+export function escolherRegiaoBase(id) {
+  const uc = userClub(), rg = REGIOES_BASE[id];
+  if (!Object.hasOwn(REGIOES_BASE, id)) return { erro: 'Região desconhecida.' };
+  if (regiaoBase(uc) === rg) return { erro: 'Os olheiros já estão nessa região.' };
+  if (rg.fora && nivelBase(uc) < REGIAO_FORA_NIVEL) return { erro: `Captação no exterior só com a base no nível ${REGIAO_FORA_NIVEL}.` };
+  if (uc.baseRegiaoEm === S.season) return { erro: 'Você já mudou a região nesta temporada.' };
+  const custo = custoRegiao(uc, id);
+  if (uc.balance < custo) return { erro: `Faltam ${money(custo - uc.balance)} no caixa para mudar a região.` };
+  addFin(`Olheiros: captação em ${rg.nome}`, -custo, uc); uc.baseRegiao = id; uc.baseRegiaoEm = S.season;
+  addNews(`🔭 Os olheiros do ${uc.name} agora buscam jovens em ${rg.nome}.`, uc.id);
+  return { ok: true, msg: `Os jovens da próxima virada vêm de ${rg.nome}.` };
+}
+
 const POS_BASE = ['G', 'D', 'D', 'M', 'M', 'A'];
-/** Um jovem novo da base: fraco hoje, com potencial ligado à força do clube e ao nível da base e, raramente, de craque. */
+/** Um jovem novo da base: fraco hoje, com potencial ligado à força do clube, ao nível da base e à região e, raramente, de craque. */
 export function novoJovem(c, k, r = rnd) {
-  const p = fakePlayer({ id: c.id, players: c.base || [] }, k, pick(POS_BASE, r), r, [16, 18]), nv = regraBase(c);
+  const nv = regraBase(c), rg = regiaoBase(c);
+  const p = fakePlayer({ id: c.id, players: c.base || [] }, k, pick(rg.pos ? [...rg.pos] : POS_BASE, r), r, [16, 18]), pot = nv.pot + (rg.pot || 0);
   p.id = 'b' + p.id; // não se confunde com os gerados por ensureSquad
   p.ovr = clamp(c.strength - 16 + ri(-4, 6, r), 40, 80);
-  p.pot = r() < nv.craque ? clamp(c.strength + ri(8, 14, r) + nv.pot, p.ovr + 8, 95) : clamp(p.ovr + ri(5, 14, r) + nv.pot, p.ovr, Math.min(95, c.strength + 6 + nv.pot));
+  p.pot = r() < nv.craque + (rg.craque || 0) ? clamp(c.strength + ri(8, 14, r) + pot, p.ovr + 8, 95) : clamp(p.ovr + ri(5, 14, r) + pot, p.ovr, Math.min(95, c.strength + 6 + pot));
   p.goals = 0; p.listed = false; p.contrato = CONTRATO_NOVO; refreshEconomics(p); p.clubId = c.id;
   return p;
 }

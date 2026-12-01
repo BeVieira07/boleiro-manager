@@ -1,5 +1,5 @@
 /* ================= categorias de base e potencial na tela (#50) ================= */
-import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, custoProximoNivel, estrelasPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, custoRegiao, escolherRegiaoBase, estrelasPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
 import { S, userClub } from '../../core/estado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { confirmar } from '../avisos.mjs';
@@ -89,7 +89,27 @@ function investimento(c) {
       <tbody>${agora.map(([k, v], i) => `<tr><td class="muted">${k}</td><td>${v}</td>${depois ? `<td${depois[i][1] !== v ? ' class="melhora"' : ''}>${depois[i][1]}</td>` : ''}</tr>`).join('')}</tbody></table></div>
     ${depois ? `<div class="acoes"><button type="button" class="btn" data-acao="investirNaBase"${c.balance < custo ? ` disabled title="Caixa insuficiente"` : ''}>Investir ${money(custo)}</button>
       <span class="muted">Caixa: ${money(c.balance)}</span></div>` : '<p class="muted">Base no nível máximo.</p>'}
+    ${regiao(c)}
   </section>`;
+}
+// #491: para onde vão os olheiros
+function regiao(c) {
+  const atual = regiaoBase(c), trocou = c.baseRegiaoEm === S.season, n = nivelBase(c);
+  const botao = ([id, rg]) => {
+    const on = rg === atual, bloq = !on && (trocou || (rg.fora && n < REGIAO_FORA_NIVEL));
+    const motivo = trocou ? 'Já mudou nesta temporada' : `Só com a base no nível ${REGIAO_FORA_NIVEL}`;
+    return `<button type="button" class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-acao="regiaoNaBase|${id}"${bloq ? ` disabled title="${motivo}"` : ''}>${esc(rg.nome)}</button>`;
+  };
+  return `<div class="base-regiao"><h3 class="t3">Região de captação</h3>
+    <p class="muted">Os olheiros buscam em <b>${esc(atual.nome)}</b>: ${esc(atual.desc.toLowerCase())}. Vale para os jovens da próxima virada.${trocou ? ' Já mudou nesta temporada.' : ''}</p>
+    <div class="chips" role="group" aria-label="Região de captação">${Object.entries(REGIOES_BASE).map(botao).join('')}</div></div>`;
+}
+export function regiaoNaBase(id) {
+  const c = userClub(), rg = REGIOES_BASE[id]; if (!rg || regiaoBase(c) === rg) return;
+  confirmar({ titulo: `Buscar jovens em ${rg.nome}?`, texto: `${rg.desc}. Custa ${money(custoRegiao(c, id))} e só dá para mudar uma vez por temporada.`, ok: 'Mudar' }, () => {
+    if (ui.liga) return mercadoLiga({ tipo: 'regiaoBase', regiao: id });
+    const r = escolherRegiaoBase(id); feito(r, r.msg);
+  });
 }
 export function investirNaBase() {
   const c = userClub(), custo = custoProximoNivel(c); if (custo == null) return;
