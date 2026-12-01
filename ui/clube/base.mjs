@@ -1,5 +1,5 @@
 /* ================= categorias de base e potencial na tela (#50) ================= */
-import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, custoRegiao, escolherRegiaoBase, faixaPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, custoRegiao, escolherFocoBase, escolherRegiaoBase, FOCOS_BASE, focoPermitido, faixaPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
 import { S, userClub } from '../../core/estado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { confirmar } from '../avisos.mjs';
@@ -28,6 +28,17 @@ function selos(p) {
 }
 const permanencia = p => p.age >= BASE_IDADE_MAX ? 'Sai da base na virada' : `Pode ficar até ${S.season + BASE_IDADE_MAX - p.age}`;
 
+// #493: foco de treino (da posição: cresce mais; de outra: cresce menos e pode trocar de posição)
+function treino(p) {
+  const id = esc(p.id), dica = f => FOCOS_BASE[f].pos === p.pos ? ' (cresce mais)' : ' (pode mudar de posição)';
+  const ops = Object.keys(FOCOS_BASE).filter(f => focoPermitido(p, f)).map(f => `<option value="${f}"${p.foco === f ? ' selected' : ''}>${esc(FOCOS_BASE[f].nome)}${dica(f)}</option>`);
+  return `<label class="base-treino"><span class="muted">Treino</span><select data-mudar="focoNaBase|${id}" aria-label="Foco de treino de ${esc(p.name)}"><option value="">Sem foco</option>${ops.join('')}</select></label>`;
+}
+export function focoNaBase(id, foco) {
+  if (ui.liga) return mercadoLiga({ tipo: 'focoBase', pid: id, foco });
+  const r = escolherFocoBase(id, foco); feito(r, r.msg);
+}
+
 function jovem(p, cheio) {
   const nome = esc(p.name), id = esc(p.id), n = faixaPot(p)[0];
   return `<li class="base-card${n === 5 ? ' joia' : ''}">
@@ -37,6 +48,7 @@ function jovem(p, cheio) {
       <div class="base-pot"><span class="muted">Potencial</span>${potTag(p)}</div>
     </div>
     <p class="base-card-info muted">${p.age} anos · ${permanencia(p)} · ${money(p.value)}</p>
+    ${treino(p)}
     <div class="acoes">
       <button type="button" class="btn sm" data-acao="promoverBase|${id}" aria-label="Promover ${nome} ao elenco"${cheio ? ` disabled title="Elenco principal cheio (${ELENCO_MAX})"` : ''}>Promover</button>
       <button type="button" class="btn sec sm" data-acao="venderBase|${id}" aria-label="Vender ${nome}">Vender</button>
