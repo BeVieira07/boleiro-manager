@@ -6,7 +6,7 @@
 import { CONTRATO_NOVO } from './contratos.mjs';
 import { fakePlayer, refreshEconomics, valueOf } from './dados.mjs';
 import { P, S, addFin, addNews, bilheteriaBase, clubById, ehHumano, tecnicos, tvQuota, userClub } from './estado.mjs';
-import { numeroLivre, POSD } from './posicoes.mjs';
+import { numeroLivre, POSD, sorteiaPosD } from './posicoes.mjs';
 import { clamp, hashStr, money, mulberry32, pick, ri, rnd } from './utils.mjs';
 
 export const BASE_IDADE_MAX = 20, BASE_NOVOS = 4, BASE_MAX = 12, CRAQUE_RARO = 0.06, ELENCO_MAX = 32;
@@ -109,7 +109,7 @@ export function virarBase() {
     const fica = [], [a, b] = regraBase(c).cresce, manut = manutencaoBase(c);
     if (manut > 0) addFin(`Manutenção da base (nível ${nivelBase(c)})`, -manut, c); // #490
     for (const p of c.base || []) {
-      p.age++; p.ovr = Math.min(tetoOvr(p), p.ovr + ri(a, b)); refreshEconomics(p); estreitar(p, c);
+      p.age++; p.ovr = Math.min(tetoOvr(p), p.ovr + treinar(p, c, ri(a, b))); refreshEconomics(p); estreitar(p, c);
       if (p.age > BASE_IDADE_MAX) addNews(`🚪 ${p.name} passou da idade da base e foi dispensado.`, c.id); else fica.push(p);
     }
     c.base = fica; gerarBase(c);
@@ -159,6 +159,35 @@ function estreitar(p, c) {
 
 const daBase = id => (userClub().base || []).find(p => p.id === id);
 const NAO = { erro: 'Jogador da base não encontrado.' };
+
+/* ---------- foco de treino (#493) ----------
+   p.foco: no que o jovem da base treina. Foco da própria posição: +1 no crescimento da virada. Foco de outra posição
+   (só entre defesa, meio e ataque; goleiro só treina como goleiro): cresce 1 a menos, mas a cada virada tem FOCO_TROCA
+   de chance (sorteio fixo pelo id e pela temporada, sem gastar o do jogo) de passar a jogar na posição do foco. */
+export const FOCO_TROCA = 0.4;
+export const FOCOS_BASE = {
+  goleiro: { nome: 'Goleiro', pos: 'G' }, defesa: { nome: 'Defesa', pos: 'D' },
+  criacao: { nome: 'Passe e criação', pos: 'M' }, finalizacao: { nome: 'Finalização', pos: 'A' },
+};
+export const focoPermitido = (p, f) => Object.hasOwn(FOCOS_BASE, f) && (FOCOS_BASE[f].pos === 'G') === (p.pos === 'G');
+/** Regra: escolhe o foco de treino de um jovem da base (foco vazio: sem foco). Devolve {erro} ou {ok, msg}. */
+export function escolherFocoBase(id, foco) {
+  const p = daBase(id); if (!p) return NAO;
+  if (!foco) { delete p.foco; return { ok: true, msg: `${p.name} treina sem foco.` } }
+  if (!focoPermitido(p, foco)) return { erro: 'Goleiro só treina como goleiro, e jogador de linha não treina no gol.' };
+  p.foco = foco;
+  return { ok: true, msg: `${p.name} agora treina ${FOCOS_BASE[foco].nome.toLowerCase()}.` };
+}
+// o crescimento d da virada, com o foco; pode mudar a posição do jovem
+function treinar(p, c, d) {
+  const f = FOCOS_BASE[p.foco]; if (!f) return d;
+  if (f.pos === p.pos) return d + 1;
+  if (mulberry32(hashStr(p.id + '|foco|' + S.season))() < FOCO_TROCA) {
+    p.pos = f.pos; p.pd = sorteiaPosD(f.pos, mulberry32(hashStr(p.id + '|pd|' + S.season)));
+    addNews(`🔁 ${p.name}, da base, passou a jogar como ${POSD[p.pd].nome} pelo treino.`, c.id);
+  }
+  return Math.max(0, d - 1);
+}
 /** Regra: promove um jovem da base ao elenco principal. Devolve {erro} ou {ok, msg}. */
 export function promoverDaBase(id) {
   const uc = userClub(), p = daBase(id); if (!p) return NAO;

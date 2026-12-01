@@ -3,7 +3,7 @@
    com as escolhas de cada técnico. Puro (sem rede nem DOM), para ser testado no Node e rodar igual no Deno.
    Atenção: usa o estado global do core (S). Quem chama precisa fazer usarEstado -> regra -> JSON.stringify(S)
    num bloco síncrono, sem await no meio (várias requisições podem dividir o mesmo processo). */
-import { escolherRegiaoBase, investirBase, promoverDaBase, venderDaBase } from './base.mjs';
+import { escolherFocoBase, escolherRegiaoBase, investirBase, promoverDaBase, venderDaBase } from './base.mjs';
 import { escolherClube, fecharPassagem, gerarPropostas, pedirDemissao, recusarClubes } from './carreira.mjs';
 import { renovarContrato, renovarTodos } from './contratos.mjs';
 import { emprestimoJa, exercerOpcaoCompra, proporEmprestimo } from './emprestimos.mjs';
@@ -113,6 +113,7 @@ const MERCADO = {
   venderBase: a => venderDaBase(String(a.pid)),
   investirBase: () => investirBase(), // #490
   regiaoBase: a => escolherRegiaoBase(String(a.regiao)), // #491
+  focoBase: a => escolherFocoBase(String(a.pid), a.foco ? String(a.foco) : null), // #493
   // entre técnicos (#36)
   proporTecnico: a => proporTecnico(a),
   aceitarProposta: a => aceitarProposta(a.id),
