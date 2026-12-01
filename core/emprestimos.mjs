@@ -114,7 +114,7 @@ export function emprestarParaRodar(pid){
   const to=destinoParaRodar(p,uc);if(!to)return {erro:'Nenhum clube tem vaga para recebê-lo agora.'};
   if(daBase){
     if(uc.players.length>=32)return {erro:'Seu elenco está cheio: ele precisa passar pelo elenco para sair emprestado.'};
-    uc.base=uc.base.filter(x=>x!==p);delete p.faixa;p.number=numeroLivre(uc,p);uc.players.push(p);P[p.id]=p;
+    uc.base=uc.base.filter(x=>x!==p);delete p.faixa;p.formadoEm=uc.id;p.number=numeroLivre(uc,p);uc.players.push(p);P[p.id]=p;
   }else{
     const m=saidaAbaixoDoMinimo(uc,p);if(m)return {erro:m};
     if(uc.players.length<=16)return {erro:'Seu elenco ficaria pequeno demais (mínimo 16).'};

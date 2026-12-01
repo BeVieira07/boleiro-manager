@@ -1,6 +1,6 @@
 /* ================= categorias de base e potencial na tela (#50) ================= */
 import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, custoRegiao, escolherFocoBase, escolherRegiaoBase, FOCOS_BASE, focoPermitido, faixaPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
-import { S, userClub } from '../../core/estado.mjs';
+import { S, clubById, userClub } from '../../core/estado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { confirmar } from '../avisos.mjs';
 import { chip, ovrChip, stat } from '../componentes.mjs';
@@ -144,4 +144,12 @@ export function venderBase(id) {
     if (ui.liga) return mercadoLiga({ tipo: 'venderBase', pid: id });
     const r = venderDaBase(id); feito(r, r.msg);
   });
+}
+
+/** #496: selo do jogador formado na base: "Cria da casa" no clube que o formou, "Formado no X" fora dele. */
+export function criaTag(p) {
+  if (!p.formadoEm) return '';
+  if (p.formadoEm === p.clubId) return ' <span class="tag ok" title="Formado nas categorias de base do clube">Cria da casa</span>';
+  const c = clubById(p.formadoEm);
+  return c ? ` <span class="tag" title="Formado nas categorias de base do ${esc(c.name)}">Formado no ${esc(c.name)}</span>` : '';
 }

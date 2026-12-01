@@ -17,6 +17,7 @@ export function movePlayer(p,to,emprestimo=false){
   registrarMudanca(p,from,to); // #355: quem entra num clube europeu fica no save
   if(from.lineup)from.lineup=from.lineup.filter(id=>id!==p.id);
   to.players.push(p);p.clubId=to.id;p.listed=false;delete p.emprestar;if(!emprestimo)novoContrato(p);
+  if(!emprestimo&&p.formadoEm===from.id)addNews(`💔 ${p.name}, cria da casa, deixou o ${from.name} rumo ao ${to.name}.`,from.id); // #496
   for(const t of tecnicos())t.offers=t.offers.filter(o=>o.pid!==p.id);
   // #410: o clube do técnico não ganha jogador de graça ao vender; #355: o europeu é refeito dos dados a cada jogo aberto, os gerados sumiriam
   if(!ehHumano(from)&&!ehEuropaDoMercado(from))ensureSquad(from);

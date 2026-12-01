@@ -6,7 +6,7 @@ import { precoPedido } from '../../core/mercado.mjs';
 import { atributosDe, posDNome } from '../../core/posicoes.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { avisar } from '../avisos.mjs';
-import { potTag } from './base.mjs';
+import { criaTag, potTag } from './base.mjs';
 import { energiaBarra, ovrChip, tag } from '../componentes.mjs';
 import { loanTag } from './emprestimos.mjs';
 import { tendenciaTag } from './forma.mjs';
@@ -38,7 +38,7 @@ export function abrirFicha(pid, origem) {
   if (!c) { avisar('A ficha deste jogador não está disponível.', 'aviso'); return }
   const u = unavailable(p);
   const contrato = p.contrato == null ? '—' : `${p.contrato} ${p.contrato === 1 ? 'temporada' : 'temporadas'}`;
-  const situacao = [u && tag(u, 'erro'), loanOf(pid) && loanTag(p), p.listed && tag('À venda', 'aviso'),
+  const situacao = [criaTag(p), u && tag(u, 'erro'), loanOf(pid) && loanTag(p), p.listed && tag('À venda', 'aviso'),
     p.emprestar && tag('Para empréstimo', 'info')].filter(Boolean).join(' ');
   const preco = p.listed && !ehHumano(c) && !loanOf(pid) ? [['Preço pedido', money(precoPedido(pid))]] : [];
   const acoes = negociar(p, c, { soImediatas: origem !== 'mercado' });
