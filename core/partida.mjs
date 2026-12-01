@@ -1,5 +1,5 @@
 import { potInicial, tetoOvr, virarBase } from './base.mjs';
-import { registrarTitulo } from './carreira.mjs';
+import { gerarConvites, registrarTitulo } from './carreira.mjs';
 import { CONTRATO_NOVO, vencerContratos } from './contratos.mjs';
 import { criarContinentais, vagasBrasileiras } from './continental.mjs';
 import { criarCopa } from './copa.mjs';
@@ -91,6 +91,7 @@ export function iniciarTemporada(){
   for(const c of [...S.clubs,...todosEstrangeiros()])for(const p of [...c.players,...(c.base||[])]){p.amar=0;limparSuspensao(p)} // #467: suspensão não passa de uma temporada para outra
   for(const t of tecnicos().filter(t=>!t.demitido)){t.offers=[];confiancaNovaTemporada(t);const uc=clubDo(t);uc.lineup=getXI(uc);if(uc.lineup.length<11)uc.lineup=autoXI(uc)}
   addNewsTodos(`📅 Começa a temporada ${S.season}!`);
+  for(const t of tecnicos()){const cv=gerarConvites(t);if(cv.length)t.convites=cv} // #484
 }
 // #410: elenco mínimo por posição, num só lugar. A IA é completada por ensureSquad; o técnico, só na virada e no fim do empréstimo
 export const MINIMO_POSICAO={G:2,D:5,M:5,A:3};

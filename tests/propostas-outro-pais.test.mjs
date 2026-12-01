@@ -37,7 +37,7 @@ test('aceitar muda o país, mantém a carreira e o jogo segue (inclusive salvo e
   assert.equal(j.run('tec().clubId'), id);
   assert.equal(j.run('tec().demitido'), false);
   assert.equal(j.run('S.saveId'), saveId);
-  assert.equal(j.run('S.season'), temporada + 1);
+  assert.equal(j.run('S.season'), temporada, 'saiu na rodada 0: começa a temporada que está começando (#484)');
   const passagens = j.run('tec().carreira.passagens');
   assert.equal(passagens.length, 2);
   assert.ok(passagens[0].ate && passagens[1].ate === null && passagens[1].clube === id);

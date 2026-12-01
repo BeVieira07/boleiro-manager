@@ -118,6 +118,8 @@ export function jogarRodada({ adiarCopa = false, assistir = null, cansacoNoJogo 
   concluirRodadaCopa();
   const semClube=tecnicos().find(t=>t.demitido&&!t.recusouClubes);
   if(semClube)return {demitido:true,tecnico:semClube.id};
+  const convidado=tecnicos().find(t=>t.convites?.length); // #484: a temporada só começa depois da resposta aos convites
+  if(convidado)return {convites:true,tecnico:convidado.id};
   if(S.round>=S.fixtures.length)return {fim:true};
   const ativos=tecnicos().filter(t=>!t.demitido);
   const brasil=jogaNoBrasil(), jogos=jogosDaRodada(S.round);
