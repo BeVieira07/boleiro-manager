@@ -157,6 +157,24 @@ function estreitar(p, c) {
   if (lo < hi) p.faixa = [lo, hi]; else delete p.faixa;
 }
 
+/* ---------- craque revelado (#497) ----------
+   Quando um jogador formado no clube de um técnico (p.formadoEm, #496) passa de um patamar de overall, sai uma notícia e a
+   carreira do técnico guarda a revelação (t.carreira.revelacoes). p.revelado = o maior patamar já noticiado. */
+export const PATAMARES_REVELACAO = [75, 80, 85];
+export function checarRevelacoes() {
+  for (const t of tecnicos()) {
+    if (t.demitido) continue;
+    for (const c of S.clubs) for (const p of c.players) {
+      if (p.formadoEm !== t.clubId) continue;
+      const pat = PATAMARES_REVELACAO.filter(x => p.ovr >= x).pop();
+      if (!pat || pat <= (p.revelado || 0)) continue;
+      p.revelado = pat;
+      addNews(`🌟 Revelação: ${p.name}, cria do ${clubById(t.clubId).name}, chegou a ${p.ovr} de overall!`, t.clubId);
+      ((t.carreira ??= {}).revelacoes ??= []).push({ nome: p.name, clube: t.clubId, s: S.season, ovr: p.ovr });
+    }
+  }
+}
+
 const daBase = id => (userClub().base || []).find(p => p.id === id);
 const NAO = { erro: 'Jogador da base não encontrado.' };
 
