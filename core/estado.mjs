@@ -166,8 +166,8 @@ export function addFin(desc,amount,clube=userClub(),rodada=S.round){
 }
 
 /* ================= calendário e tabela ================= */
-export function makeFixtures(ids){
-  const t=shuffle([...ids]);if(t.length%2)t.push(null);
+export function makeFixtures(ids,r){ // r: outro gerador (as ligas de fora, #488); sem ele, o sorteio do jogo
+  const t=shuffle([...ids],r);if(t.length%2)t.push(null);
   const n=t.length,rounds=[];
   for(let r=0;r<n-1;r++){
     const games=[];
