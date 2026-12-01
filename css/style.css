@@ -825,6 +825,8 @@ body.em-jogo .avisos{bottom:24px}
 .carreira-trofeus li{display:flex;justify-content:space-between;align-items:center;gap:var(--e2)}
 .proposta-clube{display:flex;align-items:center;gap:var(--e4);flex-wrap:wrap;background:var(--painel2);border:1px solid var(--linha);border-radius:var(--r);padding:var(--e3) var(--e4)}
 .proposta-clube .btn{min-height:44px}
+.convite-etiqueta{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ouro);font-weight:700} /* #484 */
+.convite-meta{font-size:13px}
 /* #166: sem rolagem horizontal desnecessária */
 .club{white-space:normal}
 @media(max-width:520px){

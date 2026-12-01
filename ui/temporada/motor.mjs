@@ -23,6 +23,7 @@ export function playRound(aoVivo=true){
   const r=jogarRodada({adiarCopa:aoVivo&&prefs().aoVivo!=='nunca', assistir:aoVivo?g=>verAoVivo(g,S.round+(g.uf?0:1)):null});
   if(r.demitido){if(r.tecnico)usarTecnico(r.tecnico);demissao();return} // #37: escolher o novo clube antes da rodada
   if(r.fim){seasonEnd();return}
+  if(r.convites){render();return} // #484: a janela dos convites abre no render
   if(r.erro){if(r.tecnico)usarTecnico(r.tecnico);avisar(r.erro,'erro');ui.view=r.faltam?'clube':'escalacao';render();return}
   const games=r.jogos,mine=r.meu;
   ui.lastRound=r.estadual?{pre:r.estadual.dia,games}:{round:S.round,games}; // #132: data do estadual
