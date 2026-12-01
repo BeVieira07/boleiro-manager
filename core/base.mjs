@@ -5,7 +5,7 @@
    Todo ano a base cresce, quem passa da idade é dispensado e chegam jovens novos. Os clubes da IA continuam usando ensureSquad. */
 import { CONTRATO_NOVO } from './contratos.mjs';
 import { fakePlayer, refreshEconomics, valueOf } from './dados.mjs';
-import { P, S, addFin, addNews, clubById, ehHumano, tecnicos, userClub } from './estado.mjs';
+import { P, S, addFin, addNews, bilheteriaBase, clubById, ehHumano, tecnicos, tvQuota, userClub } from './estado.mjs';
 import { numeroLivre, POSD } from './posicoes.mjs';
 import { clamp, hashStr, money, mulberry32, pick, ri, rnd } from './utils.mjs';
 
@@ -23,13 +23,42 @@ export const tetoOvr = p => (p.pot == null ? 95 : Math.max(p.pot, 40));
 /** Faixa do potencial, de 1 a 5 estrelas. */
 export const estrelasPot = p => clamp(Math.ceil(((p.pot ?? p.ovr) - 55) / 8), 1, 5);
 
+/* ---------- investimento nas categorias de base (#490) ----------
+   c.baseNivel = 1 a 5 (sem o campo: 1, o comportamento de antes). Cada nível: jovens por temporada, chance de craque,
+   pontos a mais no potencial, crescimento na virada [mín, máx], custo para chegar nele e manutenção por temporada.
+   Custo e manutenção em rodadas de receita do clube (cota de TV + meia bilheteria), para pesar igual em clube grande e pequeno. */
+export const NIVEIS_BASE = [
+  { novos: BASE_NOVOS, craque: CRAQUE_RARO, pot: 0, cresce: [1, 4], custo: 0, manut: 0 },
+  { novos: 4, craque: 0.08, pot: 1, cresce: [1, 4], custo: 3, manut: 0.5 },
+  { novos: 5, craque: 0.10, pot: 2, cresce: [1, 5], custo: 6, manut: 1 },
+  { novos: 5, craque: 0.12, pot: 3, cresce: [2, 5], custo: 10, manut: 2 },
+  { novos: 6, craque: 0.15, pot: 4, cresce: [2, 5], custo: 16, manut: 3 },
+];
+export const nivelBase = c => clamp(c?.baseNivel || 1, 1, NIVEIS_BASE.length);
+export const regraBase = c => NIVEIS_BASE[nivelBase(c) - 1];
+const receitaDaRodada = c => tvQuota(c) + bilheteriaBase(c) / 2;
+const emReais = (c, rodadas) => Math.round(receitaDaRodada(c) * rodadas * 100) / 100;
+/** Quanto custa subir ao próximo nível (null no máximo). */
+export const custoProximoNivel = c => nivelBase(c) >= NIVEIS_BASE.length ? null : emReais(c, NIVEIS_BASE[nivelBase(c)].custo);
+export const manutencaoBase = (c, nivel = nivelBase(c)) => emReais(c, NIVEIS_BASE[nivel - 1].manut);
+/** Regra: o técnico investe na base e sobe um nível. Devolve {erro} ou {ok, msg}. */
+export function investirBase() {
+  const uc = userClub(), custo = custoProximoNivel(uc);
+  if (custo == null) return { erro: 'A base já está no nível máximo.' };
+  if (uc.balance < custo) return { erro: `Faltam ${money(custo - uc.balance)} no caixa para investir na base.` };
+  const n = nivelBase(uc) + 1;
+  addFin(`Investimento na base (nível ${n})`, -custo, uc); uc.baseNivel = n;
+  addNews(`🏗️ ${uc.name} investiu ${money(custo)} nas categorias de base, que chegam ao nível ${n}.`, uc.id);
+  return { ok: true, msg: `Base no nível ${n}. Manutenção: ${money(manutencaoBase(uc))} por temporada.` };
+}
+
 const POS_BASE = ['G', 'D', 'D', 'M', 'M', 'A'];
-/** Um jovem novo da base: fraco hoje, com potencial ligado à força do clube e, raramente, de craque. */
+/** Um jovem novo da base: fraco hoje, com potencial ligado à força do clube e ao nível da base e, raramente, de craque. */
 export function novoJovem(c, k, r = rnd) {
-  const p = fakePlayer({ id: c.id, players: c.base || [] }, k, pick(POS_BASE, r), r, [16, 18]);
+  const p = fakePlayer({ id: c.id, players: c.base || [] }, k, pick(POS_BASE, r), r, [16, 18]), nv = regraBase(c);
   p.id = 'b' + p.id; // não se confunde com os gerados por ensureSquad
   p.ovr = clamp(c.strength - 16 + ri(-4, 6, r), 40, 80);
-  p.pot = r() < CRAQUE_RARO ? clamp(c.strength + ri(8, 14, r), p.ovr + 8, 95) : clamp(p.ovr + ri(5, 14, r), p.ovr, Math.min(95, c.strength + 6));
+  p.pot = r() < nv.craque ? clamp(c.strength + ri(8, 14, r) + nv.pot, p.ovr + 8, 95) : clamp(p.ovr + ri(5, 14, r) + nv.pot, p.ovr, Math.min(95, c.strength + 6 + nv.pot));
   p.goals = 0; p.listed = false; p.contrato = CONTRATO_NOVO; refreshEconomics(p); p.clubId = c.id;
   return p;
 }
@@ -37,16 +66,17 @@ export function novoJovem(c, k, r = rnd) {
 export function gerarBase(c, r = rnd) {
   if (!c.base) c.base = [];
   let k = 500 + (S ? S.season % 100 : 0) * 10 + c.base.length;
-  for (let n = 0; n < BASE_NOVOS && c.base.length < BASE_MAX; n++) c.base.push(novoJovem(c, k++, r));
+  for (let n = 0; n < regraBase(c).novos && c.base.length < BASE_MAX; n++) c.base.push(novoJovem(c, k++, r));
 }
 /** Virada de temporada (depois da idade do elenco): a base dos clubes com técnico envelhece, evolui até o potencial,
  *  dispensa quem passou de BASE_IDADE_MAX e recebe jovens novos. Clube que perdeu o técnico fica sem base. */
 export function virarBase() {
   for (const c of S.clubs) {
     if (!ehHumano(c)) { delete c.base; continue }
-    const fica = [];
+    const fica = [], [a, b] = regraBase(c).cresce, manut = manutencaoBase(c);
+    if (manut > 0) addFin(`Manutenção da base (nível ${nivelBase(c)})`, -manut, c); // #490
     for (const p of c.base || []) {
-      p.age++; p.ovr = Math.min(tetoOvr(p), p.ovr + ri(1, 4)); refreshEconomics(p);
+      p.age++; p.ovr = Math.min(tetoOvr(p), p.ovr + ri(a, b)); refreshEconomics(p);
       if (p.age > BASE_IDADE_MAX) addNews(`🚪 ${p.name} passou da idade da base e foi dispensado.`, c.id); else fica.push(p);
     }
     c.base = fica; gerarBase(c);
