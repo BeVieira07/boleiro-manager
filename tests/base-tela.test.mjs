@@ -6,7 +6,7 @@ import { carregarJogo, clubeDaSerie } from './jogo.mjs';
 test('tela da base: filtra por posição, ordena, mostra selos e trava o Promover com elenco cheio', () => {
   const j = carregarJogo({ boot: true });
   j.run(`newGame('${clubeDaSerie(j, 'A', 10)}')`);
-  j.run(`(()=>{const b=userClub().base;b[0].pos='G';b[1].pos='A';b[0].pot=95;b[1].age=20;b[1].pot=b[1].ovr;b[2].age=16;b[3].age=17})()`);
+  j.run(`(()=>{const b=userClub().base;b[0].pos='G';b[1].pos='A';b.forEach(p=>delete p.faixa);b[0].pot=95;b[1].age=20;b[1].pot=b[1].ovr;b[2].age=16;b[3].age=17})()`);
   const [g, a] = j.run('userClub().base.slice(0,2).map(p=>p.name)');
   j.acao('go|base');
   let h = j.html();

@@ -91,6 +91,7 @@ export function novoJovem(c, k, r = rnd) {
   p.id = 'b' + p.id; // não se confunde com os gerados por ensureSquad
   p.ovr = clamp(c.strength - 16 + ri(-4, 6, r), 40, 80);
   p.pot = r() < nv.craque + (rg.craque || 0) ? clamp(c.strength + ri(8, 14, r) + pot, p.ovr + 8, 95) : clamp(p.ovr + ri(5, 14, r) + pot, p.ovr, Math.min(95, c.strength + 6 + pot));
+  p.faixa = faixaInicial(p, c); // #492
   p.goals = 0; p.listed = false; p.contrato = CONTRATO_NOVO; refreshEconomics(p); p.clubId = c.id;
   return p;
 }
@@ -108,7 +109,7 @@ export function virarBase() {
     const fica = [], [a, b] = regraBase(c).cresce, manut = manutencaoBase(c);
     if (manut > 0) addFin(`Manutenção da base (nível ${nivelBase(c)})`, -manut, c); // #490
     for (const p of c.base || []) {
-      p.age++; p.ovr = Math.min(tetoOvr(p), p.ovr + ri(a, b)); refreshEconomics(p);
+      p.age++; p.ovr = Math.min(tetoOvr(p), p.ovr + ri(a, b)); refreshEconomics(p); estreitar(p, c);
       if (p.age > BASE_IDADE_MAX) addNews(`🚪 ${p.name} passou da idade da base e foi dispensado.`, c.id); else fica.push(p);
     }
     c.base = fica; gerarBase(c);
@@ -134,13 +135,35 @@ export function garantirBase(c) {
 export function criarBases() { for (const t of tecnicos()) garantirBase(clubById(t.clubId)) }
 export function migrarBase(s) { darPotencial(s.clubs); criarBases() }
 
+/* ---------- potencial revelado aos poucos (#492) ----------
+   p.faixa = [mín, máx] em estrelas enquanto o potencial do jovem da base não foi revelado; sempre contém estrelasPot(p).
+   Chega com 2 estrelas de largura (1 com a base no nível 5), estreita 1 por virada (2 a partir do nível 4) e some ao sair
+   da base. Sem o campo: revelado (saves antigos). Sorteio fixo pelo id, sem gastar o do jogo. */
+export function faixaInicial(p, c) {
+  const real = estrelasPot(p), w = nivelBase(c) >= 5 ? 1 : 2, r = mulberry32(hashStr(p.id + '|faixa'));
+  let lo = Math.max(1, real - ri(0, w, r)), hi = lo + w;
+  if (hi > 5) { lo -= hi - 5; hi = 5 }
+  return [lo, hi];
+}
+/** A faixa que o técnico vê: [mín, máx] (iguais quando revelado). */
+export const faixaPot = p => p.faixa || [estrelasPot(p), estrelasPot(p)];
+function estreitar(p, c) {
+  if (!p.faixa) return;
+  const real = estrelasPot(p); let [lo, hi] = p.faixa;
+  for (let k = nivelBase(c) >= 4 ? 2 : 1; k > 0 && lo < hi; k--) {
+    const sobeLo = real - lo > hi - real || (real - lo === hi - real && hashStr(p.id + '|' + lo + hi) % 2);
+    if (sobeLo) lo++; else hi--;
+  }
+  if (lo < hi) p.faixa = [lo, hi]; else delete p.faixa;
+}
+
 const daBase = id => (userClub().base || []).find(p => p.id === id);
 const NAO = { erro: 'Jogador da base não encontrado.' };
 /** Regra: promove um jovem da base ao elenco principal. Devolve {erro} ou {ok, msg}. */
 export function promoverDaBase(id) {
   const uc = userClub(), p = daBase(id); if (!p) return NAO;
   if (uc.players.length >= ELENCO_MAX) return { erro: `Seu elenco já tem ${ELENCO_MAX} jogadores. Venda alguém antes.` };
-  uc.base = uc.base.filter(x => x !== p); p.number = numeroLivre(uc, p); uc.players.push(p); P[p.id] = p;
+  uc.base = uc.base.filter(x => x !== p); delete p.faixa; p.number = numeroLivre(uc, p); uc.players.push(p); P[p.id] = p;
   addNews(`⬆️ ${p.name} (${POSD[p.pd].nome}, ${p.age} anos) foi promovido da base.`);
   return { ok: true, msg: `${p.name} agora faz parte do elenco principal.` };
 }
@@ -150,7 +173,7 @@ export function venderDaBase(id) {
   const uc = userClub(), p = daBase(id); if (!p) return NAO;
   const vagas = S.clubs.filter(c => !ehHumano(c) && c.players.length < ELENCO_MAX); if (!vagas.length) return { erro: 'Nenhum clube tem vaga para ele agora.' };
   const b = pick(vagas), v = valorVendaBase(p);
-  uc.base = uc.base.filter(x => x !== p); p.number = numeroLivre(b, p); b.players.push(p); p.clubId = b.id; P[p.id] = p;
+  uc.base = uc.base.filter(x => x !== p); delete p.faixa; p.number = numeroLivre(b, p); b.players.push(p); p.clubId = b.id; P[p.id] = p;
   addFin(`Venda de ${p.name} (base, ${b.name})`, v);
   addNews(`💰 ${p.name}, da base, vendido ao ${b.name} por ${money(v)}.`);
   return { ok: true, msg: `${p.name} vendido ao ${b.name} por ${money(v)}.` };

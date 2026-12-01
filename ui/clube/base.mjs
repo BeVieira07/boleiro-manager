@@ -1,5 +1,5 @@
 /* ================= categorias de base e potencial na tela (#50) ================= */
-import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, custoRegiao, escolherRegiaoBase, estrelasPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, custoRegiao, escolherRegiaoBase, faixaPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
 import { S, userClub } from '../../core/estado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { confirmar } from '../avisos.mjs';
@@ -13,13 +13,14 @@ import { render } from '../telas.mjs';
 
 /** Potencial como faixa de 1 a 5 estrelas (o número não aparece). */
 export function potTag(p) {
-  const n = estrelasPot(p);
+  const [lo, hi] = faixaPot(p), n = lo; // #492: na base, enquanto não revelado, é uma faixa
+  if (lo < hi) return `<span class="estrelas" aria-hidden="true" title="Potencial estimado">${'★'.repeat(lo)}<span class="incerta">${'★'.repeat(hi - lo)}</span><span class="apagada">${'★'.repeat(5 - hi)}</span></span><span class="sr">Potencial estimado: de ${lo} a ${hi} estrelas</span>`;
   return `<span class="estrelas" aria-hidden="true">${'★'.repeat(n)}<span class="apagada">${'★'.repeat(5 - n)}</span></span><span class="sr">Potencial: ${n} de 5 estrelas</span>`;
 }
 
 // selos do cartão: joia (5 estrelas), promissor (4) e último ano (dispensado na virada)
 function selos(p) {
-  const n = estrelasPot(p), L = [];
+  const n = faixaPot(p)[0], L = []; // #492: só o que o técnico já sabe
   if (n === 5) L.push('<span class="tag aviso">Joia</span>');
   else if (n === 4) L.push('<span class="tag ok">Promissor</span>');
   if (p.age >= BASE_IDADE_MAX) L.push('<span class="tag erro">Último ano</span>');
@@ -28,7 +29,7 @@ function selos(p) {
 const permanencia = p => p.age >= BASE_IDADE_MAX ? 'Sai da base na virada' : `Pode ficar até ${S.season + BASE_IDADE_MAX - p.age}`;
 
 function jovem(p, cheio) {
-  const nome = esc(p.name), id = esc(p.id), n = estrelasPot(p);
+  const nome = esc(p.name), id = esc(p.id), n = faixaPot(p)[0];
   return `<li class="base-card${n === 5 ? ' joia' : ''}">
     <div class="base-card-topo">${posTag(p)} <b>${nome}</b><span class="base-selos">${selos(p)}</span></div>
     <div class="base-card-meio">
@@ -47,7 +48,7 @@ const ORDENS = [['pot', 'Potencial'], ['ovr', 'Overall'], ['idade', 'Idade']];
 export function vBase() {
   const uc = userClub(), todos = uc.base || [], f = ui.bf, cheio = uc.players.length >= ELENCO_MAX;
   const base = filtrar(todos, f), proxima = S.season + 1;
-  const joias = todos.filter(p => estrelasPot(p) >= 4).length, ultimo = todos.filter(p => p.age >= BASE_IDADE_MAX).length;
+  const joias = todos.filter(p => faixaPot(p)[0] >= 4).length, ultimo = todos.filter(p => p.age >= BASE_IDADE_MAX).length;
   return `<div class="figma-base">
     <div class="stats">
       ${stat({ rotulo: 'Jovens na base', valor: todos.length, unid: `de ${BASE_MAX}`, pct: todos.length / BASE_MAX * 100 })}
