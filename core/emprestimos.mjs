@@ -1,9 +1,11 @@
-import { P, S, addFin, addNews, addNewsTodos, clubById, ehHumano, tec, userClub } from './estado.mjs';
+import { BASE_IDADE_MAX, BASE_MAX } from './base.mjs';
+import { P, S, addFin, addNews, addNewsTodos, clubById, divOf, divisions, ehHumano, tec, userClub } from './estado.mjs';
 import { novoContrato } from './contratos.mjs';
 import { clubeDe } from './estrangeiros.mjs';
 import { ehEuropaDoMercado } from './europa.mjs';
 import { movePlayer } from './mercado.mjs';
 import { ensureSquad, saidaAbaixoDoMinimo } from './partida.mjs';
+import { numeroLivre } from './posicoes.mjs';
 import { money, rnd } from './utils.mjs';
 
 /* ================= empréstimos ================= */
@@ -85,7 +87,41 @@ export function endLoan(l,back){ // back: devolve ao clube de origem
   const p=P[l.pid];if(!p||!back)return;
   const from=clubeDe(l.from),to=clubeDe(l.to);
   movePlayer(p,from,true);if(!ehEuropaDoMercado(to))ensureSquad(to);
-  const msg=`🔙 ${p.name} voltou ao ${from.name} (fim do empréstimo).`;addNews(msg,from.id);if(to.id!==from.id)addNews(msg,to.id);
+  const d=l.ovr0!=null?p.ovr-l.ovr0:null,evolucao=d==null?'':d>0?`, com overall ${p.ovr} (+${d})`:`, com overall ${p.ovr}`; // #495
+  const msg=`🔙 ${p.name} voltou ao ${from.name} (fim do empréstimo)${evolucao}.`;addNews(msg,from.id);if(to.id!==from.id)addNews(msg,to.id);
+  if(l.base&&p.age<=BASE_IDADE_MAX&&(from.base||[]).length<BASE_MAX){ // #495: saiu da base, volta para a base
+    from.players=from.players.filter(x=>x!==p);if(from.lineup)from.lineup=from.lineup.filter(id=>id!==p.id);delete P[p.id];(from.base??=[]).push(p);
+  }
+}
+
+/* #495: emprestar um jovem (até JOVEM_RODAR anos, do elenco ou direto da base) para jogar num clube da IA de divisão menor
+   (ou o mais fraco da mesma, se já está na última): o mais forte em que ele ainda seria titular (força até o overall dele + 2).
+   Dura 1 ano, como o empréstimo comum; a evolução extra vem da minutagem (#494), e a volta conta quanto ele cresceu. */
+export const JOVEM_RODAR=21;
+export function destinoParaRodar(p,uc){
+  const ds=divisions(),i=ds.indexOf(divOf(uc)),abaixo=ds.slice(i+1);
+  const livres=c=>!ehHumano(c)&&c.players.length<32&&!lotadoDeEmprestimos(c);
+  const L=S.clubs.filter(c=>livres(c)&&(abaixo.length?abaixo.includes(divOf(c)):divOf(c)===ds[i]));
+  const titular=L.filter(c=>c.strength<=p.ovr+2).sort((a,b)=>b.strength-a.strength);
+  return titular[0]||[...L].sort((a,b)=>a.strength-b.strength)[0]||null;
+}
+/** Regra: empresta um jovem do seu elenco ou da base para rodar. Devolve {erro} ou {ok, msg}. */
+export function emprestarParaRodar(pid){
+  const uc=userClub(),daBase=(uc.base||[]).find(x=>x.id===pid),p=daBase||P[pid];
+  if(!p||(!daBase&&p.clubId!==uc.id))return {erro:'Jogador inválido para esta ação.'};
+  if(p.age>JOVEM_RODAR)return {erro:`Só jovens de até ${JOVEM_RODAR} anos saem para rodar.`};
+  if(loanOf(p.id))return {erro:`${p.name} já está emprestado.`};
+  const to=destinoParaRodar(p,uc);if(!to)return {erro:'Nenhum clube tem vaga para recebê-lo agora.'};
+  if(daBase){
+    if(uc.players.length>=32)return {erro:'Seu elenco está cheio: ele precisa passar pelo elenco para sair emprestado.'};
+    uc.base=uc.base.filter(x=>x!==p);delete p.faixa;p.number=numeroLivre(uc,p);uc.players.push(p);P[p.id]=p;
+  }else{
+    const m=saidaAbaixoDoMinimo(uc,p);if(m)return {erro:m};
+    if(uc.players.length<=16)return {erro:'Seu elenco ficaria pequeno demais (mínimo 16).'};
+  }
+  const l={pid:p.id,from:uc.id,to:to.id,fim:UM_ANO(),ovr0:p.ovr,...(daBase&&{base:true})};
+  startLoan(l);
+  return {ok:true,msg:`${p.name} vai rodar no ${to.name} ${fimTxt(l)}.`};
 }
 // chamada a cada rodada, depois de S.round++, e no começo da temporada (empréstimo de 1 ano feito na rodada 0)
 export function processLoans(){

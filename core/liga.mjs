@@ -6,7 +6,7 @@
 import { escolherFocoBase, escolherRegiaoBase, investirBase, promoverDaBase, venderDaBase } from './base.mjs';
 import { escolherClube, fecharPassagem, gerarPropostas, pedirDemissao, recusarClubes } from './carreira.mjs';
 import { renovarContrato, renovarTodos } from './contratos.mjs';
-import { emprestimoJa, exercerOpcaoCompra, proporEmprestimo } from './emprestimos.mjs';
+import { emprestarParaRodar, emprestimoJa, exercerOpcaoCompra, proporEmprestimo } from './emprestimos.mjs';
 import { definirCantos, definirCobradores, unavailable } from './escalacao.mjs';
 import { RODADA_ESTADUAL } from './estadual.mjs';
 import { P, S, addNewsTodos, clubById, clubDo, criarJogo, ehHumano, tec, tecnicos, usarTecnico, userClub } from './estado.mjs';
@@ -114,6 +114,7 @@ const MERCADO = {
   investirBase: () => investirBase(), // #490
   regiaoBase: a => escolherRegiaoBase(String(a.regiao)), // #491
   focoBase: a => escolherFocoBase(String(a.pid), a.foco ? String(a.foco) : null), // #493
+  rodarJovem: a => emprestarParaRodar(String(a.pid)), // #495
   // entre técnicos (#36)
   proporTecnico: a => proporTecnico(a),
   aceitarProposta: a => aceitarProposta(a.id),
