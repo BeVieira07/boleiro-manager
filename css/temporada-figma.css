@@ -192,3 +192,14 @@
   .figma-confronto { gap: var(--e2); }
   .figma-financas .stat-valor, .figma-mercado .stat-valor { font-size: 28px; }
 }
+
+/* nível das categorias de base (#490) */
+.base-nivel { margin-bottom: var(--e4); }
+.base-pips { display: inline-flex; align-items: center; gap: 4px; }
+.base-pips i { width: 18px; height: 8px; border-radius: 4px; background: var(--linha2); }
+.base-pips i.on { background: var(--verde); }
+.base-pips b { margin-left: var(--e2); font-size: 13px; }
+.base-nivel table { width: 100%; }
+.base-nivel td.melhora { color: var(--verde-claro); font-weight: 700; }
+.base-nivel .acoes { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; margin-top: var(--e3); }
+@media (max-width: 520px) { .base-nivel table { font-size: 13px; } .base-nivel th, .base-nivel td { padding-inline: 6px; } }

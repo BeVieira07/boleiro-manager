@@ -1,5 +1,5 @@
 /* ================= categorias de base e potencial na tela (#50) ================= */
-import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, estrelasPot, promoverDaBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, custoProximoNivel, estrelasPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
 import { S, userClub } from '../../core/estado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { confirmar } from '../avisos.mjs';
@@ -55,6 +55,7 @@ export function vBase() {
       ${stat({ rotulo: 'No último ano', valor: ultimo, sub: ultimo ? 'Promova ou venda antes da virada' : 'Ninguém sai na virada', cor: ultimo ? 'var(--perigo-claro)' : '' })}
       ${stat({ rotulo: 'Elenco principal', valor: uc.players.length, unid: `de ${ELENCO_MAX}`, sub: cheio ? 'Cheio: venda alguém para promover' : `${ELENCO_MAX - uc.players.length} vagas para promover` })}
     </div>
+    ${investimento(uc)}
     <section class="card" aria-labelledby="titulo-base">
       <header class="card-topo"><h2 class="t3" id="titulo-base" tabindex="-1">Jovens da base</h2>
         <span class="muted">Sub-${BASE_IDADE_MAX} · novos jovens em ${proxima}</span></header>
@@ -71,6 +72,31 @@ export function vBase() {
 export function filtrarBase(campo, valor) {
   ui.bf[campo] = valor; if (campo === 'ord') ui.bf.dir = -1;
   render();
+}
+
+/* ---------- investimento nas categorias de base (#490) ---------- */
+const efeitos = (c, n) => {
+  const x = NIVEIS_BASE[n - 1];
+  return [['Jovens por ano', x.novos], ['Chance de craque', `${Math.round(x.craque * 100)}%`], ['Potencial', x.pot ? `+${x.pot}` : 'Normal'],
+    ['Crescimento por ano', `+${x.cresce[0]} a ${x.cresce[1]}`], ['Manutenção', x.manut ? `${money(manutencaoBase(c, n))}/ano` : 'Sem custo']];
+};
+function investimento(c) {
+  const n = nivelBase(c), max = NIVEIS_BASE.length, custo = custoProximoNivel(c), agora = efeitos(c, n), depois = n < max ? efeitos(c, n + 1) : null;
+  return `<section class="card base-nivel" aria-labelledby="titulo-nivel">
+    <header class="card-topo"><h2 class="t3" id="titulo-nivel">Categorias de base</h2>
+      <span class="base-pips" role="img" aria-label="Nível ${n} de ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}<b>Nível ${n}</b></span></header>
+    <div class="tw"><table><thead><tr><th scope="col">Efeito</th><th scope="col">Agora</th>${depois ? `<th scope="col">Nível ${n + 1}</th>` : ''}</tr></thead>
+      <tbody>${agora.map(([k, v], i) => `<tr><td class="muted">${k}</td><td>${v}</td>${depois ? `<td${depois[i][1] !== v ? ' class="melhora"' : ''}>${depois[i][1]}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+    ${depois ? `<div class="acoes"><button type="button" class="btn" data-acao="investirNaBase"${c.balance < custo ? ` disabled title="Caixa insuficiente"` : ''}>Investir ${money(custo)}</button>
+      <span class="muted">Caixa: ${money(c.balance)}</span></div>` : '<p class="muted">Base no nível máximo.</p>'}
+  </section>`;
+}
+export function investirNaBase() {
+  const c = userClub(), custo = custoProximoNivel(c); if (custo == null) return;
+  confirmar({ titulo: `Investir ${money(custo)} na base?`, texto: `A base sobe para o nível ${nivelBase(c) + 1}. A manutenção passa a ${money(manutencaoBase(c, nivelBase(c) + 1))} por temporada, cobrada na virada.`, ok: 'Investir' }, () => {
+    if (ui.liga) return mercadoLiga({ tipo: 'investirBase' });
+    const r = investirBase(); feito(r, r.msg);
+  });
 }
 
 export function promoverBase(id) {
