@@ -19,6 +19,11 @@ import { concluirDataPlayoff, resultadoPlayoff } from './playoffs.mjs';
 import { regraLiga } from './campeonatos.mjs';
 import { limparSuspensao } from './escalacao.mjs';
 
+/* #494: jovem que joga como titular evolui mais. p.jt = jogos como titular na temporada (todas as competições, também
+   emprestado); na virada, quem tinha até MINUTAGEM_IDADE anos ganha +1 com 10 jogos e +2 com 25, até o potencial. */
+export const MINUTAGEM_IDADE=21, MINUTAGEM=[[25,2],[10,1]];
+export const bonusMinutagem=p=>p.age-1<=MINUTAGEM_IDADE?(MINUTAGEM.find(([n])=>(p.jt||0)>=n)?.[1]||0):0; // chamada depois do p.age++
+
 /* ================= fim de temporada ================= */
 // regra: fecha a temporada (premiação, histórico, diretoria). Devolve o resumo, ou null se já foi fechada.
 export function fecharTemporada(){
@@ -76,6 +81,7 @@ export function iniciarTemporada(){
       p.age++;
       const d=p.age<=21?ri(1,4):p.age<=24?ri(0,3):p.age<=29?ri(-1,1):p.age<=32?ri(-2,0):ri(-4,-1);
       p.ovr=clamp(d>0?Math.max(p.ovr,Math.min(p.ovr+d,tetoOvr(p))):p.ovr+d,40,95);p.oT=p.ovr;p.goals=0; // sobe só até o potencial (#50); oT: o teto da forma conta depois da idade (#44)
+      const bm=bonusMinutagem(p);if(bm){p.ovr=Math.min(p.ovr+bm,Math.max(p.ovr,tetoOvr(p)));p.oT=p.ovr;addNews(`⏱️ ${p.name} ganhou rodagem como titular e subiu para ${p.ovr}.`,c.id)}delete p.jt; // #494
       if(p.age>=37){addNews(`👋 ${p.name} se aposentou.`,c.id);S.loans=(S.loans||[]).filter(l=>l.pid!==p.id);continue} // #367: sem empréstimo pendurado
       refreshEconomics(p);keep.push(p);
     }

@@ -27,6 +27,7 @@ function atualizarFormaDoJogo(g,xiDe){
       if(p.o0==null)p.o0=p.ovr;
       if(p.oT==null)p.oT=p.o0;
       let f=(p.forma||0)*0.93;
+      if(xi.includes(p.id))p.jt=(p.jt||0)+1; // #494: jogos como titular na temporada
       if(xi.includes(p.id)||gols[p.id])f+=0.04+0.3*res+0.5*(gols[p.id]||0);
       else if(!unavailable(p))f-=0.13;
       const d=p.ovr-p.oT;
