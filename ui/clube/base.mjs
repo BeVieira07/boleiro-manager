@@ -9,6 +9,7 @@ import { mercadoLiga } from '../liga/ligajogo.mjs';
 import { feito } from './mercado.mjs';
 import { chipsGrupo, filtrar } from './jogadores.mjs';
 import { posTag } from './posicoes.mjs';
+import { rodarBtn } from './emprestimos.mjs';
 import { render } from '../telas.mjs';
 
 /** Potencial como faixa de 1 a 5 estrelas (o número não aparece). */
@@ -52,6 +53,7 @@ function jovem(p, cheio) {
     <div class="acoes">
       <button type="button" class="btn sm" data-acao="promoverBase|${id}" aria-label="Promover ${nome} ao elenco"${cheio ? ` disabled title="Elenco principal cheio (${ELENCO_MAX})"` : ''}>Promover</button>
       <button type="button" class="btn sec sm" data-acao="venderBase|${id}" aria-label="Vender ${nome}">Vender</button>
+      ${rodarBtn(p)}
     </div>
   </li>`;
 }
