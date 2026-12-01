@@ -1,4 +1,4 @@
-import { checarRevelacoes } from './base.mjs';
+import { checarRevelacoes, propostasPelaBase } from './base.mjs';
 import { jogarContinentais } from './continental.mjs';
 import { concluirCopa, jogarCopa } from './copa.mjs';
 import { renovarPropostasDeClubes } from './carreira.mjs';
@@ -110,6 +110,7 @@ export function sortearPropostas(t,uc,marca=''){
         addNews(`🤝 ${b.name} quer ${p.name} emprestado por 1 ano, com o salário dividido. Responda no painel do clube.`,uc.id);}
     }
   }
+  propostasPelaBase(t,uc,marca); // #498
 }
 
 // regra: joga a rodada atual. Devolve {erro, tecnico}, {demitido}, {fim} ou {jogos, meu, copa} (meu = jogo do técnico da vez;

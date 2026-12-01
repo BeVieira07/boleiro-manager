@@ -1,3 +1,4 @@
+import { jogadorDaOferta } from '../../core/base.mjs';
 import { loanOf, wageBill } from '../../core/emprestimos.mjs';
 import { DIVS, P, S, clubById, divOf, divisions, ehHumano, jogaNoBrasil, tec, userClub } from '../../core/estado.mjs';
 import { clubeDe, competicaoDe, ehEstrangeiro, todosEstrangeiros } from '../../core/estrangeiros.mjs';
@@ -134,11 +135,11 @@ function porClube(jogadores, f) {
 function listarPropostas(recebidas) {
   if (!recebidas.length) return '<p class="card muted" role="status">Você ainda não tem propostas em aberto. Quando um clube fizer uma oferta por um jogador seu, ela aparece aqui.</p>';
   return `<ul class="mer-propostas" role="list" aria-label="Propostas recebidas">${recebidas.map(o => {
-    const p = P[o.pid], clube = clubeDe(o.from), nome = esc(clube?.name || 'Clube indisponível');
+    const p = jogadorDaOferta(o), clube = clubeDe(o.from), nome = esc(clube?.name || 'Clube indisponível');
     const valor = o.emprestimo ? 'Empréstimo 1 ano (salário 50/50)' : money(o.amount);
     const rotulo = `proposta de ${nome} por ${esc(p.name)}`;
     return `<li class="card mer-proposta">
-      <h2 class="t3">${esc(p.name)}</h2>
+      <h2 class="t3">${esc(p.name)}${o.base ? ' <span class="tag info">Base</span>' : ''}</h2>
       <div class="mer-proposta-clube">${clube ? crest(clube) : ''}<span>${nome}</span></div>
       <div><p><strong>${valor}</strong></p><p class="muted">Valor de mercado: ${money(p.value)}</p><p class="muted">Válida até a rodada ${o.until + 1}</p></div>
       <div class="acoes">
@@ -207,7 +208,7 @@ export function comprarJa(pid){
 export function acceptOffer(oid) {
   const o = propostasAbertas().find(x => x.id === oid);
   if (!o) { avisar('Proposta não encontrada.', 'erro'); return }
-  const p = P[o.pid], clube = clubeDe(o.from), nome = clube?.name || 'clube que fez a proposta';
+  const p = jogadorDaOferta(o), clube = clubeDe(o.from), nome = clube?.name || 'clube que fez a proposta';
   const txt = o.emprestimo ? `${p.name} foi emprestado ao ${nome} por 1 ano.` : `Negócio fechado: ${p.name} vendido ao ${nome} por ${money(o.amount)}.`;
   if (ui.liga) return mercadoLiga({ tipo: 'aceitar', oid }, txt);
   if (!clube) { avisar('Não foi possível localizar o clube da proposta.', 'erro'); return }
