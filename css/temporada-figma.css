@@ -208,3 +208,4 @@
 .base-regiao .chip:disabled { opacity: .45; cursor: not-allowed; }
 .base-treino { display: flex; align-items: center; gap: var(--e2); font-size: 13px; }
 .base-treino select { flex: 1; min-width: 0; }
+.base-pedido { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); flex-wrap: wrap; padding: var(--e2) var(--e3); border: 1px solid var(--ouro-borda); border-radius: var(--r-sm); background: var(--ouro-esc); font-size: 13px; }

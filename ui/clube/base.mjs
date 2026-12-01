@@ -1,5 +1,5 @@
 /* ================= categorias de base e potencial na tela (#50) ================= */
-import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, custoRegiao, escolherFocoBase, escolherRegiaoBase, FOCOS_BASE, focoPermitido, faixaPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, assinarContratoBase, custoRegiao, escolherFocoBase, escolherRegiaoBase, FOCOS_BASE, focoPermitido, faixaPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
 import { S, clubById, userClub } from '../../core/estado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { confirmar } from '../avisos.mjs';
@@ -25,10 +25,21 @@ function selos(p) {
   if (n === 5) L.push('<span class="tag aviso">Joia</span>');
   else if (n === 4) L.push('<span class="tag ok">Promissor</span>');
   if (p.age >= BASE_IDADE_MAX) L.push('<span class="tag erro">Último ano</span>');
+  if (p.salarioPro) L.push('<span class="tag info">Profissional</span>'); // #499
   return L.join('');
 }
 const permanencia = p => p.age >= BASE_IDADE_MAX ? 'Sai da base na virada' : `Pode ficar até ${S.season + BASE_IDADE_MAX - p.age}`;
 
+// #499: pedido do primeiro contrato profissional
+function pedido(p) {
+  if (!p.pedido) return '';
+  return `<div class="base-pedido"><span>Pede contrato: <b>${money(p.pedido.salario)}</b> por rodada, até a rodada ${p.pedido.ate.r}</span>
+    <button type="button" class="btn sm" data-acao="assinarNaBase|${esc(p.id)}" aria-label="Assinar contrato de ${esc(p.name)}">Assinar</button></div>`;
+}
+export function assinarNaBase(id) {
+  if (ui.liga) return mercadoLiga({ tipo: 'assinarBase', pid: id });
+  const r = assinarContratoBase(id); feito(r, r.msg);
+}
 // #493: foco de treino (da posição: cresce mais; de outra: cresce menos e pode trocar de posição)
 function treino(p) {
   const id = esc(p.id), dica = f => FOCOS_BASE[f].pos === p.pos ? ' (cresce mais)' : ' (pode mudar de posição)';
@@ -49,6 +60,7 @@ function jovem(p, cheio) {
       <div class="base-pot"><span class="muted">Potencial</span>${potTag(p)}</div>
     </div>
     <p class="base-card-info muted">${p.age} anos · ${permanencia(p)} · ${money(p.value)}</p>
+    ${pedido(p)}
     ${treino(p)}
     <div class="acoes">
       <button type="button" class="btn sm" data-acao="promoverBase|${id}" aria-label="Promover ${nome} ao elenco"${cheio ? ` disabled title="Elenco principal cheio (${ELENCO_MAX})"` : ''}>Promover</button>
@@ -79,7 +91,7 @@ export function vBase() {
       ${base.length ? `<ul class="base-lista" role="list">${base.map(p => jovem(p, cheio)).join('')}</ul>` : '<p class="muted">Nenhum jovem nessa posição.</p>'}`
         : `<p class="muted">Nenhum jovem na base agora. Novos jovens chegam no início da temporada ${proxima}.</p>`}
     </section>
-    <p class="muted nota">Jovens da base ficam fora da folha salarial. Quem passa dos ${BASE_IDADE_MAX} anos sem ser promovido é dispensado.</p>
+    <p class="muted nota">Jovens da base ficam fora da folha salarial, menos os que assinaram contrato profissional. Quem passa dos ${BASE_IDADE_MAX} anos sem ser promovido é dispensado.</p>
   </div>`;
 }
 
