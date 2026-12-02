@@ -55,3 +55,46 @@ test('no Mercado, os marcados pela IA aparecem à venda ou para empréstimo', ()
   assert.ok(n > 0);
   assert.ok(j.run(`(()=>{ui.mf.ord='ovr';ui.mf.dir=1;return corpoMercado().linhas})()`).match(/À venda|Para empréstimo/));
 });
+
+// #413: oferta por jogador à venda só vem de clube que paga, com vaga, da mesma série ou vizinha, sem repetir
+test('ofertas por jogadores à venda: comprador com caixa, série vizinha e sem oferta repetida', () => {
+  const j = novo();
+  const r = JSON.parse(j.run(`(()=>{
+    const uc=userClub(),t=tec(),ds=divisions(),vistas=new Set(),o={total:0,semCaixa:0,longe:0,repetida:0};
+    for(let n=0;n<80&&S.round<S.fixtures.length&&!t.demitido;n++){
+      t.confBaixa=0;if(validateLineup())uc.lineup=autoXI(uc);
+      for(const p of uc.players.slice(0,8))p.listed=true; // 8 à venda
+      const caixa=Object.fromEntries(S.clubs.map(c=>[c.id,c.balance]));
+      playRound();
+      for(const of of t.offers.filter(x=>!vistas.has(x.id)&&!x.id.startsWith('oe')&&x.id[0]==='o')){
+        vistas.add(of.id);o.total++;
+        const b=clubById(of.from);
+        if(caixa[b.id]<of.amount)o.semCaixa++;
+        if(Math.abs(ds.indexOf(divOf(b))-ds.indexOf(divOf(uc)))>1)o.longe++
+        if(t.offers.filter(x=>x.pid===of.pid&&x.from===of.from).length>1)o.repetida++;
+      }
+    }
+    return JSON.stringify(o)})()`));
+  assert.ok(r.total >= 10, `só ${r.total} ofertas na temporada`);
+  assert.equal(r.semCaixa, 0, 'oferta de clube sem caixa');
+  assert.equal(r.longe, 0, 'oferta de série distante');
+  assert.equal(r.repetida, 0, 'oferta repetida do mesmo clube pelo mesmo jogador');
+});
+
+// #413: a janela não repete a oferta que o clube já fez pelo jogador quando estava à venda (caso achado na revisão do PR #425)
+test('proposta espontânea da janela não duplica oferta aberta do mesmo clube pelo mesmo jogador', () => {
+  // #441: cenário montado (antes era a semente 87 com uma oferta do Bragantino, que mudava a cada recalibração dos overalls):
+  // só um clube da IA tem caixa, e ele já tem oferta aberta por todos os jogadores do técnico
+  const j = novo();
+  const r = j.run(`(()=>{
+    const uc=userClub(),t=tec(),ia=S.clubs.filter(c=>!ehHumano(c)&&divOf(c)===divOf(uc)).sort((a,b)=>a.strength-b.strength),x=ia[0];
+    for(const c of S.clubs)if(!ehHumano(c))c.balance=c===x?1000:0;
+    let repetidas=0;
+    for(let s=1;s<=30;s++){
+      t.offers=uc.players.map(p=>({id:'o'+p.id,pid:p.id,from:x.id,amount:1,until:99}));
+      S.rng=s;S.round=0;janelaIA();
+      const pares=t.offers.map(o=>o.pid+' '+o.from);repetidas+=pares.length-new Set(pares).size;
+    }
+    return repetidas})()`);
+  assert.equal(r, 0);
+});

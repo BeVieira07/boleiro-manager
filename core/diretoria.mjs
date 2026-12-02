@@ -1,6 +1,7 @@
 import { registrarTemporada, sairDoClube } from './carreira.mjs';
+import { regraLiga } from './campeonatos.mjs';
 import { wageBill } from './emprestimos.mjs';
-import { DIVS, MOVE_N, S, addNews, bilheteriaBase, clubById, clubDo, divOf, divisions, hasTwoDivs, seasonPrize, table, tec, tvQuota, userClub } from './estado.mjs';
+import { DIVS, S, addNews, bilheteriaBase, clubById, clubDo, divOf, rodadasDaDivisao, seasonPrize, table, tec, tvQuota, zonasDaDivisao } from './estado.mjs';
 import { clamp } from './utils.mjs';
 
 /* ================= confiança da diretoria (#11) =================
@@ -10,13 +11,13 @@ import { clamp } from './utils.mjs';
 export const CONF_INICIO=60,DEMISSAO_NIVEL=10,DEMISSAO_RODADAS=3;
 export const FAIXAS=[[80,'Segurança total'],[55,'Estável'],[30,'Em risco'],[0,'Demissão iminente']];
 export const faixaConf=c=>FAIXAS.find(f=>c>=f[0])[1];
-/* finanças (#48). Receita esperada por rodada: cota de TV + meia bilheteria (um jogo em casa a cada dois), sem a premiação.
+/* finanças (#48). Receita esperada por rodada regular da liga: cota de TV + meia bilheteria (um jogo em casa a cada dois).
    A folha só pesa acima de FOLHA_LIMITE vezes a receita: no elenco padrão a mais alta começa em 1,41 e passa de 1,7 com a evolução
    dos jogadores (Flamengo, que fecha a temporada no vermelho); os outros 79 clubes ficam abaixo do limite, ou perto dele.
    Caixa em queda: QUEDA_RODADAS rodadas seguidas no vermelho e, no ritmo delas (a mediana, para uma compra isolada não pesar),
    nem a premiação da meta cobre o buraco até o fim da temporada. O elenco padrão perde dinheiro por rodada e fecha a conta na premiação. */
 export const FOLHA_LIMITE=1.6,QUEDA_RODADAS=4;
-export const receitaEsperada=c=>tvQuota(divOf(c))+Math.max(0,bilheteriaBase(c))/2;
+export const receitaEsperada=c=>tvQuota(c)+bilheteriaBase(c)/2;
 export const folhaSobreReceita=c=>wageBill(c)/receitaEsperada(c);
 export function fatoresFinanceiros(uc,meta){
   const fat=[],q=folhaSobreReceita(uc);
@@ -25,18 +26,30 @@ export function fatoresFinanceiros(uc,meta){
   if(uc.balance<0)fat.push({t:'Caixa negativo',v:-1.5});
   else if(saldos.length===QUEDA_RODADAS&&saldos.every(x=>x<0)){
     const o=[...saldos].sort((a,b)=>a-b),ritmo=(o[1]+o[2])/2,premio=meta?seasonPrize(divOf(uc),meta.alvo):0;
-    if(uc.balance+ritmo*(S.fixtures.length-S.round)+premio<0)fat.push({t:`Caixa em queda há ${QUEDA_RODADAS} rodadas`,v:-0.8});
+    if(uc.balance+ritmo*Math.max(0,rodadasDaDivisao(divOf(uc))-S.round)+premio<0)fat.push({t:`Caixa em queda há ${QUEDA_RODADAS} rodadas`,v:-0.8});
   }
   return fat;
 }
 /** Meta que a diretoria de um clube cobra, pela força dele na série: {texto, alvo}. */
-export function metaDe(uc){
-  const d=divOf(uc),ds=divisions(),di=ds.indexOf(d),n=S.clubs.filter(c=>divOf(c)===d).length;
-  const esp=1+S.clubs.filter(c=>divOf(c)===d&&c.strength>uc.strength).length; // posição esperada pela força
-  // #382: Libertadores só na Série A; a série mais alta de uma liga sem a A não tem vaga nem acesso, só título
-  const mv=hasTwoDivs()?MOVE_N():4,top=di===0?(d==='A'?6:2):mv,bottom=!hasTwoDivs()?4:di===ds.length-1?0:mv;
-  const texto=esp<=2?'Lutar pelo título':esp<=top?(d==='A'?'Vaga na Libertadores':`Acesso à ${DIVS[ds[di-1]]}`):bottom&&esp>n-bottom?'Evitar o rebaixamento':'Terminar no meio da tabela';
-  return {texto,alvo:esp<=2?3:esp<=top?top:bottom&&esp>n-bottom?n-bottom:Math.min(n,esp+1)}; // alvo: pior posição aceita
+export function metaDe(uc,clubes=S.clubs){
+  const d=divOf(uc),concorrentes=clubes.filter(c=>divOf(c)===d),n=concorrentes.length;
+  // posição esperada pela força; no empate, desempata pelo id (#441: com vários empatados no topo, ninguém ficava com a meta de acesso)
+  const esp=1+concorrentes.filter(c=>c.strength>uc.strength||(c.strength===uc.strength&&c.id<uc.id)).length;
+  const {acima,acessoDireto,rebaixamento,playoffAte,repescagem}=zonasDaDivisao(d,clubes);
+  const metas=regraLiga(d)?.metas;
+  if(metas){
+    if(metas.titulo&&esp<=metas.titulo.ate)return {texto:'Lutar pelo título',alvo:metas.titulo.alvo};
+    if(esp<=metas.vagaEuropeia)return {texto:'Vaga europeia',alvo:metas.vagaEuropeia};
+    if(esp<=acessoDireto)return {texto:`Acesso direto à ${DIVS[acima]}`,alvo:acessoDireto};
+    if(esp<=playoffAte)return {texto:'Chegar ao mata-mata do acesso',alvo:playoffAte};
+  }else{
+    if(esp<=2)return {texto:'Lutar pelo título',alvo:3};
+    if(d==='A'&&esp<=6)return {texto:'Vaga na Libertadores',alvo:6}; // #382
+    if(esp<=acessoDireto)return {texto:`Acesso à ${DIVS[acima]}`,alvo:acessoDireto};
+  }
+  const salvo=repescagem?repescagem-1:n-rebaixamento;
+  if(esp>salvo)return {texto:'Evitar o rebaixamento',alvo:salvo};
+  return {texto:'Terminar no meio da tabela',alvo:Math.min(n,esp+1)};
 }
 export function definirMeta(t=tec()){t.meta=metaDe(clubDo(t))}
 export function migrarDiretoria(estado){for(const t of Object.values(estado.managers||{})){if(t.conf==null){t.conf=CONF_INICIO;t.confBaixa=0;t.confFat=[]}if(!t.meta)definirMeta(t)}}

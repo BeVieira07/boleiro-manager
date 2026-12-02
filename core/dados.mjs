@@ -1,5 +1,5 @@
 import { S, divOf } from './estado.mjs';
-import { sorteiaPosD } from './posicoes.mjs';
+import { numeroLivre, sorteiaPosD } from './posicoes.mjs';
 import { clamp, hashStr, mulberry32, pick, ri } from './utils.mjs';
 
 /* ================= dados base (Série A 2026) ================= */
@@ -31,15 +31,17 @@ export const LN=['Silva','Santos','Oliveira','Souza','Lima','Pereira','Costa','R
 export const SQUAD_SHAPE={G:3,D:8,M:9,A:6};
 export const SQUAD_MIN={G:2,D:6,M:5,A:4};
 
-export function fakePlayer(clubId,i,strength,pos,r,ageRange){
-  return {id:'s'+clubId+'_'+i+'_'+Math.floor(r()*1e6),name:pick(FN,r)+' '+pick(LN,r),age:ageRange?ri(ageRange[0],ageRange[1],r):ri(18,34,r),pos,pd:sorteiaPosD(pos,r),number:i+1,photo:null,amar:0};
+export function fakePlayer(c,i,pos,r,ageRange){
+  const p={id:'s'+c.id+'_'+i+'_'+Math.floor(r()*1e6),name:pick(FN,r)+' '+pick(LN,r),age:ageRange?ri(ageRange[0],ageRange[1],r):ri(18,34,r),pos,pd:sorteiaPosD(pos,r),photo:null,amar:0};
+  p.number=numeroLivre(c,p);
+  return p;
 }
 export function sampleData(){
   const r=mulberry32(2026);
   const clubs=BASE_CLUBS.map((b,ci)=>{
-    const id='c'+ci; const players=[]; let i=0;
-    for(const [pos,n] of Object.entries(SQUAD_SHAPE)) for(let k=0;k<n;k++) players.push(fakePlayer(id,i++,b[2],pos,r));
-    return {id,name:b[0],short:b[1],color:b[3],logo:null,strength:b[2],players};
+    const c={id:'c'+ci,name:b[0],short:b[1],color:b[3],logo:null,strength:b[2],players:[]}; let i=0;
+    for(const [pos,n] of Object.entries(SQUAD_SHAPE)) for(let k=0;k<n;k++) c.players.push(fakePlayer(c,i++,pos,r));
+    return c;
   });
   return {source:'sample',season:2026,createdAt:new Date().toISOString(),clubs};
 }
@@ -53,25 +55,27 @@ export function refStrength(c,clubs){
   return OVR_CENTRO[dv]+(c.strength-mesmos.reduce((s,x)=>s+x.strength,0)/mesmos.length);
 }
 // Overall do jogador, em ordem de prioridade:
+//  0. p.ovrEA — overall do EA FC 27 (data/overalls-ea.json, #441), acima de tudo
 //  1. p.ovrM  — valor escolhido à mão (data/overalls-manual.json)
 //  2. p.base  — calculado da nota média e dos minutos reais (npm run notas), misturado com a estimativa conforme p.conf
 //  3. Séries A e B: valor de mercado real do Transfermarkt (p.vm, em milhões de €; #174), com a idade pesando
 //  4. estimativa pela força do clube e idade, com pouco sorteio; quem jogou pouco ou nada (p.mn) fica mais baixo
 // Quem não tem nota manual nunca passa do teto da idade (jovem de base não é craque sem alguém escrever que é).
-const fatorIdade=a=>a<=21?1.4:a<=24?1.2:a<=28?1:a<=31?0.7:0.4; // o mesmo de valueOf: jovem vale mais, veterano menos
+export const fatorIdade=a=>a<=21?1.4:a<=24?1.2:a<=28?1:a<=31?0.7:0.4; // jovem vale mais, veterano menos
 /** Overall que um valor de mercado (milhões de €) sugere, para a idade: 0 → 55, 1 → 64, 5 → 72, 15 → 78, 40 → 85. */
 const ACRESCIMO_SERIE={A:0,B:4}; // o valor de mercado cai de uma série para outra mais do que o nível de jogo: sem isso, a B ficava igual à C
 export const ovrDeValor=(v,a,serie='A')=>62.4+(ACRESCIMO_SERIE[serie]||0)+6*Math.log(v/Math.sqrt(fatorIdade(a))+0.3);
 export const tetoIdade=a=>a<=17?62:a<=19?68:a<=21?74:95;
-export function rate(p,ref,serie){
+export function rate(p,ref,serie,{ converterValor=ovrDeValor, ajusteIdade }={}){
+  if(p.ovrEA!=null)return p.ovrEA; // #441: overall do EA FC 27 (data/overalls-ea.json), acima de tudo
   if(p.ovrM!=null)return clamp(Math.round(p.ovrM),40,95);
   const r=mulberry32(hashStr(p.id+'|'+p.name));
   const a=p.age||25;
-  const ageAdj=a<=19?-6:a<=21?-3:a<=23?-1:a<=30?1:a<=32?0:a<=34?-2:-4;
+  const ageAdj=ajusteIdade?.(a)??(a<=19?-6:a<=21?-3:a<=23?-1:a<=30?1:a<=32?0:a<=34?-2:-4);
   let h=ref-1+(r()+r()+r()-1.5)*6+ageAdj;
   if(p.mn!=null&&p.mn<600)h-=4;
   const porValor=serie==='A'||serie==='B';
-  if(porValor&&p.vm!=null)h=ovrDeValor(p.vm,a,serie)+(r()+r()-1)*1.5; // o mesmo valor não empata: um pouco de sorteio fixo por jogador
+  if(porValor&&p.vm!=null)h=converterValor(p.vm,a,serie)+(r()+r()-1)*1.5; // o mesmo valor não empata: um pouco de sorteio fixo por jogador
   else if(porValor)h=Math.min(h-4,ref-5); // não casou com o Transfermarkt (reserva, base ou já saiu): nível de banco do clube, nunca de craque
   if(p.base!=null){const w=p.conf??1;h=w*p.base+(1-w)*h}
   return clamp(Math.round(Math.min(h,tetoIdade(a))),40,93);
@@ -83,7 +87,7 @@ export function forcaDoElenco(c){
   return xi.length?Math.round(xi.reduce((s,x)=>s+x,0)/xi.length):c.strength;
 }
 export function valueOf(p){
-  const af=p.age<=21?1.4:p.age<=24?1.2:p.age<=28?1:p.age<=31?0.7:0.4;
+  const af=fatorIdade(p.age);
   return Math.round(0.3*Math.pow(1.13,p.ovr-50)*af*10)/10 || 0.1;
 }
 // O salário segue o valor de mercado, vezes o aumento negociado na renovação (p.aum).

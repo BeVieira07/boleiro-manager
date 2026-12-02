@@ -16,7 +16,7 @@ export const novaSemente=()=>(Math.random()*4294967296)|0; // único uso de Math
 export const ri=(a,b,r=rnd)=>a+Math.floor(r()*(b-a+1));
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const pick=(arr,r=rnd)=>arr[Math.floor(r()*arr.length)];
-export function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+export function shuffle(a,r=rnd){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 export function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 export function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 export function money(m, casas=1){
@@ -25,6 +25,6 @@ export function money(m, casas=1){
   const valor=m>=1?mi+' mi':Math.round(m*1000)+' mil';
   return (neg?'-':'')+'R$ '+valor;
 }
-export function poisson(l){const L=Math.exp(-l);let k=0,p=1;do{k++;p*=rnd()}while(p>L);return k-1}
+export function poisson(l,r=rnd){const L=Math.exp(-l);let k=0,p=1;do{k++;p*=r()}while(p>L);return k-1}
 export const PORD={G:0,D:1,M:2,A:3};
 export const FORMS={'4-4-2':[4,4,2],'4-3-3':[4,3,3],'3-5-2':[3,5,2],'4-5-1':[4,5,1],'5-3-2':[5,3,2],'3-4-3':[3,4,3]};

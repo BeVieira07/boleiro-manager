@@ -1,15 +1,16 @@
 import { COPA } from '../../core/copa.mjs';
 import { esc } from '../../core/utils.mjs';
 import { S, tec, tecnicos, usarTecnico, userClub } from '../../core/estado.mjs';
-import { autoXI, concluirRodadaCopa, confirmarRodada, jogarRodada, validateLineup } from '../../core/motor.mjs';
+import { concluirRodadaCopa, confirmarRodada, jogarRodada } from '../../core/motor.mjs';
 import { demissao } from '../clube/diretoria.mjs';
+import { avisarPropostasNovas, idsDasPropostas } from '../clube/propostas-recebidas.mjs';
 import { save, ui } from '../estado.mjs';
 import { conflito } from '../inicio/saves.mjs';
 import { seasonEnd } from '../partida/partida.mjs';
 import { encerrarVivo, iniciarVivo, penaltisDoJogo, vivoAtivo } from '../partida/aovivo.mjs';
 import { icone } from '../icones.mjs';
 import { render } from '../telas.mjs';
-import { avisar, confirmar } from '../avisos.mjs';
+import { avisar } from '../avisos.mjs';
 import { bloqueadoNaLiga, botaoLiga } from '../liga/ligajogo.mjs';
 import { prefs, verAoVivo } from '../inicio/configuracoes.mjs';
 import { rotuloRodada } from './estadual.mjs';
@@ -17,18 +18,23 @@ import { rotuloRodada } from './estadual.mjs';
 export function playRound(aoVivo=true){
   if(bloqueadoNaLiga())return; // na liga, quem joga a rodada é o servidor (#34)
   encerrarVivo(); // a rodada anterior ao vivo, se ficou aberta, termina aqui
-  const solo=tecnicos().length===1;
+  const tecnicosLocais=tecnicos(), solo=tecnicosLocais.length===1;
+  const ofertasAntes=idsDasPropostas(tecnicosLocais[0]); // ao fim da rodada, a vez volta ao primeiro técnico
   const r=jogarRodada({adiarCopa:aoVivo&&prefs().aoVivo!=='nunca', assistir:aoVivo?g=>verAoVivo(g,S.round+(g.uf?0:1)):null});
   if(r.demitido){if(r.tecnico)usarTecnico(r.tecnico);demissao();return} // #37: escolher o novo clube antes da rodada
   if(r.fim){seasonEnd();return}
+  if(r.convites){render();return} // #484: a janela dos convites abre no render
   if(r.erro){if(r.tecnico)usarTecnico(r.tecnico);avisar(r.erro,'erro');ui.view=r.faltam?'clube':'escalacao';render();return}
   const games=r.jogos,mine=r.meu;
   ui.lastRound=r.estadual?{pre:r.estadual.dia,games}:{round:S.round,games}; // #132: data do estadual
   const c0=conflito.n;save();
   if(conflito.n!==c0)return; // #412: aba desatualizada: o aviso de recarregar vem primeiro; não abre o ao vivo nem os resultados da campanha velha
+  avisarPropostasNovas(ofertasAntes);
   if(!aoVivo)return;
   const temCopa=!!S.copa?.pendente, seguir=temCopa?retomarCopa:mostrarResultados;
-  if(mine&&(solo?mine.expulsaoAoVivo===userClub().id:verAoVivo(mine)))iniciarVivo(games,mine,seguir,{estadual:r.estadual?.dia,proximo:temCopa?COPA:null});
+  if(mine&&(solo?mine.expulsaoAoVivo===userClub().id:verAoVivo(mine)))iniciarVivo(games,mine,seguir,{
+    estadual:r.estadual?.dia,proximo:temCopa?COPA:null,aoTerminar:mine.playoff?()=>{if(mine.penInterativa)save()}:null
+  });
   else seguir();
 }
 function fecharCopaAoVivo(){concluirRodadaCopa();save()}
@@ -55,19 +61,6 @@ export function retomarCopa(){
     else save();
   }});
 }
-export function simToEnd(){
-  if(bloqueadoNaLiga())return;
-  confirmar({dispensavel:true,titulo:'Simular até o fim?',texto:`As ${S.fixtures.length-S.round} rodadas restantes serão jogadas sem você assistir. Lesionados e suspensos são trocados pela escalação automática.`,ok:'Simular'},()=>{
-    const c0=conflito.n;
-    while(S.round<S.fixtures.length&&!tec().demitido&&conflito.n===c0){
-      const err=validateLineup();if(err){userClub().lineup=autoXI(userClub())}
-      playRound(false);
-    }
-    if(conflito.n!==c0)return; // #412: aba desatualizada: para de simular em memória
-    ui.view='tabela';render();if(S.round>=S.fixtures.length)seasonEnd();if(tec().demitido)demissao(); // #366: demitido no meio, a temporada continua
-  });
-}
-
 // revezamento: confirma a vez do técnico atual; quando todos confirmaram, joga a rodada
 export function confirmarVez(){
   if(bloqueadoNaLiga())return;
