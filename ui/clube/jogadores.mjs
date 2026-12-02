@@ -1,6 +1,6 @@
 /* ================= tabela de jogadores: filtros, busca e ordenação (#60, #63) =================
    Usada pelo Elenco e pelo Mercado. O estado de cada tabela (grupo, busca, coluna e direção) fica em ui[chave]. */
-import { estrelasPot } from '../../core/base.mjs';
+import { faixaPot } from '../../core/base.mjs';
 import { energiaDe } from '../../core/energia.mjs';
 import { POSD_ORDEM, posDSigla } from '../../core/posicoes.mjs';
 import { esc, norm } from '../../core/utils.mjs';
@@ -11,7 +11,7 @@ export const GRUPOS = [['', 'Todos'], ['G', 'Goleiros'], ['D', 'Defensores'], ['
 // valor de cada coluna para ordenar
 export const CHAVES = {
   pos: p => POSD_ORDEM.indexOf(posDSigla(p)) * 1000 - p.ovr, nome: p => norm(p.name), idade: p => p.age, ovr: p => p.ovr,
-  energia: p => energiaDe(p), gols: p => p.goals || 0, valor: p => p.value, salario: p => p.wage, contrato: p => p.contrato ?? 9, pot: p => estrelasPot(p) * 100 + p.ovr
+  energia: p => energiaDe(p), gols: p => p.goals || 0, valor: p => p.value, salario: p => p.wage, contrato: p => p.contrato ?? 9, pot: p => (faixaPot(p)[0] + faixaPot(p)[1]) * 50 + p.ovr // #492: pelo que o técnico vê
 };
 
 /** Aplica grupo, busca e ordenação. */
