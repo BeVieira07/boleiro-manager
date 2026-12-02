@@ -74,6 +74,7 @@ export function vencerContratos() {
     const perto = vagas.filter(d => Math.abs(d.strength - c.strength) <= 6), d = vagas.length ? pick(perto.length ? perto : vagas) : null;
     c.players = c.players.filter(x => x !== p); if (c.lineup) c.lineup = c.lineup.filter(id => id !== p.id);
     if (d) { p.number = camisaNoElenco(d, p); d.players.push(p); p.clubId = d.id; p.listed = false; p.contrato = 2; delete p.aum; delete p.renRound }
+    else (S.aposentados ??= []).push(p.id); // #434: sem clube, sai do jogo e não volta aos clubes refeitos dos dados
     addNews(`📄 Fim de contrato: ${p.name} saiu de graça${d ? ` para o ${d.name}` : ''}.`, c.id);
     saidas.push({ p, de: c, para: d });
   }
