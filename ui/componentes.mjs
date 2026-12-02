@@ -21,8 +21,9 @@ export const barra = (pct, cor = '', classe = '') =>
 /** Cor da energia (#136): verde a partir de 70, amarelo de 40 a 69, vermelho abaixo de 40. */
 export const corEnergia = e => (e >= 70 ? 'var(--verde)' : e >= 40 ? 'var(--ouro)' : 'var(--perigo)');
 /** Energia de 0 a 100 do jogador: barra e número (e o texto para leitor de tela, a cor sozinha não diz nada). */
-export function energiaBarra(p) {
-  const e = Math.round(energiaDe(p));
+// valor: a energia de agora (no jogo ao vivo, a do minuto; #516)
+export function energiaBarra(p, valor = energiaDe(p)) {
+  const e = Math.round(valor);
   return `<span class="energia" title="Energia ${e} de 100"><span class="sr">Energia ${e} de 100</span>${barra(e, corEnergia(e), 'fina')}<span class="energia-n" aria-hidden="true">${e}</span></span>`;
 }
 

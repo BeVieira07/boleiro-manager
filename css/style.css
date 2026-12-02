@@ -607,6 +607,8 @@ body.em-jogo .avisos{bottom:24px}
 .exp-reserva .pos{flex:none;min-width:40px;text-align:center}
 .exp-nome{flex:1;min-width:0;overflow-wrap:anywhere}
 .exp-nome small{display:block;color:var(--muted)}
+.exp-energia{flex:none}
+.exp-energia .barra{width:48px}
 .exp-indisponivel{max-width:36%;text-align:end;color:var(--perigo-claro)}
 .exp-mensagem{min-height:1.4em;margin:var(--e2) 0 0;color:var(--verde-claro);font-size:13px}
 .exp-mensagem.exp-erro{color:var(--perigo-claro)}
@@ -695,7 +697,7 @@ body.em-jogo .avisos{bottom:24px}
   .exp-janela .campo .carta.exp-carta-vermelha{border-width:2px}
   .exp-janela .campo .carta.sel{border:2px solid var(--ouro);background:var(--ouro-esc)}
   .exp-janela .campo .carta:focus-visible{outline:2px solid var(--ouro);outline-offset:-3px}
-  .exp-escolhendo .exp-banco-padrao,.exp-escolhendo+.exp-passos,.exp-energia{display:none}
+  .exp-escolhendo .exp-banco-padrao,.exp-escolhendo+.exp-passos{display:none}
   .exp-banco-escolha{display:inline;overflow-wrap:anywhere}
   .exp-escolhendo>span{white-space:nowrap}
   .exp-passos li{padding:var(--e1) var(--e2)}

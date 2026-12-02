@@ -7,7 +7,7 @@ import { banco, elencoParaTrocas, MAX_TROCAS, prepararFormacao, prepararPosicao,
 import { ESTILOS, MODOS, taticaUser } from '../../core/taticas.mjs';
 import { esc, FORMS } from '../../core/utils.mjs';
 import { abrirCamada, fecharCamada } from '../avisos.mjs';
-import { chip, dicaTatica, ovrChip } from '../componentes.mjs';
+import { chip, dicaTatica, energiaBarra, ovrChip } from '../componentes.mjs';
 import { campoHtml } from '../clube/escalacao.mjs';
 import { ui } from '../estado.mjs';
 import { icone } from '../icones.mjs';
@@ -81,10 +81,9 @@ function htmlBanco(v, a) {
     </ol>
     <ul class="exp-reservas" aria-label="Banco de reservas">${reservas.map(({ p, motivo }) => {
       const nota = p.pos === 'G' && !a.elenco.goleiroExpulso ? 'só por goleiro' : '';
-      const energia = `Energia ${Math.round(energiaDoElenco(p, a.elenco, a.min))}`;
       return `<li><button type="button" data-acao="avExpEntrar|${esc(p.id)}" class="exp-reserva">${posTag(p)}
-        <span class="exp-nome">${esc(p.name)}<small><span class="exp-energia">${energia}${nota ? ' · ' : ''}</span>${nota}</small></span>
-        ${motivo ? `<small class="exp-indisponivel">${esc(motivo)}</small>` : ''}${ovrChip(p.ovr)}</button></li>`;
+        <span class="exp-nome">${esc(p.name)}${nota ? `<small>${nota}</small>` : ''}</span>
+        ${motivo ? `<small class="exp-indisponivel">${esc(motivo)}</small>` : ''}<span class="exp-energia">${energiaBarra(p, energiaDoElenco(p, a.elenco, a.min))}</span>${ovrChip(p.ovr)}</button></li>`;
     }).join('')}</ul>`;
 }
 

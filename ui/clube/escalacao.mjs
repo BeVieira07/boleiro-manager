@@ -102,7 +102,7 @@ function carta(s, o, i) {
   const est = u ? 'indisp' : pp.tipo === 'fora' ? 'fora' : '', nota = u ? (p.inj > 0 ? `${p.inj} rod.` : `susp. ${p.susp}`) : pp.pen ? `-${Math.round(pp.pen * 100)}%` : '';
   const energia = o.energia?.(p) ?? energiaDe(p);
   const desc = `${POSD[s.d].nome}: ${p.name}, força ${ovrNaPosicao(p, s.d)}, energia ${Math.round(energia)}${u ? ', ' + u : pp.tipo === 'fora' ? ', fora de posição, ' + nota : ''}`;
-  const energiaHtml = o.energia ? `<small aria-hidden="true">Energia ${Math.round(energia)}</small>` : o.semEnergia ? '' : energiaBarra(p);
+  const energiaHtml = o.energia || !o.semEnergia ? energiaBarra(p, energia) : ''; // #516: a mesma barra no jogo ao vivo
   const miolo = `<span class="carta-vaga">${s.d}</span><span class="carta-nome">${esc(p.name)}</span>
     <span class="carta-pe">${ovrChip(ovrNaPosicao(p, s.d))}${nota ? `<span class="carta-nota">${nota}</span>` : ''}</span>${energiaHtml}`;
   const cls = `carta ${est}${sel ? ' sel' : ''}${destino && !sel ? ' exp-destino' : ''}`;
