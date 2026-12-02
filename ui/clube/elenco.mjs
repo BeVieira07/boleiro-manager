@@ -45,10 +45,18 @@ const podeRenovar = p => p.contrato != null && p.contrato <= RENOVA_ATE && !loan
 
 export const aposentaTag = p => seAposenta(p) ? tag('Aposenta no fim da temporada', 'aviso') : '';
 
+// #435: no celular a linha mostra só o essencial; o botão Detalhes abre o resto e as ações (no computador ele não aparece)
+const abertos = new Set();
+export function detalharJogador(pid) {
+  const aberto = !abertos.delete(pid); if (aberto) abertos.add(pid);
+  const b = document.querySelector(`[data-acao="detalharJogador|${pid}"]`);
+  b?.setAttribute('aria-expanded', String(aberto)); b?.closest('tr')?.classList.toggle('aberta', aberto);
+}
+
 function linha(p, xi) {
-  const tit = xi.includes(p.id);
+  const tit = xi.includes(p.id), aberto = abertos.has(p.id);
   const acoes = loanOf(p.id) ? '' : `<button class="btn sm ${p.listed ? 'perigo' : 'sec'}" data-acao="toggleListed|${p.id}" aria-pressed="${!!p.listed}">${p.listed ? 'À venda' : 'Pôr à venda'}</button><button class="btn sec sm" data-acao="quickSell|${p.id}">Vender já</button>${botaoProposta(p)}`;
-  return `<tr class="${tit ? 'tit' : ''}${unavailable(p) ? ' indisp' : ''}">
+  return `<tr class="${tit ? 'tit' : ''}${unavailable(p) ? ' indisp' : ''}${aberto ? ' aberta' : ''}">
     <td class="c-pos">${posTag(p)}</td>
     <th scope="row" class="c-nome"><div class="jogador"><span class="camisa" aria-hidden="true">${p.number ?? ''}</span>${p.number != null ? `<span class="sr">camisa ${p.number}, </span>` : ''}<div><b>${esc(p.name)}</b><span class="elenco-situacao">${status(p, tit)}${loanTag(p)}${aposentaTag(p)}${amarelos(p)}</span></div></div></th>
     <td class="n c-idade"><span class="rot">Idade </span>${p.age}</td>
@@ -59,7 +67,8 @@ function linha(p, xi) {
     <td class="n c-valor"><span class="rot">Valor </span>${money(p.value)}</td>
     <td class="n c-sal"><span class="rot">Salário </span>${money(p.wage)}</td>
     <td class="c-contr"><span class="rot">Contrato: </span>${contratoTxt(p)}</td>
-    <td class="c-acoes"><div class="acoes">${botaoFicha(p)}${podeRenovar(p) ? `<button class="btn sec sm" data-acao="renovar|${p.id}">Renovar</button>` : ''}${acoes}${loanBtn(p)}</div></td></tr>`;
+    <td class="c-acoes"><div class="acoes">${botaoFicha(p)}${podeRenovar(p) ? `<button class="btn sec sm" data-acao="renovar|${p.id}">Renovar</button>` : ''}${acoes}${loanBtn(p)}</div></td>
+    <td class="c-mais"><button type="button" class="btn fantasma icone-so" aria-expanded="${aberto}" aria-label="Detalhes e ações de ${esc(p.name)}" data-acao="detalharJogador|${p.id}">${icone('abaixo', { tam: 18 })}</button></td></tr>`;
 }
 
 export function corpoElenco(lista = filtrar(userClub().players, ui.ef), titulares = getXI(userClub())) {
