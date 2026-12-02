@@ -1,9 +1,8 @@
 import { clubeDe } from '../../core/estrangeiros.mjs';
-import { REGRA_VOLTA, UM_ANO, avisoVagasEmprestimos, emprestimoJa as emprestimoJaCore, exercerOpcaoCompra, fimTxt, loanLeft, loanOf, loansIn, loansOut, proporEmprestimo, salarioTxt } from '../../core/emprestimos.mjs';
+import { JOVEM_RODAR, UM_ANO, destinoParaRodar, emprestarParaRodar, emprestimoJa as emprestimoJaCore, exercerOpcaoCompra, fimTxt, loanLeft, loanOf, loansIn, loansOut, proporEmprestimo, salarioTxt } from '../../core/emprestimos.mjs';
 import { P, clubById, ehHumano, userClub } from '../../core/estado.mjs';
 import { posDSigla } from '../../core/posicoes.mjs';
 import { esc, money } from '../../core/utils.mjs';
-import { tag } from '../componentes.mjs';
 import { save, ui } from '../estado.mjs';
 import { render } from '../telas.mjs';
 import { mercadoLiga } from '../liga/ligajogo.mjs';
@@ -18,7 +17,18 @@ export function loanTag(p){
 /* #142: pôr ou tirar da sua lista de empréstimo (Elenco). Pedir emprestado da IA fica no Mercado (loanForm). */
 export function loanBtn(p){
   if(loanOf(p.id))return '';
-  return `<button class="btn sm ${p.emprestar?'perigo':'sec'}" data-acao="toggleEmprestimo|${p.id}" aria-pressed="${!!p.emprestar}">${p.emprestar?'Para empréstimo':'Pôr para empréstimo'}</button>`;
+  return rodarBtn(p)+`<button class="btn sm ${p.emprestar?'perigo':'sec'}" data-acao="toggleEmprestimo|${p.id}" aria-pressed="${!!p.emprestar}">${p.emprestar?'Para empréstimo':'Pôr para empréstimo'}</button>`;
+}
+/* #495: emprestar um jovem para rodar num clube de divisão menor (do elenco ou da base) */
+export const rodarBtn=p=>p.age<=JOVEM_RODAR&&!loanOf(p.id)?`<button class="btn sec sm" data-acao="rodarJovem|${esc(p.id)}" aria-label="Emprestar ${esc(p.name)} para rodar">Rodar</button>`:'';
+export function rodarJovem(pid){
+  const uc=userClub(),p=(uc.base||[]).find(x=>x.id===pid)||P[pid];if(!p)return;
+  const to=destinoParaRodar(p,uc);if(!to){avisar('Nenhum clube tem vaga para recebê-lo agora.','erro');return}
+  confirmar({titulo:`Emprestar ${p.name} para rodar?`,ok:'Emprestar',texto:`Ele joga 1 ano no ${to.name} (${fimTxt({fim:UM_ANO()})}), com o salário dividido. Jogando como titular, volta mais evoluído.`},()=>{
+    if(ui.liga)return mercadoLiga({tipo:'rodarJovem',pid});
+    const r=emprestarParaRodar(pid);if(r.erro){avisar(r.erro,'erro');return}
+    save();render();avisar(r.msg,'ok');
+  });
 }
 /** Pedir emprestado um jogador da lista de um clube da IA (#142): 1 ano, salário dividido, sem opção de compra. */
 export function loanForm(pid){confirmarEmprestimo(pid,false)}
@@ -49,10 +59,8 @@ export function buyLoaned(pid){
 export function vLoans(){
   const uc=userClub(),inn=loansIn(uc),out=loansOut(uc);
   if(!inn.length&&!out.length)return '';
-  const aviso=avisoVagasEmprestimos(uc);
   const row=(l,isIn)=>{const p=P[l.pid];return `<tr><td><span class="pos ${p.pos}">${posDSigla(p)}</span> ${esc(p.name)}</td><td class="n ovr">${p.ovr}</td><td>${isIn?'de '+esc(clubeDe(l.from).name):'para '+esc(clubById(l.to).name)}</td><td>${fimTxt(l)} (${loanLeft(l)} rod.)</td><td>Salário: ${salarioTxt(l)}</td><td>${l.buy?'Opção de compra '+money(l.buy)+(isIn?` <button class="btn sm" data-acao="buyLoaned|${l.pid}">Comprar</button>`:''):'Sem opção de compra'}</td></tr>`};
   return `<div class="card"><h2 class="t3">Empréstimos</h2>
-   ${aviso?`<p>${tag(aviso.etiqueta,'aviso')} para a volta dos emprestados. ${REGRA_VOLTA}</p>`:''}
    ${inn.length?`<p class="muted" id="emprestados-ao-clube">Emprestados ao meu clube</p><div class="tw" tabindex="0" role="region" aria-labelledby="emprestados-ao-clube"><table>${inn.map(l=>row(l,true)).join('')}</table></div>`:''}
    ${out.length?`<p class="muted" id="emprestados-pelo-clube">Emprestados pelo meu clube</p><div class="tw" tabindex="0" role="region" aria-labelledby="emprestados-pelo-clube"><table>${out.map(l=>row(l,false)).join('')}</table></div>`:''}</div>`;
 }

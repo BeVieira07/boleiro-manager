@@ -2,16 +2,17 @@
    Filtros por grupo com contagem, busca, ordenação por coluna, cabeçalho e coluna do jogador fixos,
    força em chip com a tendência, energia e as ações de mercado (a forma age por trás, no overall). No celular cada linha vira um cartão. */
 import { RENOVA_ATE, pedidoRenovacao, renovarContrato, renovaveis, renovarTodos } from '../../core/contratos.mjs';
+import { seAposenta } from '../../core/aposentadoria.mjs';
 import { energiaDe } from '../../core/energia.mjs';
-import { loanOf, wageBill } from '../../core/emprestimos.mjs';
+import { REGRA_VOLTA, loanOf, vagasParaVoltas, vagasTxt, wageBill } from '../../core/emprestimos.mjs';
 import { AMARELOS_PARA_SUSPENSAO, unavailable } from '../../core/escalacao.mjs';
-import { P, userClub } from '../../core/estado.mjs';
+import { P, jogaNoBrasil, userClub } from '../../core/estado.mjs';
 import { getXI } from '../../core/motor.mjs';
 import { esc, money } from '../../core/utils.mjs';
-import { energiaBarra, ovrChip } from '../componentes.mjs';
+import { energiaBarra, ovrChip, tag } from '../componentes.mjs';
 import { loanBtn, loanTag, vLoans } from './emprestimos.mjs';
 import { avisar, confirmar } from '../avisos.mjs';
-import { potTag } from './base.mjs';
+import { criaTag, potTag } from './base.mjs';
 import { save, ui } from '../estado.mjs';
 import { botaoProposta, mercadoLiga } from '../liga/ligajogo.mjs';
 import { tendenciaTag } from './forma.mjs';
@@ -24,7 +25,7 @@ import { render } from '../telas.mjs';
 function status(p, tit) {
   const u = unavailable(p);
   if (u) return `<span class="st erro">${icone('lesao', { tam: 12 })}${esc(u[0].toUpperCase() + u.slice(1))}</span>`;
-  return `<span class="st ${tit ? 'ok' : ''}">${tit ? 'Titular' : 'Reserva'}</span>`;
+  return `<span class="st ${tit ? 'ok' : ''}">${tit ? 'Titular' : 'Reserva'}</span>${criaTag(p)}`;
 }
 
 function amarelos(p) {
@@ -42,12 +43,14 @@ const COLUNAS = [
 const contratoTxt = p => p.contrato == null || loanOf(p.id) ? '—' : p.contrato === 1 ? '<span class="st aviso">Última temporada</span>' : `${p.contrato} temporadas`;
 const podeRenovar = p => p.contrato != null && p.contrato <= RENOVA_ATE && !loanOf(p.id);
 
+export const aposentaTag = p => seAposenta(p) ? tag('Aposenta no fim da temporada', 'aviso') : '';
+
 function linha(p, xi) {
   const tit = xi.includes(p.id);
   const acoes = loanOf(p.id) ? '' : `<button class="btn sm ${p.listed ? 'perigo' : 'sec'}" data-acao="toggleListed|${p.id}" aria-pressed="${!!p.listed}">${p.listed ? 'À venda' : 'Pôr à venda'}</button><button class="btn sec sm" data-acao="quickSell|${p.id}">Vender já</button>${botaoProposta(p)}`;
   return `<tr class="${tit ? 'tit' : ''}${unavailable(p) ? ' indisp' : ''}">
     <td class="c-pos">${posTag(p)}</td>
-    <th scope="row" class="c-nome"><div class="jogador"><span class="camisa" aria-hidden="true">${p.number ?? ''}</span>${p.number != null ? `<span class="sr">camisa ${p.number}, </span>` : ''}<div><b>${esc(p.name)}</b><span class="elenco-situacao">${status(p, tit)}${loanTag(p)}${amarelos(p)}</span></div></div></th>
+    <th scope="row" class="c-nome"><div class="jogador"><span class="camisa" aria-hidden="true">${p.number ?? ''}</span>${p.number != null ? `<span class="sr">camisa ${p.number}, </span>` : ''}<div><b>${esc(p.name)}</b><span class="elenco-situacao">${status(p, tit)}${loanTag(p)}${aposentaTag(p)}${amarelos(p)}</span></div></div></th>
     <td class="n c-idade"><span class="rot">Idade </span>${p.age}</td>
     <td class="c c-ovr"><span class="rot">Força</span><span class="forca">${ovrChip(p.ovr)}${tendenciaTag(p)}</span></td>
     <td class="c-pot"><span class="rot">Potencial</span>${potTag(p)}</td>
@@ -78,7 +81,7 @@ export function filtrarElenco(campo, valor) {
 export function renovar(pid) {
   const p = P[pid], q = pedidoRenovacao(pid);
   if (q.erro) { avisar(q.erro, 'erro'); return }
-  confirmar({ titulo: `Renovar com ${p.name}?`, texto: `Ele pede ${Math.round(q.aumento * 100)}% de aumento: o salário vai de ${money(p.wage)} para ${money(q.salario)} por rodada, e o contrato passa de ${p.contrato} para ${q.anos} temporadas. Ele pode recusar.`, ok: 'Propor renovação' }, () => {
+  confirmar({ titulo: `Renovar com ${p.name}?`, texto: `Ele pede ${Math.round(q.aumento * 100)}% de aumento: o salário vai de ${money(p.wage)} para ${money(q.salario)} por rodada, e o contrato passa de ${p.contrato} para ${q.anos} temporadas. Ele pode recusar.${seAposenta(p) ? ` Atenção: ${p.name} se aposenta no fim da temporada, então o contrato não vale até o fim.` : ''}`, ok: 'Propor renovação' }, () => {
     if (ui.liga) return mercadoLiga({ tipo: 'renovar', pid }); // na liga, a resposta é sorteada no servidor (#35)
     const r = renovarContrato(pid); save(); render(); avisar(r.erro || r.msg, r.erro ? 'erro' : r.ok ? 'ok' : 'aviso');
   });
@@ -90,11 +93,19 @@ const nomes = (ps, max = 5) => ps.slice(0, max).map(p => p.name).join(', ') + (p
 export function renovarTodosUI() {
   const lista = renovaveis(); if (!lista.length) { avisar('Nenhum contrato para renovar agora.', 'erro'); return }
   const antes = lista.reduce((s, p) => s + p.wage, 0), depois = lista.reduce((s, p) => s + pedidoRenovacao(p.id).salario, 0);
+  const saindo = lista.filter(seAposenta); // #418
+  const alerta = saindo.length ? ` Atenção: ${nomes(saindo, 8)} ${saindo.length > 1 ? 'se aposentam' : 'se aposenta'} no fim da temporada.` : '';
   confirmar({ titulo: `Renovar ${plural(lista.length, 'contrato', 'contratos')}?`, ok: 'Propor a todos',
-    texto: `Proposta de renovação para ${nomes(lista, 8)}. Juntos, os salários passam de ${money(antes, 3)} para ${money(depois, 3)} por rodada. Cada jogador pode recusar.` }, () => {
+    texto: `Proposta de renovação para ${nomes(lista, 8)}. Juntos, os salários passam de ${money(antes, 3)} para ${money(depois, 3)} por rodada. Cada jogador pode recusar.${alerta}` }, () => {
     if (ui.liga) return mercadoLiga({ tipo: 'renovarTodos' }); // na liga, as respostas são sorteadas no servidor (#35)
     const r = renovarTodos(); save(); render(); avisar(r.erro || r.msg, r.erro ? 'erro' : r.recusaram.length ? 'aviso' : 'ok');
   });
+}
+/** #436: no topo do Elenco, as vagas que faltam para os emprestados que voltam. */
+function avisoVoltas(uc) {
+  const n = vagasParaVoltas(uc);
+  return n ? `<div class="alerta aviso elenco-contratos" role="status">${icone('alerta', { rotulo: 'Aviso' })}
+    <div class="alerta-texto"><b>${vagasTxt(n)} para a volta dos emprestados</b><span class="muted">${esc(REGRA_VOLTA)}</span></div></div>` : '';
 }
 /** #426: no topo do Elenco, os contratos que acabam nesta temporada (saem de graça na virada) e o botão de renovar todos. */
 function avisoContratos(uc) {
@@ -114,7 +125,7 @@ export function vElenco() {
   const energia = titulares.length ? Math.round(titulares.reduce((total, id) => total + energiaDe(P[id]), 0) / titulares.length) : '—';
   const lista = filtrar(uc.players, f);
   return `<p class="muted resumo elenco-resumo">${titulares.length} titulares · energia média ${energia} · folha ${money(wageBill(uc))} por rodada</p>
-  ${avisoContratos(uc)}
+  ${avisoContratos(uc)}${avisoVoltas(uc)}
   <div class="filtros elenco-filtros">${chipsGrupo(uc.players, f, a)}${campoBusca(f, a)}
     <div class="elenco-ordem"><label for="elencoOrdenar">Ordenar por</label>
       <select id="elencoOrdenar" data-mudar="${a}|ord">${COLUNAS.map(([rotulo, chave]) => `<option value="${chave}"${f.ord === chave ? ' selected' : ''}>${rotulo}</option>`).join('')}</select>
@@ -127,6 +138,6 @@ export function vElenco() {
     <thead><tr>${COLUNAS.map(([rotulo, chave, classe]) => th(rotulo, chave, f, a, classe)).join('')}${th('Mercado', '', f, a)}</tr></thead>
     <tbody id="corpoElenco">${corpoElenco(lista, titulares)}</tbody></table></div></section>
   <p class="muted nota">As setas mostram a variação do overall desde o início da temporada, e as estrelas, até onde o jogador pode chegar. A barra de forma sobe com bons jogos e cai no banco. A energia cai a cada jogo como titular e volta no descanso; abaixo de 70 o jogador rende menos e abaixo de 30 também se lesiona mais. Quem chega ao fim do contrato sem renovar sai de graça na virada da temporada.</p>
-  <p class="muted nota">Um jogador pendurado cumpre um jogo de suspensão se receber o próximo amarelo no Brasileirão ou no estadual.</p>
+  <p class="muted nota">Um jogador pendurado cumpre um jogo de suspensão se receber o próximo amarelo ${jogaNoBrasil() ? 'no Brasileirão ou no estadual' : 'na liga'}.</p>
   ${vLoans()}`;
 }
