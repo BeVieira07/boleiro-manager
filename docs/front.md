@@ -52,7 +52,7 @@ Os nomes antigos (`--panel`, `--accent`, `--danger`…) apontam para os novos e 
 |---|---|
 | `ui/layout.mjs` | navegação: barra lateral com todas as telas a partir de 1280 px (`.nav-lateral`, #360); abaixo disso, seções no alto com abas (barra inferior no celular); e a barra de ações do topo (#58) |
 | `ui/clube/clube.mjs` | painel do clube (#59) |
-| `ui/clube/elenco.mjs`, `ui/clube/jogadores.mjs` | tabela do Elenco; filtros, busca e ordenação reaproveitados pelo Mercado (#60) |
+| `ui/clube/elenco.mjs`, `ui/clube/jogadores.mjs` | tabela do Elenco; filtros, busca e ordenação reaproveitados pelo Mercado (#60). No celular (#435), cada jogador é uma linha compacta (posição, camisa, nome e situação, força, energia) e o botão Detalhes (`detalharJogador`, `aria-expanded`) abre o resto e as ações; no computador ele não aparece |
 | `ui/clube/base.mjs`, `css/temporada-figma.css` | aba Base do grupo Time, com resumo de vagas e chegada de jovens, lista e ações de promoção e venda (#270) |
 | `ui/clube/escalacao.mjs`, `css/escalacao.css` | campo com cartas (#61) |
 | `ui/partida/partida.mjs` | linha do tempo, escudo e modal; `ui/partida/aovivo.mjs` é a tela da rodada ao vivo (#62, #135) |

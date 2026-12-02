@@ -355,25 +355,32 @@ th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--verde-claro)}
 .tabela-elenco :is(.c-idade,.c-pot,.c-gols,.c-valor,.c-sal,.c-contr){color:var(--muted)}
 .tabela-elenco .acoes .btn.sec{background:transparent;color:var(--texto2)}
 .tabela-elenco .acoes .btn.sec:hover{background:var(--painel2);color:var(--texto)}
+.tabela-elenco .c-mais{display:none}
+/* #435: no celular, uma linha por jogador (posição, camisa, nome e situação, força, energia); o botão Detalhes abre o resto */
 @media(max-width:799px){
   .tabela-elenco{min-width:0}
-  .tabela-elenco .c-sal{display:block;order:3;font-size:12px;color:var(--muted)}
   .elenco-ordem{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;font-size:13px}
   .elenco-ordem label{flex-basis:100%;color:var(--muted)}
   .elenco-ordem select{flex:1;min-width:0}
-  .tabela-elenco tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+  .tabela-elenco tr{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) 44px;align-items:center;gap:2px 10px;padding:6px 6px 6px 12px}
+  .tabela-elenco tr>*{padding:0}
   .tabela-elenco tbody th{position:static}
-  .tabela-elenco .c-pos{grid-column:1;text-align:center}
-  .tabela-elenco .c-nome{grid-column:2/-1}
-  .tabela-elenco .c-energia{grid-column:2;grid-row:2}
-  .tabela-elenco .c-ovr,.tabela-elenco .c-pot,.tabela-elenco .c-energia{align-self:start;text-align:left}
-  .tabela-elenco :is(.c-ovr,.c-pot,.c-energia) .rot{display:block;color:var(--muted);font-size:12px}
-  .tabela-elenco .forca{gap:4px;flex-wrap:wrap}
+  .tabela-elenco .c-pos{grid-column:1;grid-row:1/3;width:auto;text-align:center}
+  .tabela-elenco .c-nome{grid-column:2/5;grid-row:1}
+  .tabela-elenco .c-ovr{grid-column:2;grid-row:2}
+  .tabela-elenco .c-energia{grid-column:3;grid-row:2}
+  .tabela-elenco .c-mais{display:block;grid-column:5;grid-row:1/3}
+  .tabela-elenco .c-mais .btn{width:44px;height:44px;min-height:44px}
+  .tabela-elenco tr.aberta .c-mais svg{transform:rotate(180deg)}
+  .tabela-elenco :is(.c-ovr,.c-energia) .rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tabela-elenco .jogador>div{gap:2px 6px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .tabela-elenco .forca{gap:2px}
+  .tabela-elenco :is(.pos,.camisa,.st,.energia-n,.tag){font-size:12px}
   .tabela-elenco .c-energia .barra{width:34px;max-width:100%}
-  .tabela-elenco .c-sal{display:block;order:3}
-  .tabela-elenco :is(.c-idade,.c-gols,.c-valor,.c-sal,.c-contr){font-size:12px;text-align:left;overflow-wrap:anywhere}
+  .tabela-elenco tr:not(.aberta) :is(.c-idade,.c-pot,.c-gols,.c-valor,.c-sal,.c-contr,.c-acoes){display:none}
+  .tabela-elenco tr.aberta :is(.c-idade,.c-pot,.c-gols,.c-valor,.c-sal,.c-contr){display:block;grid-column:2/-1;font-size:12px;text-align:left;overflow-wrap:anywhere;color:var(--muted)}
   .tabela-elenco .c-acoes,.tabela-elenco .elenco-vazio{grid-column:1/-1}
-  .tabela-elenco .c-acoes{padding-top:4px}
+  .tabela-elenco .c-acoes .btn{min-height:44px}
 }
 
 /* ================= jogo ao vivo (#62) ================= */
