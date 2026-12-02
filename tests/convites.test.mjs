@@ -106,3 +106,21 @@ test('a meta de um clube de 2ª divisão europeia nomeia a divisão de cima', ()
     for (const id of ids) assert.doesNotMatch(j.run(`metaDoConvite('${id}').texto`), /undefined/, `${liga} ${id}`);
   }
 });
+
+// #512: campeão da Série A recebe convite europeu na virada; a campanha que acabou e os títulos expressivos contam
+test('campeão da Série A recebe convite de clube de fora na virada', () => {
+  const j = carregarJogo({ europa: true });
+  virada(j, { pos: 1, alvo: 1, i: 0 });
+  assert.equal(j.run('divOf(clubDo(tec()))'), 'A');
+  j.run("tec().carreira.temporadas.push({ s: S.season - 1, div: 'A', pos: 1, alvo: 1 }); tec().carreira.titulos.push({ s: S.season - 1, comp: 'serie', nome: 'Série A', clube: tec().clubId })");
+  assert.equal(j.run('pesoTitulos(tec())'), 12);
+  assert.ok(j.run("reputacao(tec(), 'convite') + pesoTitulos(tec())") >= j.run('REP_FORA'));
+  for (let n = 0; n < 5; n++) assert.ok(j.run('gerarConvites(tec())').some(id => j.run(`propostaDeFora('${id}')`)), 'título garante o convite de fora');
+
+  // campanha acima da meta conta na virada (antes a rodada 0 zerava a diferença)
+  const k = carregarJogo();
+  virada(k, { pos: 3, alvo: 10 });
+  const comCampanha = k.run("reputacao(tec(), 'convite')");
+  k.run('tec().historico.at(-1).alvo = 3');
+  assert.equal(comCampanha - k.run("reputacao(tec(), 'convite')"), 21);
+});

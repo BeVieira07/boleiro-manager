@@ -52,13 +52,14 @@ Os nomes antigos (`--panel`, `--accent`, `--danger`…) apontam para os novos e 
 |---|---|
 | `ui/layout.mjs` | navegação: barra lateral com todas as telas a partir de 1280 px (`.nav-lateral`, #360); abaixo disso, seções no alto com abas (barra inferior no celular); e a barra de ações do topo (#58) |
 | `ui/clube/clube.mjs` | painel do clube (#59) |
-| `ui/clube/elenco.mjs`, `ui/clube/jogadores.mjs` | tabela do Elenco; filtros, busca e ordenação reaproveitados pelo Mercado (#60) |
+| `ui/clube/elenco.mjs`, `ui/clube/jogadores.mjs` | tabela do Elenco; filtros, busca e ordenação reaproveitados pelo Mercado (#60). No celular (#435), cada jogador é uma linha compacta (posição, camisa, nome e situação, força, energia) e o botão Detalhes (`detalharJogador`, `aria-expanded`) abre o resto e as ações; no computador ele não aparece |
 | `ui/clube/base.mjs`, `css/temporada-figma.css` | aba Base do grupo Time, com resumo de vagas e chegada de jovens, lista e ações de promoção e venda (#270) |
 | `ui/clube/escalacao.mjs`, `css/escalacao.css` | campo com cartas (#61) |
 | `ui/partida/partida.mjs` | linha do tempo, escudo e modal; `ui/partida/aovivo.mjs` é a tela da rodada ao vivo (#62, #135) |
 | `ui/partida/mapa.mjs` | mini campo do cabeçalho ao vivo (#362), com lados nas cores dos clubes e a posição da bola calculada a partir da posse e dos lances em `core/mapa.mjs` |
 | `ui/temporada/competicoes.mjs` | página Competições (#409): abas Nacional, Internacional e Estadual com o seletor (`seletorCompeticao`); à esquerda a tabela (`tabelaLiga`) ou o conteúdo da copa (`conteudoCopa`, `conteudoTorneio`, `conteudoEstadual`); à direita Artilheiros, Em melhor fase (forma, só clubes brasileiros) e Estatísticas e história (`estatisticasDe`), e na liga o botão Rodadas. As telas antigas (`tabela`, `artilharia`, `copa`, `libertadores`, `sulamericana`, `estadual`) abrem esta página já na competição (`telaDeCompeticao`). `COMPETICOES` dá o próximo jogo do técnico (`proximoCompromisso`) |
-| `ui/clube/mercado.mjs` | tela Mercado: indicadores (`stat`), abas com contagem, filtros (país, liga, clube, posição, busca, valor máx.) e tabela com situação e negociação (#186, maquete em `docs/maquetes/mercado.png`); o botão de ver o jogador fica de fora até haver tela de detalhe |
+| `ui/clube/mercado.mjs` | tela Mercado: indicadores (`stat`), abas com contagem, filtros (país, liga, clube, posição, busca, valor máx.) e tabela com situação e negociação (#186, maquete em `docs/maquetes/mercado.png`); o botão de ver o jogador abre a ficha. A aba Observados (#419) usa os mesmos filtros, ordenação e ações das outras |
+| `ui/clube/observados.mjs` | lista de observados (#419): preferência de tela no `localStorage`, por campanha e técnico, fora do estado da liga; excluir o save ou a liga apaga a lista. `botaoObservar` é o botão da linha do Mercado e da ficha |
 | `ui/temporada/artilharia.mjs` | ranking de gols de qualquer competição no mesmo modelo de linhas (`linhasDe`, #184), usado pela caixa Artilheiros de Competições |
 | `ui/avisos.mjs` | `avisar` (toasts), `confirmar` e `pedirValor` no lugar de `alert`, `confirm` e `prompt` (#64) |
 

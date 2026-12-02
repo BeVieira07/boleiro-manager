@@ -86,7 +86,7 @@ export function jogarTemporada(j, { demissao = false } = {}) {
 }
 
 /** Fecha a temporada e começa a próxima. */
-export const virarTemporada = j => j.run('seasonEnd();newSeason()');
+export const virarTemporada = j => j.run('seasonEnd();newSeason();for(const t of tecnicos())delete t.convites'); // convite (#484) fica para o teste dele
 
 /** Joga uma rodada, trocando titulares lesionados/suspensos pela escalação automática. */
 export const jogarRodada = (j, n = 1) => j.run(`for(let i=0;i<${n};i++){
