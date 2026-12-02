@@ -10,7 +10,7 @@
 import { S } from './estado.mjs';
 import { CAMPEONATOS } from './campeonatos.mjs';
 import { prepararEstrangeiro } from './estrangeiros.mjs';
-import { POSD } from './posicoes.mjs';
+import { numerarElenco, POSD } from './posicoes.mjs';
 
 let BASE = null, REG = { para: null, clubes: {} };
 /** Recebe DADOS_EUROPA (ou null, para desligar). A próxima montagem do índice (reindex) monta os clubes. */
@@ -52,7 +52,8 @@ export function montarEuropa() {
   const clubes = {};
   for (const b of BASE.clubs) {
     if (clubesNoJogo.has(b.id)) continue;
-    const c = montarClube(b, [...b.players.filter(x => !noJogo.has(x[0])).map(jogador), ...(chegadas[b.id] || [])]);
+    const todos = b.players.map(jogador); numerarElenco({ players: todos }); // #416: a camisa de um original não depende de quem saiu
+    const c = montarClube(b, [...todos.filter(p => !noJogo.has(p.id)), ...(chegadas[b.id] || [])]);
     prepararEstrangeiro(c);
     c.balance = caixaInicial(c);
     clubes[c.id] = c;

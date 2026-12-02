@@ -101,6 +101,7 @@ const MIGRACOES = [
     const clubes = [...s.clubs, ...Object.values(s.continentais?.estrangeiros ?? {})];
     clubes.forEach(numerarElenco);
   },
+  s => { for (const c of [...s.clubs, ...Object.values(s.continentais?.estrangeiros ?? {})]) numerarElenco(c) }, // 26: camisas repetidas no mesmo elenco (#416)
 ];
 export const VERSAO_SAVE = MIGRACOES.length;
 
