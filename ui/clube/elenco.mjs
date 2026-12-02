@@ -4,7 +4,7 @@
 import { RENOVA_ATE, pedidoRenovacao, renovarContrato, renovaveis, renovarTodos } from '../../core/contratos.mjs';
 import { seAposenta } from '../../core/aposentadoria.mjs';
 import { energiaDe } from '../../core/energia.mjs';
-import { loanOf, wageBill } from '../../core/emprestimos.mjs';
+import { REGRA_VOLTA, loanOf, vagasParaVoltas, vagasTxt, wageBill } from '../../core/emprestimos.mjs';
 import { AMARELOS_PARA_SUSPENSAO, unavailable } from '../../core/escalacao.mjs';
 import { P, jogaNoBrasil, userClub } from '../../core/estado.mjs';
 import { getXI } from '../../core/motor.mjs';
@@ -110,6 +110,12 @@ export function renovarTodosUI() {
     const r = renovarTodos(); save(); render(); avisar(r.erro || r.msg, r.erro ? 'erro' : r.recusaram.length ? 'aviso' : 'ok');
   });
 }
+/** #436: no topo do Elenco, as vagas que faltam para os emprestados que voltam. */
+function avisoVoltas(uc) {
+  const n = vagasParaVoltas(uc);
+  return n ? `<div class="alerta aviso elenco-contratos" role="status">${icone('alerta', { rotulo: 'Aviso' })}
+    <div class="alerta-texto"><b>${vagasTxt(n)} para a volta dos emprestados</b><span class="muted">${esc(REGRA_VOLTA)}</span></div></div>` : '';
+}
 /** #426: no topo do Elenco, os contratos que acabam nesta temporada (saem de graça na virada) e o botão de renovar todos. */
 function avisoContratos(uc) {
   const fim = uc.players.filter(p => p.contrato === 1 && !loanOf(p.id)), n = renovaveis(uc).length;
@@ -128,7 +134,7 @@ export function vElenco() {
   const energia = titulares.length ? Math.round(titulares.reduce((total, id) => total + energiaDe(P[id]), 0) / titulares.length) : '—';
   const lista = filtrar(uc.players, f);
   return `<p class="muted resumo elenco-resumo">${titulares.length} titulares · energia média ${energia} · folha ${money(wageBill(uc))} por rodada</p>
-  ${avisoContratos(uc)}
+  ${avisoContratos(uc)}${avisoVoltas(uc)}
   <div class="filtros elenco-filtros">${chipsGrupo(uc.players, f, a)}${campoBusca(f, a)}
     <div class="elenco-ordem"><label for="elencoOrdenar">Ordenar por</label>
       <select id="elencoOrdenar" data-mudar="${a}|ord">${COLUNAS.map(([rotulo, chave]) => `<option value="${chave}"${f.ord === chave ? ' selected' : ''}>${rotulo}</option>`).join('')}</select>

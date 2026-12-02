@@ -154,20 +154,20 @@ test('Europa: a prévia usa a zona de acesso e inclui a repescagem na meta de pe
 
 const CAMPEONATOS_TESTE = { Inglaterra: ['GB1', 'GB2'], Espanha: ['ES1', 'ES2'], 'Itália': ['IT1', 'IT2'], 'França': ['FR1', 'FR2'], Portugal: ['PO1', 'PO2'] };
 
-for (const [pais, div, clubeId, nome, jogosRegulares, alvoMediano] of [
+for (const [pais, div, clubeId, nome, jogosRegulares, alvoMediano, semente = 449] of [
   ['Inglaterra', 'GB1', 'e52', 'Crystal Palace', 38, 11],
   ['Inglaterra', 'GB2', 'e76', 'Swansea', 46, 13],
   ['Espanha', 'ES1', 'e728', 'Rayo Vallecano', 38, 9],
-  ['Espanha', 'ES2', 'e545', 'Eibar', 42, 10],
+  ['Espanha', 'ES2', 'e545', 'Eibar', 42, 10, 455], // semente própria: a meta do meio da tabela depende do sorteio (#436)
   ['Itália', 'IT1', 'e487', 'Lazio', 38, 9],
   ['Itália', 'IT2', 'e528', 'Avellino', 38, 11],
   ['França', 'FR1', 'e114', 'Paris FC', 34, 10],
-  ['França', 'FR2', 'e1297', 'PAU', 34, 10],
+  ['França', 'FR2', 'e1297', 'PAU', 34, 10, 465],
   ['Portugal', 'PO1', 'e15130', 'Estrela', 34, 10],
   ['Portugal', 'PO2', 'e231', 'Farense', 34, 12]
 ]) {
   test(`${div}: ${nome} paga a folha e termina com caixa saudável e meta cumprida`, t => {
-    const j = iniciarNaEuropa(pais, div, { clubeId, semente: 449 });
+    const j = iniciarNaEuropa(pais, div, { clubeId, semente });
     const inicial = j.run('userClub().balance'), clube = j.run('userClub()');
     const alvo = j.run('tec().meta.alvo');
     assert.equal(clube.name, nome);

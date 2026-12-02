@@ -1,5 +1,5 @@
-import { BASE_IDADE_MAX, BASE_MAX } from './base.mjs';
-import { P, S, addFin, addNews, addNewsTodos, clubById, divOf, divisions, ehHumano, tec, userClub } from './estado.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX } from './base.mjs';
+import { P, S, addFin, addNews, addNewsTodos, clubById, clubDo, divOf, divisions, ehHumano, tec, tecnicos, userClub } from './estado.mjs';
 import { novoContrato } from './contratos.mjs';
 import { clubeDe } from './estrangeiros.mjs';
 import { ehEuropaDoMercado } from './europa.mjs';
@@ -30,9 +30,11 @@ export const loanLeft=l=>Math.max(0,l.fim?(l.fim.s-S.season)*S.fixtures.length+l
 /** "até a rodada 12 da temporada 2025" / "até o fim da temporada 2024" / "até a rodada 12" (formato antigo). */
 export const fimTxt=l=>l.fim?(l.fim.r?`até a rodada ${l.fim.r} da temporada ${l.fim.s}`:`até o fim da temporada ${l.fim.s-1}`):`até a rodada ${l.until}`;
 /** Quem paga o salário, em texto. */
-export const salarioTxt=l=>l.fim?'dividido 50/50':l.payer==='from'?'pago por quem cede':'pago por quem recebe';
+// empréstimo antigo prorrogado (#436) ganha fim, mas mantém quem paga (payer)
+const divideSalario=l=>l.fim&&!l.payer;
+export const salarioTxt=l=>divideSalario(l)?'dividido 50/50':l.payer==='from'?'pago por quem cede':'pago por quem recebe';
 // folha salarial real do clube: o salário do emprestado é dividido 50/50 (#142); no formato antigo, quem paga arca com ele
-const parte=(l,dono)=>l.fim?0.5:(l.payer==='from')===dono?1:0;
+const parte=(l,dono)=>divideSalario(l)?0.5:(l.payer==='from')===dono?1:0;
 // bicho por vitória (#459): fração da folha da rodada; era 15% e pesava demais em quem vence muito
 export const BICHO=0.05;
 export const bichoDe=c=>Math.round(wageBill(c)*BICHO*1000)/1000;
@@ -83,9 +85,37 @@ export function startLoan(l){
   const msg=`🤝 ${p.name} emprestado do ${clubeDe(l.from).name} ao ${to.name} ${fimTxt(l)}.`;
   addNews(msg,l.from);addNews(msg,l.to); // para os técnicos dos dois clubes (clube da IA: descarta)
 }
+/* #436: a volta respeita o limite do elenco (ELENCO_MAX), no clube do técnico e nos da IA. O técnico é avisado
+   ANTECEDENCIA_VOLTA rodadas antes (notícia e alerta no Elenco); sem vaga no dia, o empréstimo é prorrogado por uma
+   temporada nas mesmas condições (salário, opção de compra). Nenhum caminho cria jogador nem dinheiro. */
+const ANTECEDENCIA_VOLTA=3;
+export const REGRA_VOLTA='Sem vaga no dia da volta, o empréstimo é prorrogado por uma temporada nas mesmas condições.';
+const voltaParaBase=(l,p,from)=>l.base&&p.age<=BASE_IDADE_MAX&&(from.base||[]).length<BASE_MAX; // #495: não ocupa vaga no elenco
+/** Vagas que faltam no elenco de c para os emprestados que voltam nas próximas rodadas (0 = cabem todos). */
+export function vagasParaVoltas(c){
+  const n=loansOut(c).filter(l=>P[l.pid]&&loanLeft(l)<=ANTECEDENCIA_VOLTA&&!voltaParaBase(l,P[l.pid],c)).length;
+  return n?Math.max(0,c.players.length+n-ELENCO_MAX):0;
+}
+export const vagasTxt=n=>n===1?'Falta 1 vaga':`Faltam ${n} vagas`;
+function avisarVoltas(){
+  for(const t of tecnicos()){
+    if(t.demitido)continue;
+    const n=vagasParaVoltas(clubDo(t));if(!n)continue;
+    const msg=`🔁 ${vagasTxt(n)} no elenco para receber os jogadores que voltam de empréstimo. Venda, empreste ou dispense alguém. ${REGRA_VOLTA}`;
+    if(t.news.find(x=>x.t.startsWith('🔁'))?.t!==msg)addNews(msg,t.clubId);
+  }
+}
+function prorrogar(l,p,from,to){
+  if(!l.fim){l.payer??='to';delete l.until} // formato antigo: passa a ter fim, com as mesmas condições
+  l.fim=UM_ANO();
+  const msg=`🔁 O empréstimo de ${p.name} foi prorrogado ${fimTxt(l)}: o ${from.name} não tinha vaga no elenco.`;
+  addNews(msg,from.id);if(to.id!==from.id)addNews(msg,to.id);
+}
 export function endLoan(l,back){ // back: devolve ao clube de origem
+  const p=P[l.pid];
+  if(p&&back&&!voltaParaBase(l,p,clubeDe(l.from))&&clubeDe(l.from).players.length>=ELENCO_MAX)return prorrogar(l,p,clubeDe(l.from),clubeDe(l.to));
   S.loans=loans().filter(x=>x!==l);
-  const p=P[l.pid];if(!p||!back)return;
+  if(!p||!back)return;
   const from=clubeDe(l.from),to=clubeDe(l.to);
   movePlayer(p,from,true);if(!ehEuropaDoMercado(to))ensureSquad(to);
   const d=l.ovr0!=null?p.ovr-l.ovr0:null,evolucao=d==null?'':d>0?`, com overall ${p.ovr} (+${d})`:`, com overall ${p.ovr}`; // #495
@@ -135,6 +165,7 @@ export function processLoans(){
     }
     endLoan(l,true);
   }
+  avisarVoltas();
 }
 // regra: exerce a opção de compra de um jogador que peguei emprestado (só empréstimos de antes da #142; os novos não têm)
 export function exercerOpcaoCompra(pid){
