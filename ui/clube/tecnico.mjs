@@ -55,12 +55,13 @@ function temporada(t) {
 
 export function vTecnico() {
   const t = tec(), { rotulo, nivel } = faixaReputacao(t);
-  const { titulos = [], passagens = [], temporadas = [] } = t.carreira ?? {};
+  const { titulos = [], passagens = [], temporadas = [], revelacoes = [] } = t.carreira ?? {};
   return `<section class="card"><div class="card-topo"><h2 class="t3">${esc(t.nome)}</h2>
     ${t.demitido ? '<button type="button" class="btn sec" data-acao="go|carreira">Ver propostas de clubes</button>' : ''}</div>
     <p>Reputação <strong>${rotulo}</strong></p>${barra(nivel * 20)}
   </section>
   ${salaDeTrofeus(titulos)}
   ${tabela('Passagens por clube', ['Clube', 'Início', 'Fim', 'Situação'], [...passagens].reverse().map(passagem), 'Nenhuma passagem registrada.')}
-  ${tabela('Temporadas', ['Temporada', 'Clube', 'Série', 'Posição', 'Meta'], [...temporadas].reverse().map(temporada), 'Nenhuma temporada encerrada ainda.')}`;
+  ${tabela('Temporadas', ['Temporada', 'Clube', 'Série', 'Posição', 'Meta'], [...temporadas].reverse().map(temporada), 'Nenhuma temporada encerrada ainda.')}
+  ${tabela('Revelações da base', ['Jogador', 'Clube', 'Temporada', 'Overall'], [...revelacoes].reverse().map(r => `<tr><td>${esc(r.nome)}</td><td>${clube(r.clube)}</td><td>${r.s}</td><td>${r.ovr}</td></tr>`), 'Nenhuma cria da casa estourou ainda.')}`;
 }

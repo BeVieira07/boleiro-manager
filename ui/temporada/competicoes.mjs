@@ -4,12 +4,16 @@
    As telas antigas (Classificação, Artilharia, Copa, Libertadores, Sul-Americana e Estadual) abrem esta página (telaDeCompeticao).
    COMPETICOES: os cartões de cada competição dão o próximo jogo do técnico (proximoCompromisso, no Painel e em Jogos). */
 import { jogosDaDataCont, torneioContDe } from '../../core/continental.mjs';
+import { regraPlayoff } from '../../core/campeonatos.mjs';
 import { COPA } from '../../core/copa.mjs';
-import { DIVS, P, S, clubById, divOf, divisions, tec, userClub } from '../../core/estado.mjs';
+import { DIVS, P, S, clubById, divOf, divisions, jogaNoBrasil, rodadasDaDivisao, rodadasRegulares, tec, userClub } from '../../core/estado.mjs';
 import { jogosDaData, torneioDe } from '../../core/estadual.mjs';
+import { fasePlayoff, jogosDaRodada, resultadoPlayoff } from '../../core/playoffs.mjs';
 import { clamp, esc } from '../../core/utils.mjs';
 import { chip, seletorCompeticao } from '../componentes.mjs';
-import { chaveJogoAtual, ui } from '../estado.mjs';
+import { baseEuropa } from '../../core/europa.mjs';
+import { artilheirosDeFora, campeaoDeFora, jogosDeFora, ligasDeFora, rodadasJogadasDeFora, tabelaDeFora, temporadaDeFora } from '../../core/mundo.mjs';
+import { chaveJogoAtual, getData, ui } from '../estado.mjs';
 import { botaoFicha } from '../clube/ficha-jogador.mjs';
 import { icone } from '../icones.mjs';
 import { crest } from '../partida/partida.mjs';
@@ -19,24 +23,27 @@ import { cartaoCopa, conteudoCopa } from './copa.mjs';
 import { cartaoEstadual, conteudoEstadual } from './estadual.mjs';
 import { cartoesContinentais, conteudoTorneio } from './continental.mjs';
 
-const brasileirao = {
-  id: 'brasileirao', nome: 'Campeonato Brasileiro',
+const campeonato = {
+  id: 'brasileirao', get nome() { return jogaNoBrasil() ? 'Campeonato Brasileiro' : DIVS[divOf(userClub())] },
   cartao() {
-    const uc = userClub(), rodada = S.fixtures.findIndex((jogos, i) => i >= S.round && jogos.some(x => x.h === uc.id || x.a === uc.id));
-    const g = S.fixtures[rodada]?.find(x => x.h === uc.id || x.a === uc.id);
-    return { proximo: g ? { rot: 'Rod.', n: rodada + 1, h: g.h, a: g.a, nomeAdv: clubById(g.h === uc.id ? g.a : g.h).name, ordem: rodada + 1 } : null };
+    const uc = userClub();
+    for (let r = S.round; r < S.fixtures.length; r++) {
+      const g = jogosDaRodada(r).find(x => x.h === uc.id || x.a === uc.id);
+      if (g) return { proximo: { rot: 'Rod.', n: r + 1, h: g.h, a: g.a, nomeAdv: clubById(g.h === uc.id ? g.a : g.h).name, ordem: r + 1, ...(g.playoff && { fase: g.playoff }) } };
+    }
+    return { proximo: null };
   }
 };
 
 /** As competições da temporada, na ordem das linhas. Competição nova: uma linha aqui. */
-export const COMPETICOES = [cartaoEstadual, brasileirao, cartaoCopa, ...cartoesContinentais];
+export const COMPETICOES = [cartaoEstadual, campeonato, cartaoCopa, ...cartoesContinentais];
 
 const cartoes = lista => lista.map(c => [c, c.cartao()]);
 const proximos = ds => ds.filter(([, d]) => d.proximo).map(([c, d]) => ({ ...d.proximo, nome: c.nome, tom: d.tom || 'info' }))
   .sort((a, b) => a.ordem - b.ordem);
 
 export function proximoCompromisso() {
-  return proximos(cartoes(COMPETICOES))[0];
+  return proximos(cartoes(jogaNoBrasil() ? COMPETICOES : [campeonato]))[0];
 }
 
 /* ---------- qual competição está aberta ---------- */
@@ -45,10 +52,13 @@ const daTemporada = e => e?.temporada === S.season ? e.torneios : [];
 export function abasCompeticoes() {
   return [
     { id: 'nacional', nome: 'Nacional', lista: [...divisions().map(d => ({ id: d, nome: DIVS[d], tipo: 'liga' })), ...(S.copa ? [{ id: 'copa', nome: COPA, tipo: 'copa' }] : [])] },
-    { id: 'internacional', nome: 'Internacional', vazia: 'Não há copas sul-americanas nesta temporada.',
+    ...(jogaNoBrasil() ? [{ id: 'internacional', nome: 'Internacional', vazia: 'Não há copas sul-americanas nesta temporada.',
       lista: daTemporada(S.continentais).map(t => ({ id: t.id, nome: t.nome, tipo: 'continental', tor: t })) },
     { id: 'estadual', nome: 'Estadual', vazia: 'Não há estaduais nesta temporada.',
-      lista: daTemporada(S.estaduais).map(t => ({ id: 'estadual-' + t.uf, nome: t.nome, tipo: 'estadual', tor: t })) }
+      lista: daTemporada(S.estaduais).map(t => ({ id: 'estadual-' + t.uf, nome: t.nome, tipo: 'estadual', tor: t })) }] : []),
+    // #488: as ligas dos outros países, simuladas à parte (core/mundo.mjs); a base europeia chega depois de o jogo abrir
+    { id: 'mundo', nome: 'Outros países', vazia: 'As ligas dos outros países ainda estão carregando.',
+      lista: ligasDeFora(baseEuropa(), jogaNoBrasil() ? null : getData().clubs).map(l => ({ id: 'mundo-' + l.id, nome: l.nome, tipo: 'mundo', liga: l })) }
   ];
 }
 /** A competição aberta: a escolhida neste jogo, ou a série do seu clube. */
@@ -84,7 +94,7 @@ export function telaDeCompeticao(view) {
 /* ---------- estatísticas e história ---------- */
 /** Os jogos já disputados na competição, no formato {h, a, hg, ag}. */
 export function jogosDaCompeticao(c) {
-  if (c.tipo === 'liga') return S.fixtures.slice(0, S.round).flat().filter(g => g.hg != null && divOf(clubById(g.h)) === c.id);
+  if (c.tipo === 'liga') return S.fixtures.slice(0, Math.min(S.round, rodadasDaDivisao(c.id))).flat().filter(g => g.hg != null && divOf(clubById(g.h)) === c.id);
   if (c.tipo === 'copa') return (S.copa?.fases || []).flatMap(f => f.jogos.flatMap(j => [
     j.ida && { h: j.h, a: j.a, hg: j.ida.h, ag: j.ida.a }, j.volta && { h: j.a, a: j.h, hg: j.volta.a, ag: j.volta.h }])).filter(Boolean);
   if (c.tipo === 'continental') return S.continentais.datas.flatMap((_, k) => jogosDaDataCont(c.tor, k)).filter(g => g?.hg != null);
@@ -150,7 +160,7 @@ function historia(c) {
   </dl></section>`;
 }
 function rodadas(c) {
-  const n = S.fixtures.length; if (!n) return '<section class="card comp-quadro"><p class="muted">Sem rodadas nesta temporada.</p></section>';
+  const n = rodadasDaDivisao(c.id); if (!n) return '<section class="card comp-quadro"><p class="muted">Sem rodadas nesta temporada.</p></section>';
   const r = clamp(ui.compRodada ?? rodadaAtual(), 0, n - 1);
   return `<section class="card comp-quadro" aria-labelledby="comp-rodada"><nav class="navega-rodada" aria-label="Rodadas">
     <button class="btn sec icone-so" data-acao="verRodadaComp|${Math.max(0, r - 1)}" aria-label="Rodada anterior"${r === 0 ? ' disabled' : ''}>${icone('voltar')}</button>
@@ -164,19 +174,63 @@ function lado(c) {
   return `<aside class="comp-lado" aria-label="Estatísticas da competição">${painel === 'rodadas' ? rodadas(c) : artilheiros(c) + emFase(c) + historia(c)}${botoes}</aside>`;
 }
 
+function mataMata(d, me) {
+  if (regraPlayoff(S.pais)?.div !== d || S.round < rodadasRegulares()) return '';
+  const datas = S.fixtures.slice(rodadasRegulares()).map((_, i) => {
+    const r = rodadasRegulares() + i, jogos = jogosDaRodada(r);
+    return jogos.length ? `<h3 class="t3">${fasePlayoff(r)}</h3>${listaJogos(jogos, me)}` : '';
+  }).join('');
+  const r = resultadoPlayoff(), v = r && clubById(r.vencedor).name;
+  const fim = !r ? '' : r.sobe ? `${v} conquistou o acesso.` : `${v} se manteve na ${DIVS[divOf(clubById(r.vencedor))]}.`;
+  return `<section class="card comp-quadro"><h2>Mata-mata de acesso</h2>
+    ${fim ? `<p>${esc(fim)}</p>` : ''}${datas}</section>`;
+}
+
 function principal(c) {
   const me = tec().clubId;
-  if (c.tipo === 'liga') return legendaLiga(c.id) + tabelaLiga(c.id, me);
+  if (c.tipo === 'liga') return legendaLiga(c.id) + tabelaLiga(c.id, me) + mataMata(c.id, me);
   if (c.tipo === 'copa') return conteudoCopa();
   if (c.tipo === 'continental') return conteudoTorneio(c.id);
+  if (c.tipo === 'mundo') return tabelaMundo(c.liga);
   return conteudoEstadual(c.tor);
 }
 
+/* ---------- ligas dos outros países (#488) ---------- */
+function tabelaMundo(l) {
+  const T = tabelaDeFora(l), total = temporadaDeFora(l).length, feitas = rodadasJogadasDeFora(l), clube = id => l.clubes.find(c => c.id === id);
+  const status = feitas >= total ? 'Encerrada' : feitas ? `${feitas} de ${total} rodadas` : `Começa com a temporada · ${total} rodadas`;
+  const colunas = ['V', 'E', 'D', 'GP', 'GC'];
+  return `<section class="card tabela-card figma-tabela-liga" aria-labelledby="titulo-mundo">
+    <header class="card-topo"><h2 id="titulo-mundo">${esc(l.nome)} ${S.season} <span class="muted">· ${esc(l.pais)}</span></h2><span class="muted">${status}</span></header>
+    <label class="figma-estatisticas"><input type="checkbox" aria-controls="tabela-mundo">Mostrar estatísticas completas</label>
+    <div class="tw" tabindex="0" role="region" aria-labelledby="titulo-mundo">
+    <table class="classif" id="tabela-mundo"><caption class="sr">Classificação da ${esc(l.nome)} ${S.season}</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Clube</th><th scope="col" class="n">Pts</th><th scope="col" class="n">J</th>
+    ${colunas.map(k => `<th scope="col" class="n figma-estat-extra">${k}</th>`).join('')}<th scope="col" class="n">SG</th></tr></thead>
+    <tbody>${T.map((t, i) => `<tr><td>${i + 1}</td><td><span class="club">${crest(clube(t.id))} <span>${esc(clube(t.id).name)}</span></span></td>
+      <td class="n"><b>${t.Pts}</b></td><td class="n">${t.J}</td>${colunas.map(k => `<td class="n figma-estat-extra">${t[k]}</td>`).join('')}<td class="n">${t.GP - t.GC}</td></tr>`).join('')}</tbody></table></div>
+    <p class="muted nota">Liga simulada à parte: acompanha a sua temporada, sem mata-mata, e as divisões são sempre as dos dados.</p></section>`;
+}
+function ladoMundo(l) {
+  const art = artilheirosDeFora(l), js = jogosDeFora(l), gols = js.reduce((s, g) => s + g.hg + g.ag, 0), dif = g => Math.abs(g.hg - g.ag);
+  const g = js.reduce((m, x) => !m || dif(x) > dif(m) || (dif(x) === dif(m) && x.hg + x.ag > m.hg + m.ag) ? x : m, null);
+  const clube = id => l.clubes.find(c => c.id === id), campeao = campeaoDeFora(l), item = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
+  const destaque = campeao || (js.length ? clube(tabelaDeFora(l)[0].id) : null);
+  return `<aside class="comp-lado" aria-label="Estatísticas da competição">
+    ${quadro('comp-artilheiros', 'Artilheiros', [['G', 'Gols']], art.map(x => linhaJogador(x.p.name, x.clube, false, [`<b>${x.gols}</b>`])).join(''), 'Nenhum gol ainda.')}
+    <section class="card comp-quadro comp-historia" aria-labelledby="comp-historia"><h2 class="t3" id="comp-historia">Estatísticas</h2><dl>
+    ${item('Média de gols', js.length ? `${dec(gols / js.length)} <span class="muted">(${gols} gols em ${js.length} jogos)</span>` : '—')}
+    ${item('Maior goleada', g ? `${nomeCurto(clube(g.h))} ${g.hg} x ${g.ag} ${nomeCurto(clube(g.a))}` : '—')}
+    ${item(campeao ? 'Campeão' : 'Líder', destaque ? `<span class="club">${crest(destaque)} ${esc(destaque.name)}</span>` : '—')}
+    </dl></section></aside>`;
+}
+
+const porPais = lista => [...new Set(lista.map(c => c.liga.pais))].map(p => [p, lista.filter(c => c.liga.pais === p)]);
 export function vCompeticoes() {
   const c = competicaoAtual(), abas = abasCompeticoes(), aba = abas.find(a => a.id === c.aba);
   const botao = a => a.lista.length ? chip(a.nome, `compAba|${a.id}`, a.id === c.aba)
     : `<button type="button" class="chip" aria-pressed="false" disabled title="${esc(a.vazia)}">${a.nome}<span class="sr"> (${esc(a.vazia)})</span></button>`;
   return `<div class="comp-pagina"><div class="chips abas" role="group" aria-label="Tipo de competição">${abas.map(botao).join('')}</div>
-    ${seletorCompeticao('compCompeticao', 'verCompeticao', [[aba.nome, aba.lista]], c.id)}
-    <div class="comp-corpo"><div class="comp-principal">${principal(c)}</div>${lado(c)}</div></div>`;
+    ${seletorCompeticao('compCompeticao', 'verCompeticao', aba.id === 'mundo' ? porPais(aba.lista) : [[aba.nome, aba.lista]], c.id)}
+    <div class="comp-corpo"><div class="comp-principal">${principal(c)}</div>${c.tipo === 'mundo' ? ladoMundo(c.liga) : lado(c)}</div></div>`;
 }

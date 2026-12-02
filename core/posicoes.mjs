@@ -24,7 +24,35 @@ export const GRUPO_DETALHES={G:['GOL'],D:['ZAG','LD','LE'],M:['MEI'],A:['ATA']};
 // proporção aproximada de cada posição dentro do grupo, no elenco
 export const POSD_PESO={GOL:1,ZAG:.5,LD:.25,LE:.25,MEI:1,ATA:1};
 // dica pelo número da camisa (quando a API não traz a posição detalhada)
-export const POSD_CAMISA={2:'LD',13:'LD',23:'LD',6:'LE',16:'LE',26:'LE',3:'ZAG',4:'ZAG',14:'ZAG',15:'ZAG',5:'MEI',8:'MEI',10:'MEI',7:'ATA',11:'ATA',9:'ATA',19:'ATA'};
+export const POSD_CAMISA={1:'GOL',12:'GOL',2:'LD',13:'LD',23:'LD',6:'LE',16:'LE',26:'LE',3:'ZAG',4:'ZAG',14:'ZAG',15:'ZAG',5:'MEI',8:'MEI',10:'MEI',7:'ATA',11:'ATA',9:'ATA',19:'ATA'};
+
+const camisaValida = n => Number.isInteger(n) && n >= 1 && n <= 99;
+/** Menor camisa livre que combina com a posição, a menor livre de 1 a 99 ou, com os 99 ocupados, a menor acima de 99 (#416). */
+export function numeroLivre(c, p, usados = new Set(c.players.filter(x => x !== p).map(x => Number(x.number)))) {
+  const posicao = p.pd || inferirPosicao(p);
+  let livre = null;
+  for (let numero = 1; numero <= 99; numero++) {
+    if (usados.has(numero)) continue;
+    livre ??= numero;
+    if (POSD_CAMISA[numero] === posicao) return numero;
+  }
+  if (livre) return livre;
+  let n = 100; while (usados.has(n)) n++;
+  return n;
+}
+
+/** Camisa de quem chega ao elenco c por transferência (#416): mantém a dele se estiver livre. Determinística. */
+export const camisaNoElenco = (c, p) => camisaValida(p.number) && !c.players.some(x => x !== p && Number(x.number) === p.number) ? p.number : numeroLivre(c, p);
+
+/** Camisas únicas no elenco (#416): quem chegou primeiro na lista fica com a dele; repetidas e ausentes ganham uma livre. */
+export function numerarElenco(c) {
+  const usados = new Set(), pendentes = [];
+  for (const p of c.players) {
+    if (camisaValida(p.number) && !usados.has(p.number)) usados.add(p.number);
+    else pendentes.push(p);
+  }
+  for (const p of pendentes) { p.number = null; p.number = numeroLivre(c, p, usados); usados.add(p.number) }
+}
 
 // Atributos que importam em cada posição (peso 0-1). O jogo mostra os mais relevantes.
 export const ATRIBUTOS={vel:'Velocidade',cruz:'Cruzamento',marc:'Marcação',aereo:'Jogo aéreo',passe:'Passe',drible:'Drible',fin:'Finalização',visao:'Visão de jogo',fisico:'Físico',refl:'Reflexo',jogoPes:'Jogo com os pés'};

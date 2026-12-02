@@ -5,6 +5,7 @@
 import { refreshEconomics, salarioDe } from './dados.mjs';
 import { loanOf } from './emprestimos.mjs';
 import { P, S, addNews, clubById, ehHumano, userClub } from './estado.mjs';
+import { camisaNoElenco } from './posicoes.mjs';
 import { clamp, hashStr, money, mulberry32, pick, ri, rnd } from './utils.mjs';
 
 export const CONTRATO_MAX = 4, CONTRATO_NOVO = 3, RENOVA_ATE = 2, IA_RENOVA = 0.7;
@@ -72,7 +73,8 @@ export function vencerContratos() {
     const vagas = S.clubs.filter(d => d.id !== c.id && !ehHumano(d) && d.players.length < 30);
     const perto = vagas.filter(d => Math.abs(d.strength - c.strength) <= 6), d = vagas.length ? pick(perto.length ? perto : vagas) : null;
     c.players = c.players.filter(x => x !== p); if (c.lineup) c.lineup = c.lineup.filter(id => id !== p.id);
-    if (d) { d.players.push(p); p.clubId = d.id; p.listed = false; p.contrato = 2; delete p.aum; delete p.renRound }
+    if (d) { p.number = camisaNoElenco(d, p); d.players.push(p); p.clubId = d.id; p.listed = false; p.contrato = 2; delete p.aum; delete p.renRound }
+    else (S.aposentados ??= []).push(p.id); // #434: sem clube, sai do jogo e não volta aos clubes refeitos dos dados
     addNews(`📄 Fim de contrato: ${p.name} saiu de graça${d ? ` para o ${d.name}` : ''}.`, c.id);
     saidas.push({ p, de: c, para: d });
   }
