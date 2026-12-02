@@ -55,15 +55,14 @@ function grupoJogos(grupos) {
 /** Monta as duas copas da temporada (jogo novo e começo de cada temporada) com as vagas de vagasBrasileiras(). */
 export function criarContinentais(vagas) {
   const R = S.fixtures.length;
-  // O elenco segue no save mesmo quando o clube fica fora das copas, inclusive para receber o jogador emprestado.
+  if (!CONTINENTAIS.ligados || !vagas || R < DATAS + 1) { S.continentais = null; return }
+  // #417: os elencos estrangeiros ficam no save (envelhecem na virada); só o clube que entra pela 1ª vez vem dos dados.
   const estrangeiros = S.continentais?.estrangeiros ?? {}, torneios = [];
-  const habilitados = CONTINENTAIS.ligados && vagas && R >= DATAS + 1;
-  const vistos = new Set(S.aposentados);
-  for (const c of [...S.clubs, ...Object.values(estrangeiros)]) {
-    for (const p of [...c.players, ...(c.base || [])]) vistos.add(p.id);
-  }
+  // quem já está no jogo (no Brasil, num clube das copas ou da Europa) ou saiu dele não volta; cada jogador existe uma vez só
+  const vistos = new Set(S.aposentados || []);
+  for (const c of [...S.clubs, ...Object.values(estrangeiros)]) for (const p of [...c.players, ...(c.base || [])]) vistos.add(p.id);
   for (const lista of Object.values(S.europa?.chegadas ?? {})) for (const p of lista) vistos.add(p.id);
-  for (const cfg of habilitados ? TORNEIOS : []) {
+  for (const cfg of TORNEIOS) {
     const br = vagas[cfg.id].filter(id => clubById(id)), fora = DADOS_CONTINENTAIS.clubs.filter(c => c.torneio === cfg.id)
       .sort((a, b) => b.strength - a.strength || (a.id < b.id ? -1 : 1)).slice(0, VAGAS - br.length);
     if (br.length + fora.length < VAGAS) continue;
@@ -73,6 +72,7 @@ export function criarContinentais(vagas) {
         novo.players = novo.players.filter(p => !vistos.has(p.id) && vistos.add(p.id));
         estrangeiros[c.id] = novo;
       }
+      for (const p of estrangeiros[c.id].players) vistos.add(p.id);
     }
     // um brasileiro por grupo (enquanto der), o resto sorteado
     const grupos = Array.from({ length: GRUPOS }, () => []), resto = shuffle(fora.map(c => c.id));

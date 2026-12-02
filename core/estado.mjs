@@ -1,4 +1,6 @@
 import { criarBases, darPotencial } from './base.mjs';
+import { wageBill } from './emprestimos.mjs';
+import { BRASIL, CAMPEONATOS, datasPlayoff, playoffAte, regraLiga, repescagemDe } from './campeonatos.mjs';
 import { abrirPassagem } from './carreira.mjs';
 import { contratoInicial } from './contratos.mjs';
 import { criarContinentais, vagasBrasileiras } from './continental.mjs';
@@ -6,9 +8,9 @@ import { criarCopa } from './copa.mjs';
 import { criarEstaduais } from './estadual.mjs';
 import { SQUAD_MIN, SQUAD_SHAPE, fakePlayer, forcaDoElenco, rate, refStrength, refreshEconomics } from './dados.mjs';
 import { migrarDiretoria } from './diretoria.mjs';
-import { clubesEuropa, montarEuropa } from './europa.mjs';
+import { clubesEuropa, dadosParaCarreira, definirBaseEuropa, montarEuropa, nomeLigaEuropa } from './europa.mjs';
 import { autoXI } from './motor.mjs';
-import { atribuirPosicoes, converterPosicoesAntigas, simplificarPosicoes } from './posicoes.mjs';
+import { atribuirPosicoes, converterPosicoesAntigas, numerarElenco, simplificarPosicoes } from './posicoes.mjs';
 import { hashStr, money, mulberry32, novaSemente, shuffle } from './utils.mjs';
 import { VERSAO_SAVE } from './versao.mjs';
 
@@ -44,54 +46,109 @@ export function reindex(){
 }
 /* ================= divisões ================= */
 export const DIVS={A:'Série A',B:'Série B',C:'Série C',D:'Série D'};
+for(const ligas of Object.values(CAMPEONATOS))for(const [id,liga] of Object.entries(ligas)){
+  Object.defineProperty(DIVS,id,{enumerable:true,get:()=>nomeLigaEuropa(id)||liga.nome});
+}
 export const divOf=c=>(c&&c.division)||'A';
 export const divsOf=clubs=>[...new Set(clubs.map(divOf))].sort();
 export const divisions=()=>divsOf(S.clubs);
 export const hasTwoDivs=()=>divisions().length>1;
-export const tvQuota=div=>({A:1.2,B:0.5,C:0.2,D:0.1})[div];
-// bilheteria de um jogo em casa, antes do bônus pela posição na tabela
-export const bilheteriaBase=c=>0.5+(c.strength-60)*0.06;
-// premiação de fim de temporada e caixa inicial, por série
-// Prêmios em milhões de reais. Referências de mercado em docs/premiacoes.md.
-const PREMIO_LIGA = { A: [0.55, 0.19], B: [0.23, 0.10], C: [0.12, 0.055], D: [0.06, 0.03] };
-export function seasonPrize(div, pos) {
-  const [piso, porPosicao] = PREMIO_LIGA[div];
-  return Math.round((piso + (20 - pos) * porPosicao) * 100) / 100;
+export const jogaNoBrasil=()=>!S.pais||S.pais===BRASIL;
+/* Receita (#456): a folha cresce ~3,4x a cada 10 pontos de força (folha/rodada ≈ e^(-9,11 + 0,122·força), R² 0,95 nas 14 ligas),
+   então a receita segue a folha do próprio clube no começo da temporada (folhaRef), limitada a FOLHA_FAIXA da folha que a força
+   justifica na liga, e divide pela margemDe (folha ÷ receita base). Contratar caro no meio da temporada sai do caixa; o lucro vem da
+   campanha (bônus de bilheteria pela posição, premiação, copas) e das vendas. Simulação em docs/premiacoes.md. */
+const FATOR_SERIE={A:1.09,B:1.15,C:1.11,D:1.08};
+// folha ÷ receita base; no Brasil as copas e os estaduais dão bilheteria e prêmios a mais
+export const MARGEM={brasil:1.13,europa:1.08}, FOLHA_FAIXA=[0.8,1.25];
+export const margemDe=c=>c.pais?MARGEM.europa:MARGEM.brasil;
+const folhaPelaForca=c=>(regraLiga(divOf(c))?.economia.fator??FATOR_SERIE[divOf(c)]??0.85)*Math.exp(-9.11+0.122*c.strength);
+/** Fixa a folha de referência da temporada (começo do jogo e de cada temporada). */
+export function fixarFolhas(clubes=S.clubs){for(const c of clubes)c.folhaRef={s:S.season,v:Math.round(wageBill(c)*1000)/1000}}
+/** Receita esperada por rodada: metade cota de TV, metade bilheteria (um jogo em casa a cada duas rodadas). */
+export function receitaPorRodada(c){
+  if(S&&c.folhaRef?.s!==S.season)fixarFolhas([c]); // saves de antes da #456
+  const f=folhaPelaForca(c), folha=S?c.folhaRef.v:c.players.reduce((t,p)=>t+p.wage,0); // sem jogo: prévia da escolha de clube
+  return Math.min(FOLHA_FAIXA[1]*f,Math.max(FOLHA_FAIXA[0]*f,folha))/margemDe(c);
 }
-export const startBalance=(div,s)=>Math.round(({A:10+(s-60)*1.5,B:Math.max(2,3+(s-55)*0.5),C:Math.max(1,1.5+(s-50)*0.2),D:Math.max(0.8,1+(s-48)*0.1)})[div]*10)/10;
-export const MOVE_N=()=>Math.min(4,...divisions().map(d=>S.clubs.filter(c=>divOf(c)===d).length-1));
+export const tvQuota=c=>Math.round(receitaPorRodada(c)/2*1000)/1000;
+// bilheteria de um jogo em casa, antes do bônus pela posição na tabela
+export const bilheteriaBase=c=>Math.round(receitaPorRodada(c)*1000)/1000;
+// Premiação de fim de temporada, em rodadas da receita média da liga: o campeão leva PREMIO_RODADAS[0], o último PREMIO_RODADAS[1].
+export const PREMIO_RODADAS=[8,1];
+const valorPorForca=(forca,referencia,{base,porPonto,piso})=>Math.max(piso,base+(forca-referencia)*porPonto);
+export function seasonPrize(div, pos) {
+  const cs=S.clubs.filter(c=>divOf(c)===div), n=cs.length, media=cs.reduce((t,c)=>t+receitaPorRodada(c),0)/n;
+  const [topo,piso]=PREMIO_RODADAS;
+  return Math.round(media*(piso+(topo-piso)*(n-pos)/(n-1))*100)/100;
+}
+export function startBalance(div,s){
+  const economia=regraLiga(div)?.economia;
+  const valor=economia?valorPorForca(s,economia.forcaReferencia,economia.caixaInicial)
+    :({A:10+(s-60)*1.5,B:Math.max(2,3+(s-55)*0.5),C:Math.max(1,1.5+(s-50)*0.2),D:Math.max(0.8,1+(s-48)*0.1)})[div];
+  return Math.round(valor*10)/10;
+}
+export const MOVE_N=(clubes=S.clubs)=>Math.min(4,...divsOf(clubes).map(d=>clubes.filter(c=>divOf(c)===d).length-1));
 
-// regra: monta a campanha nova a partir dos dados (sem tela nem armazenamento).
-// `quem` é o id do clube (um técnico, o solo) ou uma lista [{id, nome, clubId}] (vários técnicos).
-export function criarJogo(quem,data){
-  const lista=Array.isArray(quem)?quem:[{id:'local',nome:'Você',clubId:quem}];
-  if(!lista.length||new Set(lista.map(t=>t.clubId)).size!==lista.length)throw new Error('Cada técnico precisa de um clube diferente.');
-  const clubs=JSON.parse(JSON.stringify(data.clubs));
+export function zonasDaDivisao(div,clubes=S.clubs){
+  const ds=divsOf(clubes), i=ds.indexOf(div), acima=ds[i-1], abaixo=ds[i+1], regra=regraLiga(div);
+  if(regra)return {acima,abaixo,acessoDireto:regra.acessoDireto??0,rebaixamento:regra.rebaixamento??0,
+    playoffAte:playoffAte(div),repescagem:repescagemDe(abaixo)};
+  const vagas=ds.length>1?MOVE_N(clubes):4;
+  return {acima,abaixo,acessoDireto:acima?vagas:0,rebaixamento:ds.length===1||abaixo?vagas:0,playoffAte:0};
+}
+export const rodadasRegulares=()=>S.fixtures.length-datasPlayoff(S.pais);
+export function rodadasDaDivisao(div){
+  const regra=regraLiga(div);
+  return regra?2*(regra.clubes-1):rodadasRegulares();
+}
+
+// Prepara as cópias dos elencos usadas na campanha e na prévia da escolha de clube.
+export function prepararElencos(clubs,{posv,europeu}){
   for(const c of clubs){
-    if(data.posv!==2)converterPosicoesAntigas(c.players); // dados antigos (aba Dados) usam as siglas de antes da #23
+    if(!europeu&&posv!==2)converterPosicoesAntigas(c.players); // dados antigos (aba Dados) usam as siglas de antes da #23
     simplificarPosicoes(c.players); // os dados guardam a posição real (Transfermarkt); o jogo usa só 6 (#97)
     const minimo=c.players.length<16 ? SQUAD_SHAPE : SQUAD_MIN;
     const r=mulberry32(hashStr(c.id));let k=0;
     for(const [pos,n] of Object.entries(minimo)){
       const tem=c.players.filter(p=>p.pos===pos).length;
-      for(let i=tem;i<n;i++)c.players.push(fakePlayer(c.id,k++,c.strength,pos,r));
+      for(let i=tem;i<n;i++)c.players.push(fakePlayer(c,k++,pos,r));
     }
     atribuirPosicoes(c.players);
-    const ref=refStrength(c,clubs);
-    c.players.forEach(p=>{p.ovr=rate(p,ref,divOf(c));p.contrato=contratoInicial(p);refreshEconomics(p);p.goals=0;p.amar=0;p.listed=false});
+    numerarElenco(c);
+    const ref=europeu?c.strength:refStrength(c,clubs);
+    c.players.forEach(p=>{
+      if(!europeu||!Number.isFinite(p.ovr))p.ovr=rate(p,ref,divOf(c));
+      p.contrato=contratoInicial(p);refreshEconomics(p);p.goals=0;p.amar=0;p.listed=false;
+    });
     c.formation='4-4-2';c.fin=[];
   }
   // #174: a força do clube é a do elenco (média dos 11 titulares), depois de todos os overalls; a da tabela de 2024 ficou velha.
   // Só depois do laço: refStrength compara cada clube com a média da série, com as forças de antes
   for(const c of clubs)c.strength=forcaDoElenco(c);
+}
+
+// regra: monta a campanha nova a partir dos dados (sem tela nem armazenamento).
+// `quem` é o id do clube (um técnico, o solo) ou uma lista [{id, nome, clubId}] (vários técnicos).
+// Para uma carreira europeia, passe DADOS_EUROPA e { pais }.
+export function criarJogo(quem,data,{pais=BRASIL}={}){
+  const lista=Array.isArray(quem)?quem:[{id:'local',nome:'Você',clubId:quem}];
+  if(!lista.length||new Set(lista.map(t=>t.clubId)).size!==lista.length)throw new Error('Cada técnico precisa de um clube diferente.');
+  const europeu=pais!==BRASIL;
+  const clubs=europeu?dadosParaCarreira(data,pais):JSON.parse(JSON.stringify(data.clubs));
+  if(lista.some(t=>!clubs.some(c=>c.id===t.clubId)))throw new Error('Escolha um clube do país do jogo.');
+  prepararElencos(clubs,{posv:data.posv,europeu});
   const seed=novaSemente();
-  S={versao:VERSAO_SAVE,seed,rng:seed,posv:2,season:data.season||2026,dataSource:data.source,round:0,clubs,
-     fixtures:makeAllFixtures(clubs),history:[],aposentados:[],
+  S={versao:VERSAO_SAVE,seed,rng:seed,posv:2,pais,season:data.season||2026,dataSource:data.source,round:0,clubs,
+     fixtures:makeAllFixtures(clubs,pais),history:[],
      managers:Object.fromEntries(lista.map(t=>[t.id,novoTecnico(t.id,t.nome,t.clubId)])),atual:lista[0].id};
   for(const c of S.clubs)c.balance=startBalance(divOf(c),c.strength); // clubes da IA também têm caixa
   darPotencial(S.clubs);
-  reindex();criarBases();criarCopa();criarEstaduais();criarContinentais(vagasBrasileiras()); // #133: na 1ª temporada, os mais fortes da Série A
+  if(europeu)definirBaseEuropa(data);
+  reindex();criarBases();
+  if(!europeu){criarCopa();criarEstaduais();criarContinentais(vagasBrasileiras())} // #133: na 1ª temporada, os mais fortes da Série A
   for(const t of tecnicos()){const uc=clubDo(t);abrirPassagem(t);uc.lineup=autoXI(uc);addNews(`${lista.length>1?t.nome+', você':'Você'} assumiu o comando do ${uc.name}! Caixa inicial: ${money(uc.balance)}.`,uc.id)}
+  fixarFolhas();
   migrarDiretoria(S);
   return S;
 }
@@ -109,8 +166,8 @@ export function addFin(desc,amount,clube=userClub(),rodada=S.round){
 }
 
 /* ================= calendário e tabela ================= */
-export function makeFixtures(ids){
-  const t=shuffle([...ids]);if(t.length%2)t.push(null);
+export function makeFixtures(ids,r){ // r: outro gerador (as ligas de fora, #488); sem ele, o sorteio do jogo
+  const t=shuffle([...ids],r);if(t.length%2)t.push(null);
   const n=t.length,rounds=[];
   for(let r=0;r<n-1;r++){
     const games=[];
@@ -123,11 +180,11 @@ export function makeFixtures(ids){
   }
   return [...rounds,...rounds.map(g=>g.map(x=>({h:x.a,a:x.h})))];
 }
-// calendário de todas as divisões: a rodada r junta os jogos da rodada r de cada série
-export function makeAllFixtures(clubs){
+// A rodada r junta os jogos da rodada r de cada série. As datas extras são preenchidas quando sair a classificação.
+export function makeAllFixtures(clubs,pais=BRASIL){
   const per=divsOf(clubs).map(d=>makeFixtures(clubs.filter(c=>divOf(c)===d).map(c=>c.id)));
   const n=Math.max(...per.map(f=>f.length));
-  return Array.from({length:n},(_,r)=>per.flatMap(f=>f[r]||[]));
+  return Array.from({length:n+datasPlayoff(pais)},(_,r)=>per.flatMap(f=>f[r]||[]));
 }
 /* Classificação de uma série (#199): a conta de cada jogo e o critério de desempate ficam num lugar só, usado pela tabela real
    (table) e pela provisória do ao vivo (tabelaNoMinuto, core/aovivo.mjs). Pontos, vitórias, saldo, gols pró e nome. */
@@ -142,7 +199,7 @@ export const ordenarTabela=T=>Object.values(T).sort((x,y)=>y.Pts-x.Pts||y.V-x.V|
 export function table(div){
   div=div||divOf(userClub());
   const T={};for(const c of S.clubs)if(divOf(c)===div)T[c.id]=linhaDaTabela(c.id);
-  for(let r=0;r<S.round;r++)for(const g of S.fixtures[r])if(g.hg!=null)contarJogo(T,g.h,g.a,g.hg,g.ag);
+  for(let r=0;r<Math.min(S.round,rodadasDaDivisao(div));r++)for(const g of S.fixtures[r])if(g.hg!=null)contarJogo(T,g.h,g.a,g.hg,g.ag);
   return ordenarTabela(T);
 }
 
