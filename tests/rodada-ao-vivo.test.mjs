@@ -64,7 +64,7 @@ test('expulsões do mesmo minuto abrem uma janela e só o fechamento libera o re
   assert.match(caixa.innerHTML, /9 jogadores/);
   assert.equal((caixa.innerHTML.match(/exp-carta-vermelha/g) || []).length, 2);
   assert.match(caixa.innerHTML, /a partir do minuto 64/i);
-  assert.doesNotMatch(caixa.innerHTML, /undefined|NaN|style="/);
+  assert.doesNotMatch(caixa.innerHTML, /undefined|NaN|style="(?!width:)/); // a largura da barra de energia (#516) é inline
   assert.deepEqual(problemasNasTelas(j, ['aovivo']), []);
   j.acao('avExpFechar');
   assert.equal(caixa.hidden, true);
@@ -98,7 +98,7 @@ test('janela de expulsão traz a tática acima do campo e identifica quem sai no
   j.acao(`avExpSair|${id}`);
   assert.ok(caixa.innerHTML.includes(`<span class="exp-banco-escolha">Quem entra no lugar de ${nome}?</span>`));
   assert.match(caixa.innerHTML, /<b>0<\/b> de 5/);
-  assert.doesNotMatch(caixa.innerHTML, /undefined|NaN|style="/);
+  assert.doesNotMatch(caixa.innerHTML, /undefined|NaN|style="(?!width:)/); // a largura da barra de energia (#516) é inline
 
   j.acao(`avExpSair|${id}`);
   assert.doesNotMatch(caixa.innerHTML, /Quem entra no lugar de/);
@@ -530,7 +530,7 @@ test('a pausa mostra a energia atual em campo e a própria energia de quem está
   assert.notEqual(agora, depois);
   assert.notEqual(reservaDepois, 56);
   assert.match(caixa.innerHTML, new RegExp(`data-acao="avExpSair\\|${titular}"[^>]*energia ${agora}`));
-  assert.match(caixa.innerHTML, new RegExp(`data-acao="avExpEntrar\\|${reserva}"[^>]*>[\\s\\S]*?<span class="exp-energia">Energia 56`));
+  assert.match(caixa.innerHTML, new RegExp(`data-acao="avExpEntrar\\|${reserva}"[^>]*>[\\s\\S]*?<span class="exp-energia"><span class="energia" title="Energia 56 de 100">`));
   j.run('encerrarVivo()');
 });
 
@@ -543,7 +543,7 @@ test('pausar abre a janela de escalação; continuar aplica o rascunho, fecha e 
   assert.match(caixa.innerHTML, /o relógio só volta a correr quando você continuar/);
   assert.match(caixa.innerHTML, /data-acao="avExpPular"[^>]*>[\s\S]*Pular para o fim/);
   assert.match(caixa.innerHTML, /data-acao="avExpConfirmar">[\s\S]*Continuar/);
-  assert.doesNotMatch(caixa.innerHTML, /Expulso|undefined|NaN|style="/);
+  assert.doesNotMatch(caixa.innerHTML, /Expulso|undefined|NaN|style="(?!width:)/); // a largura da barra de energia (#516) é inline
   j.run('render()'); assert.match(j.html(), /\d+' · 1º tempo · pausado/);
   r.passo(15);
   assert.equal(j.run('ui.vivo.min'), 10, 'pausado, o relógio não anda');
