@@ -56,14 +56,25 @@ export function registrarTitulo(comp, nome, clube) {
 }
 
 /** Reputação de 0 a 100: série do clube, campanha contra a meta, temporadas anteriores e o motivo da saída. */
+const baseDa = div => regraLiga(div)?.reputacaoBase ?? BASE_SERIE[div] ?? 30;
 export function reputacao(t, motivo = t.saida) {
-  const uc = clubDo(t);
-  const div = divOf(uc);
-  let r = regraLiga(div)?.reputacaoBase ?? BASE_SERIE[div] ?? 30;
-  r += clamp(campanha(t).dif * 3, -25, 25); // campanha contra a meta
-  r += clamp((t.historico || []).reduce((s, h) => s + (h.pos === 1 ? 8 : h.pos <= h.alvo ? 3 : -2), 0), -10, 20);
-  if (motivo === 'demitido' || campanha(t).dif < 0) r -= 10; // pedir demissão indo mal pesa como ser demitido (#271)
+  const hist = t.historico || [], ult = hist.at(-1);
+  // #512: na virada (rodada 0) a campanha que conta é a da temporada que acabou de fechar
+  const dif = S.round === 0 && ult?.s === S.season - 1 ? ult.alvo - ult.pos : campanha(t).dif;
+  let r = baseDa(divOf(clubDo(t)));
+  r += clamp(dif * 3, -25, 25); // campanha contra a meta
+  r += clamp(hist.reduce((s, h) => s + (h.pos === 1 ? 8 : h.pos <= h.alvo ? 3 : -2), 0), -10, 20);
+  if (motivo === 'demitido' || dif < 0) r -= 10; // pedir demissão indo mal pesa como ser demitido (#271)
   return clamp(Math.round(r), 0, 100);
+}
+/* #512: títulos expressivos pesam no interesse de clubes de fora (convites e propostas), até +30.
+   Liga de elite = 1ª divisão com reputação base 50 ou mais (Série A e as primeiras divisões europeias). */
+const PESO_TITULO = { libertadores: 15, elite: 12, copa: 8, sulamericana: 6 };
+export function pesoTitulos(t, desde = S.season - 5) {
+  const { titulos, temporadas } = garantirCarreira(t);
+  const elite = s => temporadas.some(x => x.s === s && x.pos === 1 && baseDa(x.div) >= 50);
+  const peso = x => x.comp === 'serie' ? (elite(x.s) ? PESO_TITULO.elite : 0) : PESO_TITULO[x.comp] || 0;
+  return Math.min(30, titulos.filter(x => x.s >= desde).reduce((s, x) => s + peso(x), 0));
 }
 
 export function faixaReputacao(t) {
@@ -138,7 +149,7 @@ export function gerarPropostas(t, rep = reputacao(t)) {
 export const REP_FORA = 70;
 const soloLocal = () => tecnicos().length === 1 && tecnicos()[0].id === 'local';
 export const propostaDeFora = id => !clubById(id) && /^e\d+$/.test(id);
-export function propostasDeFora(t, rep = reputacao(t)) {
+export function propostasDeFora(t, rep = reputacao(t) + pesoTitulos(t)) {
   if (!soloLocal() || rep < REP_FORA) return [];
   const teto = clubDo(t).strength + (rep - REP_FORA) / 6;
   const pool = clubesEuropa().filter(c => c.pais !== S.pais && Object.hasOwn(CAMPEONATOS[c.pais] || {}, c.liga) && c.strength <= teto)
@@ -168,8 +179,10 @@ function trocarDePais(t, c) {
 export function gerarConvites(t) {
   const ult = t.historico?.at(-1);
   if (!soloLocal() || t.demitido || !ult || ult.s !== S.season - 1 || ult.pos > ult.alvo) return [];
-  const rep = reputacao(t, 'convite'), chance = clamp((rep - 20) / 70, 0.15, 0.9);
-  const n = (rnd() < chance ? 1 : 0) + (rnd() < chance / 2 ? 1 : 0);
+  const rep = reputacao(t, 'convite') + pesoTitulos(t), chance = clamp((rep - 20) / 70, 0.15, 0.9);
+  let n = (rnd() < chance ? 1 : 0) + (rnd() < chance / 2 ? 1 : 0);
+  const fora = propostasDeFora(t, rep);
+  if (fora.length && pesoTitulos(t, S.season - 1)) n ||= 1; // #512: título expressivo na temporada que acabou garante o convite de fora
   if (!n) return [];
   const uc = clubDo(t), base = nivelDe(uc, true), tam = clubesDa(divOf(uc)).length;
   const teto = base - (Math.min(6, 1 + ult.alvo - ult.pos) + (ult.pos === 1 ? 2 : 0)) / tam, piso = base + 0.25;
@@ -177,7 +190,6 @@ export function gerarConvites(t) {
   const pool = S.clubs.filter(c => !vinculados.has(c.id) && nivelDe(c, true) >= teto && nivelDe(c, true) <= piso);
   const escolhidos = [];
   while (escolhidos.length < n && pool.length) escolhidos.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0].id);
-  const fora = propostasDeFora(t, rep);
   if (fora.length) escolhidos.splice(Math.max(0, n - 1), 1, fora[0]); // Consagrado: um dos convites vem de fora
   return escolhidos;
 }
