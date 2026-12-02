@@ -5,18 +5,20 @@
    o estado já em S e deve deixar o save no formato novo; VERSAO_SAVE acompanha sozinho. Saves sem versão rodam todas,
    por isso cada uma confere se o campo já existe (vários saves antigos já tinham parte das mudanças). */
 import { garantirBase, migrarBase } from './base.mjs';
-import { numerarElenco } from './camisas.mjs';
+import { BRASIL } from './campeonatos.mjs';
 import { adicionarTitulo, abrirPassagem, fecharPassagem, garantirCarreira, gerarPropostas } from './carreira.mjs';
 import { migrarContratos } from './contratos.mjs';
 import { COPA } from './copa.mjs';
+import { emprestavel } from './emprestimos.mjs';
+import { limparSuspensao } from './escalacao.mjs';
 import { valueOf } from './dados.mjs';
 import { DADOS_PADRAO } from './dados-padrao.mjs';
-import { migrarDiretoria } from './diretoria.mjs';
-import { DIVS, S, clubDo, divOf, migrarTecnicos, reindex, startBalance, tecnicos, usarEstado } from './estado.mjs';
+import { definirMeta, migrarDiretoria } from './diretoria.mjs';
+import { DIVS, S, clubDo, divOf, ehHumano, jogaNoBrasil, migrarTecnicos, reindex, startBalance, tecnicos, usarEstado } from './estado.mjs';
 import { limparEventosAntigos } from './aovivo.mjs';
 import { prepararEstrangeiro } from './estrangeiros.mjs';
 import { migrarPenaltis } from './penaltis.mjs';
-import { migrarPosicoes, simplificarPosicoes } from './posicoes.mjs';
+import { migrarPosicoes, numerarElenco, simplificarPosicoes } from './posicoes.mjs';
 import { novaSemente } from './utils.mjs';
 
 export function migrarCarreira(t) {
@@ -81,11 +83,25 @@ const MIGRACOES = [
   migrarValoresDeMercado, // 18: valor de mercado sem desconto pelo prazo do contrato (#350)
   s => { for (const c of s.clubs) if (c.balance == null) c.balance = startBalance(divOf(c), c.strength) }, // 19: caixa dos clubes da IA em saves de antes da #28 (#373)
   () => { for (const t of tecnicos()) if (!t.demitido) garantirBase(clubDo(t)) }, // 20: base de quem assumiu um clube no meio da temporada (#414)
-  s => { // 21: números de camisa únicos por elenco (#416)
-    const estrangeiros = Object.values(s.continentais?.estrangeiros ?? {});
-    for (const c of [...s.clubs, ...estrangeiros]) numerarElenco(c.players);
-    for (const chegadas of Object.values(s.europa?.chegadas ?? {})) numerarElenco(chegadas);
+  s => { s.pais ??= BRASIL }, // 21: país da campanha (#443)
+  s => { // 22: metas das ligas europeias (#449)
+    if (!jogaNoBrasil() && s.seasonClosed !== s.season) {
+      for (const t of tecnicos()) if (!t.demitido) definirMeta(t);
+    }
   },
+  s => { // 23: overall 80+ sai da lista de empréstimo; nos clubes da IA vai à venda (#463)
+    const clubes = [...s.clubs, ...Object.values(s.continentais?.estrangeiros || {})];
+    for (const c of clubes) for (const p of c.players) if (p.emprestar && !emprestavel(p)) { delete p.emprestar; if (!ehHumano(c)) p.listed = true }
+  },
+  s => { // 24: suspensão que passou para a temporada nova, em saves ainda antes do 1º jogo dela (#467)
+    const comecando = s.round === 0 && !(s.estaduais?.temporada === s.season && s.estaduais.dia > 0);
+    if (comecando) for (const c of [...s.clubs, ...Object.values(s.continentais?.estrangeiros || {})]) for (const p of [...c.players, ...(c.base || [])]) limparSuspensao(p);
+  },
+  s => { // 25: camisas de quem ficou sem número no elenco (#472)
+    const clubes = [...s.clubs, ...Object.values(s.continentais?.estrangeiros ?? {})];
+    clubes.forEach(numerarElenco);
+  },
+  s => { for (const c of [...s.clubs, ...Object.values(s.continentais?.estrangeiros ?? {})]) numerarElenco(c) }, // 26: camisas repetidas no mesmo elenco (#416)
 ];
 export const VERSAO_SAVE = MIGRACOES.length;
 

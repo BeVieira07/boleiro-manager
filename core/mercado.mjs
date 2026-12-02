@@ -1,13 +1,13 @@
 import { estrelasPot } from './base.mjs';
-import { adicionarAoElenco } from './camisas.mjs';
 import { novoContrato } from './contratos.mjs';
-import { UM_ANO, loanOf, startLoan, wageBill } from './emprestimos.mjs';
+import { UM_ANO, avisoLotado, emprestavel, loanOf, lotadoDeEmprestimos, naoEmpresta, startLoan, wageBill } from './emprestimos.mjs';
 import { clubeDe, ehEstrangeiro } from './estrangeiros.mjs';
-import { ehEuropeu, registrarMudanca } from './europa.mjs';
-import { MOVE_N, P, S, addFin, addNews, clubById, divOf, divisions, ehHumano, table, tec, tecnicos, userClub } from './estado.mjs';
+import { ehEuropaDoMercado, registrarMudanca } from './europa.mjs';
+import { P, S, addFin, addNews, clubById, divOf, ehHumano, table, tec, tecnicos, userClub, zonasDaDivisao } from './estado.mjs';
 import { FORMA_LIM } from './forma.mjs';
 import { ehJanela, sobrasDoElenco } from './mercadoIA.mjs';
 import { autoXI } from './motor.mjs';
+import { camisaNoElenco } from './posicoes.mjs';
 import { ensureSquad, saidaAbaixoDoMinimo } from './partida.mjs';
 import { clamp, money, pick, rnd } from './utils.mjs';
 
@@ -17,10 +17,12 @@ export function movePlayer(p,to,emprestimo=false){
   const from=clubeDe(p.clubId);from.players=from.players.filter(x=>x!==p); // #172: o clube de origem pode ser estrangeiro
   registrarMudanca(p,from,to); // #355: quem entra num clube europeu fica no save
   if(from.lineup)from.lineup=from.lineup.filter(id=>id!==p.id);
-  adicionarAoElenco(to,p);p.clubId=to.id;p.listed=false;delete p.emprestar;if(!emprestimo)novoContrato(p);
+  p.number=camisaNoElenco(to,p);to.players.push(p);p.clubId=to.id;p.listed=false; // #416: camisa única no clube novo
+  delete p.emprestar;if(!emprestimo)novoContrato(p);
+  if(!emprestimo&&p.formadoEm===from.id)addNews(`💔 ${p.name}, cria da casa, deixou o ${from.name} rumo ao ${to.name}.`,from.id); // #496
   for(const t of tecnicos())t.offers=t.offers.filter(o=>o.pid!==p.id);
   // #410: o clube do técnico não ganha jogador de graça ao vender; #355: o europeu é refeito dos dados a cada jogo aberto, os gerados sumiriam
-  if(!ehHumano(from)&&!ehEuropeu(from))ensureSquad(from);
+  if(!ehHumano(from)&&!ehEuropaDoMercado(from))ensureSquad(from);
 }
 // regra: pode fazer proposta por este jogador agora? (texto do erro ou null)
 const rodadaDaProposta=()=>S.round+'_'+S.season;
@@ -63,9 +65,9 @@ function precoDaContraproposta(p,seller,pedido){
   else if(seller.balance<wageBill(seller))fatores.push([-0.10,`${seller.name} está com o caixa apertado.`]);
 
   if(S.round>0&&!ehEstrangeiro(seller)){
-    const div=divOf(seller), ds=divisions(), classificacao=table(div);
+    const div=divOf(seller), classificacao=table(div);
     const pos=classificacao.findIndex(t=>t.id===seller.id)+1;
-    const zona=ds.length===1?4:div===ds.at(-1)?0:MOVE_N();
+    const zona=zonasDaDivisao(div).rebaixamento;
     if(pos>0&&pos<=4)fatores.push([0.10,`${seller.name} está entre os quatro primeiros da série.`]);
     else if(pos>0&&pos>classificacao.length-zona){
       fatores.push([seller.balance<=0?-0.05:0.05,`${seller.name} está na zona de rebaixamento.`]);
@@ -138,17 +140,29 @@ const caixaIA=(c,v)=>{if(!ehHumano(c)&&c.balance!=null)c.balance=Math.round((c.b
 const emprestado=pid=>loanOf(pid)?{erro:`${P[pid].name} está emprestado: só o clube de origem pode negociá-lo.`}:null;
 export function aceitarOferta(oid){
   const o=tec().offers.find(x=>x.id===oid);if(!o)return {erro:'Proposta não encontrada.'};const p=P[o.pid],b=clubeDe(o.from); // #355: a proposta pode ser de um clube europeu
+  if(o.base)return aceitarOfertaBase(o,b); // #498
   const e=emprestado(o.pid);if(e)return e;
   const m=saidaAbaixoDoMinimo(userClub(),p);if(m)return {erro:m}; // #410: vale para venda e empréstimo; antes dos 16, que esconderia a posição
   if(userClub().players.length<=16)return {erro:'Seu elenco ficaria pequeno demais (mínimo 16).'};
   // #376: a vaga vale para venda e empréstimo (a oferta dura 3 rodadas, e o clube pode ter enchido o elenco)
   if(b.players.length>=32){recusarOferta(oid);return {erro:`${b.name} ficou sem vaga no elenco e desistiu ${o.emprestimo?'do empréstimo':'da proposta'}.`}}
   if(o.emprestimo){ // #142: proposta de empréstimo da IA por um jogador da lista do técnico
+    if(lotadoDeEmprestimos(b)){recusarOferta(oid);return {erro:`${avisoLotado(b)} A proposta caiu.`}} // #465
     recusarOferta(oid);startLoan({pid:p.id,from:userClub().id,to:b.id,fim:UM_ANO()});return {ok:true};
   }
   if(!ehHumano(b)&&b.balance<o.amount){recusarOferta(oid);return {erro:`${b.name} gastou o caixa em outros negócios e desistiu da proposta.`}}
   addFin(`Venda de ${p.name} (${b.name})`,o.amount);caixaIA(b,-o.amount);movePlayer(p,b);
   addNews(`💰 ${p.name} vendido ao ${b.name} por ${money(o.amount)}.`);return {ok:true};
+}
+// #498: proposta por um jovem da base: ele sai da base (cria da casa, #496) direto para o comprador
+function aceitarOfertaBase(o,b){
+  const uc=userClub(),p=(uc.base||[]).find(x=>x.id===o.pid);recusarOferta(o.id);
+  if(!p||!b)return {erro:'Proposta não encontrada.'};
+  if(b.players.length>=32)return {erro:`${b.name} ficou sem vaga no elenco e desistiu da proposta.`};
+  if(!ehHumano(b)&&b.balance<o.amount)return {erro:`${b.name} gastou o caixa em outros negócios e desistiu da proposta.`};
+  uc.base=uc.base.filter(x=>x!==p);delete p.faixa;p.formadoEm=uc.id;uc.players.push(p);P[p.id]=p;p.clubId=uc.id;
+  addFin(`Venda de ${p.name} (base, ${b.name})`,o.amount);caixaIA(b,-o.amount);movePlayer(p,b);
+  addNews(`💰 ${p.name}, da base, vendido ao ${b.name} por ${money(o.amount)}.`);return {ok:true};
 }
 export function recusarOferta(oid){tec().offers=tec().offers.filter(o=>o.id!==oid);return {ok:true}}
 export const valorVendaRapida=pid=>Math.round(P[pid].value*0.7*10)/10;
@@ -165,6 +179,6 @@ export function venderJa(pid){
 export function alternarEmprestimo(pid){
   const p=P[pid];if(!p||p.clubId!==userClub().id)return {erro:'Jogador inválido para esta ação.'};
   const e=emprestado(pid);if(e)return e;
-  if(p.emprestar)delete p.emprestar;else p.emprestar=true;return {ok:true};
+  if(p.emprestar)delete p.emprestar;else if(!emprestavel(p))return {erro:naoEmpresta(p)};else p.emprestar=true;return {ok:true};
 }
 export function alternarVenda(pid){const e=emprestado(pid);if(e)return e;P[pid].listed=!P[pid].listed;return {ok:true}}

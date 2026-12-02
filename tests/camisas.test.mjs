@@ -133,12 +133,13 @@ test('com os 99 números ocupados, quem chega recebe o menor número livre acima
   const j = carregarJogo();
   const players = Array.from({ length: 99 }, (_, i) => ({ id: `x${i}`, pd: 'ATA', number: i + 1 }));
   const clube = { players };
-  const chegada = j.run('adicionarAoElenco');
+  const livre = j.run('numeroLivre');
+  const chegada = (c, p) => { p.number = livre(c, p); c.players.push(p) };
   const a = { id: 'a', pd: 'ATA', number: 9 }, b = { id: 'b', pd: 'GOL' };
   chegada(clube, a);
   chegada(clube, b);
   assert.deepEqual([a.number, b.number], [100, 101]);
-  j.run('numerarElenco')(clube.players);
+  j.run('numerarElenco')(clube);
   assert.deepEqual([a.number, b.number], [100, 101]);
 });
 
@@ -173,7 +174,7 @@ test('a camisa dos europeus originais não muda ao reabrir depois de uma saída 
   const antes = remontar(j, s)();
   // a chegada pega a camisa que o jogo deu a ela contra o elenco montado
   const clube = j.run('clubesEuropa()')[0], novo = reforco('reforco', antes.monreal);
-  j.run('adicionarAoElenco')(clube, novo);
+  novo.number = j.run('numeroLivre')(clube, novo); clube.players.push(novo);
   s.europa.chegadas.e1 = [novo];
   const comprado = clube.players.find(p => p.id === 'yeray');
   s.clubs[0].players.push({ ...comprado, number: 99, clubId: s.clubs[0].id });
@@ -181,12 +182,12 @@ test('a camisa dos europeus originais não muda ao reabrir depois de uma saída 
   assert.deepEqual(depois, { monreal: antes.monreal, perez: antes.perez, reforco: novo.number });
 });
 
-test('save antigo: quem já era o único com o número no clube continua com ele depois de reabrir', () => {
-  // antes desta versão, com o Yeray já vendido, o Monreal aparecia com a 5, e o reforço com um número só dele
+test('save antigo: a camisa do europeu original é a mesma a cada reabertura, com ou sem quem saiu', () => {
+  // a 5 é do Yeray na base europeia, mesmo vendido: o Monreal fica sempre com a camisa livre da posição (8)
   const { j, s } = europeu([reforco('reforco', 1)], 20);
   s.clubs[0].players.push({ ...reforco('yeray', 99), clubId: s.clubs[0].id });
   assert.deepEqual(j.run('migrarSave(S)'), { ok: true });
-  const esperado = { monreal: 5, perez: 7, reforco: 1 };
+  const esperado = { monreal: 8, perez: 7, reforco: 1 };
   assert.deepEqual(remontar(j, s)(), esperado);
   j.run('usarEstado')(JSON.parse(JSON.stringify(s)));
   assert.deepEqual(remontar(j, s)(), esperado);
