@@ -84,7 +84,7 @@ async function carregar(id) {
   // a escalação, a tática e os ajustes de pênalti ainda não confirmados só existem aqui
   const uc0 = anterior && !anterior.demitido && clubDo(anterior);
   const meu = uc0 && { clube: uc0.id, lineup: uc0.lineup || [], formation: uc0.formation, tatica: uc0.tatica,
-    cobradores: uc0.cobradores, cantos: uc0.cantos };
+    cobradores: uc0.cobradores, cantos: uc0.cantos, relacionados: uc0.relacionados };
   const paraMim = () => (S.propostas || []).filter(x => x.para === eu).length, antes = uc0 ? paraMim() : null;
   usarEstado(e.data); reindex();
   if (!S.managers[eu]) { // #37: saiu ou foi removido da liga
@@ -101,6 +101,7 @@ async function carregar(id) {
     uc.lineup = meu.lineup.filter(pid => uc.players.some(p => p.id === pid && !unavailable(p))); // quem saiu ou se machucou
     definirCobradores(meu.cobradores, uc);
     definirCantos(meu.cantos, uc);
+    if (meu.relacionados) uc.relacionados = meu.relacionados; else delete uc.relacionados; // #518
     if (validateLineup(uc)) uc.lineup = autoXI(uc);
   }
   if (antes != null && paraMim() > antes) avisar('Você recebeu uma proposta de outro técnico. Veja na tela Liga.', 'info'); // #36
@@ -211,7 +212,7 @@ export async function confirmarLiga() {
   const uc = userClub(), err = validateLineup(uc);
   if (err) { avisar(err, 'erro'); go('escalacao'); return }
   const t = taticaUser(uc);
-  const escalacao = { lineup: uc.lineup, cobradores: uc.cobradores || [], cantos: uc.cantos || {} };
+  const escalacao = { lineup: uc.lineup, cobradores: uc.cobradores || [], cantos: uc.cantos || {}, relacionados: uc.relacionados || [] };
   const { error } = await c.from('liga_entradas').upsert({ liga_id: L.id, user_id: eu, rodada: L.rodada, escalacao,
     formacao: uc.formation, estilo: t.estilo, modo: t.modo, pronto: true, atualizado_em: new Date().toISOString() }, { onConflict: 'liga_id,user_id' });
   if (error) { // RLS recusa rodada velha ou liga indisponível

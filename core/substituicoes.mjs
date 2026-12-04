@@ -44,7 +44,8 @@ export function banco(g, min = 0, elenco = elencoParaTrocas(g, min), trocas = tr
   const indisponivel = g.copa ? indisponivelNaCopa : unavailable;
   const saiu = new Set([...trocas.map(t => t.sai),
     ...(g.ev || []).filter(e => e.side === side && e.m <= min && saidaForcada(e)).map(e => e.pid)]);
-  return uc.players.filter(p => !elenco.xi.includes(p.id)).map(p => ({
+  const inicial = g.escalacoes?.[side]?.banco; // #518: só os relacionados do jogo (e quem já saiu); jogo antigo sem escalação: o elenco todo
+  return uc.players.filter(p => !elenco.xi.includes(p.id) && (!inicial || inicial.includes(p.id) || saiu.has(p.id))).map(p => ({
     p, motivo: saiu.has(p.id) ? 'já saiu neste jogo' : indisponivel(p) || (!elenco.banco.has(p.id) ? 'indisponível no início do jogo' : null)
   }));
 }
