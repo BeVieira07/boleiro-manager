@@ -48,7 +48,7 @@ test('a lesão, a expulsão e a troca descontam os minutos certos mesmo com dois
     ];
     simularLances(g, 0);
     const previsto = g.ev.find(e => e.pid === lesao).entra;
-    const reserva = g.escalacoes.h.banco.find(id => id !== previsto && P[id].pos === 'M');
+    const reserva = g.escalacoes.h.banco.find(id => id !== previsto && P[id].pos !== 'G'); // #518: banco de 10, qualquer reserva de linha
     const outro = simulate({ ...confronto });
     atualizarEnergia(anotarTitulares(new Map(), [g, outro], getXI, clubById), [g, outro]);
     const copia = JSON.parse(JSON.stringify(g)); // escalação e saldo sobrevivem ao formato do save

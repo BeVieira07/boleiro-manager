@@ -9,6 +9,7 @@ import { renovarContrato, renovarTodos } from './contratos.mjs';
 import { emprestarParaRodar, emprestimoJa, exercerOpcaoCompra, proporEmprestimo } from './emprestimos.mjs';
 import { definirCantos, definirCobradores, unavailable } from './escalacao.mjs';
 import { RODADA_ESTADUAL } from './estadual.mjs';
+import { BANCO_MAX } from './lances.mjs';
 import { P, S, addNewsTodos, clubById, clubDo, criarJogo, ehHumano, tec, tecnicos, usarTecnico, userClub } from './estado.mjs';
 import { migrarSave } from './versao.mjs';
 import { aceitarOferta, alternarEmprestimo, alternarVenda, comprarJa, proporCompra, recusarOferta, venderJa } from './mercado.mjs';
@@ -51,6 +52,10 @@ export function aplicarEntrada(uc, e) {
   uc.tatica = { estilo: ESTILOS[e.estilo] ? e.estilo : 'equilibrado', modo: MODOS[e.modo] ? e.modo : 'equilibrado' };
   definirCobradores(e.escalacao && e.escalacao.cobradores, uc); // #288: ids conferidos (só do próprio elenco)
   definirCantos(e.escalacao?.cantos, uc);
+  // #518: os relacionados escolhidos; relacionados() confere no jogo (disponível, fora do XI, até BANCO_MAX)
+  const rel = e.escalacao?.relacionados;
+  if (Array.isArray(rel) && rel.length) uc.relacionados = [...new Set(rel)].filter(id => doClube.has(id)).slice(0, BANCO_MAX);
+  else delete uc.relacionados;
 }
 
 /** Joga a rodada atual da liga. entradas: {user_id: linha de liga_entradas}. Quem não confirmou joga com a escalação automática.
