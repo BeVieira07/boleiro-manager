@@ -10,6 +10,7 @@ import { emprestarParaRodar, emprestimoJa, exercerOpcaoCompra, proporEmprestimo 
 import { definirCantos, definirCobradores, unavailable } from './escalacao.mjs';
 import { RODADA_ESTADUAL } from './estadual.mjs';
 import { BANCO_MAX } from './lances.mjs';
+import { contratarOlheiro, dispensarDoRelatorio, trazerDoRelatorio } from './olheiros.mjs';
 import { P, S, addNewsTodos, clubById, clubDo, criarJogo, ehHumano, tec, tecnicos, usarTecnico, userClub } from './estado.mjs';
 import { migrarSave } from './versao.mjs';
 import { aceitarOferta, alternarEmprestimo, alternarVenda, comprarJa, proporCompra, recusarOferta, venderJa } from './mercado.mjs';
@@ -118,6 +119,9 @@ const MERCADO = {
   venderBase: a => venderDaBase(String(a.pid)),
   investirBase: () => investirBase(), // #490
   regiaoBase: a => escolherRegiaoBase(String(a.regiao)), // #491
+  contratarOlheiro: a => contratarOlheiro({ n: a.n, temporadas: a.temporadas, pos: a.pos, liga: a.liga }), // #531: conferido lá
+  trazerRelatorio: a => trazerDoRelatorio(String(a.id)),
+  dispensarRelatorio: a => dispensarDoRelatorio(String(a.id)),
   focoBase: a => escolherFocoBase(String(a.pid), a.foco ? String(a.foco) : null), // #493
   rodarJovem: a => emprestarParaRodar(String(a.pid)), // #495
   assinarBase: a => assinarContratoBase(String(a.pid)), // #499

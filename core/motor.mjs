@@ -1,5 +1,6 @@
 import { ELENCO_MAX, checarPedidosBase, checarRevelacoes, propostasPelaBase } from './base.mjs';
 import { jogarContinentais } from './continental.mjs';
+import { rodadaOlheiros } from './olheiros.mjs';
 import { concluirCopa, jogarCopa } from './copa.mjs';
 import { renovarPropostasDeClubes } from './carreira.mjs';
 import { limparEventosAntigos } from './aovivo.mjs';
@@ -209,6 +210,7 @@ function concluirRodada(games){
   processLoans();
   checarRevelacoes(); // #497
   checarPedidosBase(); // #499
+  rodadaOlheiros(); // #531
   for(const t of tecnicos().filter(t=>!t.demitido)){
     const uc=clubDo(t), jogo=games.find(g=>g.h===uc.id||g.a===uc.id);
     if(jogaNoBrasil()||S.round<=rodadasDaDivisao(divOf(uc))||jogo)atualizarConfianca(t,jogo);
