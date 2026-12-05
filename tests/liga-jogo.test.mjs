@@ -172,7 +172,7 @@ test('dono começa a liga, confirmações chegam em tempo real e a rodada é jog
 
   const batedor = j.run("userClub().lineup.find(id => P[id].pos !== 'G')");
   const cantos = { [batedor]: 'dir-alto' };
-  j.acao(`penCanto|${batedor}`, cantos[batedor]);
+  j.run(`definirCantos(${JSON.stringify(cantos)})`); // #537: sem o quadro na Escalação, pela regra
   srv.liga.versao++; srv.emitir('ligas', srv.liga);
   await esperar(10);
   assert.equal(j.run('ui.liga.versao'), srv.liga.versao);
