@@ -75,7 +75,16 @@
 .banco-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e3)}
 .banco-topo .acoes{display:flex;flex-wrap:wrap;gap:var(--e2)}
 .grade-banco{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3)}
-.exp-janela .grade-banco{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2)}
+/* #524: no ao vivo, o banco é uma lista compacta (uma linha por reserva) para os 10 caberem sem rolar */
+.exp-janela .grade-banco{grid-template-columns:minmax(0,1fr);gap:2px}
+.exp-janela .cartao-banco{flex-direction:row;align-items:center;gap:var(--e2);min-height:34px;padding:3px 10px;border-radius:var(--r-sm)}
+.exp-janela .cb-topo{display:contents}
+.exp-janela .cb-iniciais,.exp-janela .cartao-banco .estrelas{display:none}
+.exp-janela .cartao-banco .pos{order:1;flex:none;min-width:40px;text-align:center}
+.exp-janela .cb-nome{order:2;flex:1;flex-wrap:nowrap;font-size:13px}
+.exp-janela .cb-pe{order:3;flex:none;max-width:30%}
+.exp-janela .cartao-banco .energia{order:4;flex:none;width:90px}
+.exp-janela .cb-ovr{order:5;flex:none;margin-left:0;min-width:2ch;text-align:right;font-size:20px}
 .cartao-banco{appearance:none;font:inherit;color:var(--texto);text-align:left;cursor:pointer;width:100%;height:100%;min-height:44px;
   display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--painel2);border:1px solid var(--linha);border-radius:var(--r)}
 .cartao-banco:hover{border-color:var(--ouro-borda)}
@@ -96,7 +105,9 @@
 .cb-nota{color:var(--muted)}
 @media(max-width:900px){.grade-banco{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){
-  .grade-banco,.exp-janela .grade-banco{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2)}
+  .grade-banco{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2)}
+  .exp-janela .cartao-banco{min-height:44px}
+  .exp-janela .cartao-banco .energia{width:64px}
   .cartao-banco{padding:8px 10px}
   .cb-iniciais{width:30px;height:30px;font-size:12px}
   .cb-ovr{font-size:24px}

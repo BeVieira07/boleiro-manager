@@ -596,7 +596,7 @@ body.em-jogo .avisos{bottom:24px}
 .exp-passos li{display:flex;align-items:center;gap:var(--e2);padding:var(--e2);border:1px solid var(--linha);border-radius:var(--r);font-size:12px}
 .exp-passos li[aria-current]{border-color:var(--ouro);background:var(--ouro-esc)}
 .exp-passos b{font:700 18px/1 var(--f-titulo);color:var(--ouro)}
-.exp-reservas{max-height:320px;overflow:auto;overscroll-behavior:contain;padding:2px}
+.exp-reservas{max-height:400px;overflow:auto;overscroll-behavior:contain;padding:2px}
 .exp-sugeridas{margin-left:auto}
 .exp-mensagem{min-height:1.4em;margin:var(--e2) 0 0;color:var(--verde-claro);font-size:13px}
 .exp-mensagem.exp-erro{color:var(--perigo-claro)}
