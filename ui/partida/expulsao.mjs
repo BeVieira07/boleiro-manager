@@ -65,9 +65,10 @@ function htmlCampo(v, a) {
       somenteLeitura: a.leitura, expulsos: elenco.expulsos, mover, vagaAcao: 'avExpVaga', vagaSel: a.vagaSel })}`;
 }
 
+const saiu = b => b.motivo === 'já saiu neste jogo';
 function htmlBanco(v, a) {
   const trocas = trocasNoRascunho(a);
-  const reservas = banco(v.g, a.min, a.elenco, trocas)
+  const reservas = banco(v.g, a.min, a.elenco, trocas).filter(b => !saiu(b)) // #526: quem já saiu fica fora da lista (o contador de trocas mostra)
     .sort((x, y) => Number(!!x.motivo) - Number(!!y.motivo) || y.p.ovr - x.p.ovr);
   const sai = v.clube.players.find(p => p.id === a.sel);
   const feitas = sai ? '<span class="exp-banco-padrao"> feitas</span>' : ' feitas';
