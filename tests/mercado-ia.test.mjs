@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { carregarJogo, clubeDaSerie, jogarTemporada, problemasNasTelas } from './jogo.mjs';
 
-const novo = () => { const j = carregarJogo({ boot: true }); j.run(`newGame('${clubeDaSerie(j)}')`); return j };
+// #535: semente fixa, a notícia da janela precisa caber nas 40
+const novo = () => { const j = carregarJogo({ boot: true, semente: 1 }); j.run(`newGame('${clubeDaSerie(j)}')`); return j };
 // onde está cada jogador dos clubes da IA
 const donos = j => JSON.parse(j.run(`JSON.stringify(Object.fromEntries(S.clubs.filter(c=>!ehHumano(c)).flatMap(c=>c.players.map(p=>[p.id,c.id]))))`));
 
