@@ -87,8 +87,7 @@ test('janela de expulsão traz a tática acima do campo e identifica quem sai no
   const j = novo(), r = jogoComExpulsao(j), caixa = capturarJanela(t);
   r.passo();
   assert.match(caixa.innerHTML, /<section class="exp-tatica" id="exp-tatica" aria-label="Tática">[\s\S]*id="exp-campo"/);
-  assert.match(caixa.innerHTML, /Toque em um jogador no campo/);
-  assert.match(caixa.innerHTML, /toque em outra vaga para mudar de posição/);
+  assert.doesNotMatch(caixa.innerHTML, /exp-passos/, 'sem os passos 1 e 2 (#529)');
   const rodape = caixa.innerHTML.split('<footer class="exp-rodape">')[1];
   assert.match(rodape, /data-acao="avExpFechar" data-secundario>Voltar sem mexer/);
   assert.match(rodape, /data-acao="avExpConfirmar">.*Voltar ao jogo/);
