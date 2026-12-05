@@ -41,7 +41,7 @@ export const NIVEIS_BASE = [
 export const nivelBase = c => clamp(c?.baseNivel || 1, 1, NIVEIS_BASE.length);
 export const regraBase = c => NIVEIS_BASE[nivelBase(c) - 1];
 const receitaDaRodada = c => tvQuota(c) + bilheteriaBase(c) / 2;
-const emReais = (c, rodadas) => Math.round(receitaDaRodada(c) * rodadas * 100) / 100;
+export const emReais = (c, rodadas) => Math.round(receitaDaRodada(c) * rodadas * 100) / 100;
 /** Quanto custa subir ao próximo nível (null no máximo). */
 export const custoProximoNivel = c => nivelBase(c) >= NIVEIS_BASE.length ? null : emReais(c, NIVEIS_BASE[nivelBase(c)].custo);
 export const manutencaoBase = (c, nivel = nivelBase(c)) => emReais(c, NIVEIS_BASE[nivel - 1].manut);
