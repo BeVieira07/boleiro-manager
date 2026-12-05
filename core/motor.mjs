@@ -1,4 +1,4 @@
-import { checarPedidosBase, checarRevelacoes, propostasPelaBase } from './base.mjs';
+import { ELENCO_MAX, checarPedidosBase, checarRevelacoes, propostasPelaBase } from './base.mjs';
 import { jogarContinentais } from './continental.mjs';
 import { concluirCopa, jogarCopa } from './copa.mjs';
 import { renovarPropostasDeClubes } from './carreira.mjs';
@@ -96,7 +96,7 @@ export function sortearPropostas(t,uc,marca=''){
     if(rnd()<0.35){
       const amt=Math.round(p.value*(0.75+rnd()*0.5)*10)/10;
       // #413: só quem pode pagar, tem vaga, é da mesma série ou vizinha e não tem oferta aberta por ele
-      const buyers=vizinhos(S.clubs.filter(c=>!ehHumano(c)),uc).filter(c=>c.players.length<32&&c.balance>=amt&&!temOferta(t,p.id,c.id));
+      const buyers=vizinhos(S.clubs.filter(c=>!ehHumano(c)),uc).filter(c=>c.players.length<ELENCO_MAX&&c.balance>=amt&&!temOferta(t,p.id,c.id));
       if(buyers.length){const b=pick(buyers);
         t.offers.push({id:'o'+S.season+'_'+S.round+'_'+marca+p.id,pid:p.id,from:b.id,amount:amt,until:S.round+3});
         addNews(`💼 ${b.name} ofereceu ${money(amt)} por ${p.name}.`,uc.id);}
@@ -105,7 +105,7 @@ export function sortearPropostas(t,uc,marca=''){
   // #142: propostas de empréstimo (1 ano, salário dividido) pelos jogadores da lista de empréstimo
   for(const p of uc.players.filter(p=>p.emprestar&&!t.offers.some(o=>o.pid===p.id))){
     if(rnd()<0.4){
-      const quem=S.clubs.filter(c=>!ehHumano(c)&&c.players.length<32&&!lotadoDeEmprestimos(c)); // #465
+      const quem=S.clubs.filter(c=>!ehHumano(c)&&c.players.length<ELENCO_MAX&&!lotadoDeEmprestimos(c)); // #465
       if(quem.length){const b=pick(quem);
         t.offers.push({id:'oe'+S.season+'_'+S.round+'_'+marca+p.id,pid:p.id,from:b.id,amount:0,until:S.round+3,emprestimo:true});
         addNews(`🤝 ${b.name} quer ${p.name} emprestado por 1 ano, com o salário dividido. Responda no painel do clube.`,uc.id);}

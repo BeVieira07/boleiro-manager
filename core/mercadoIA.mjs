@@ -10,10 +10,10 @@ import { emprestavel, loanOf, loans, lotadoDeEmprestimos } from './emprestimos.m
 import { S, addNews, addNewsTodos, clubById, clubDo, divOf, divisions, ehHumano, rodadasRegulares, tecnicos } from './estado.mjs';
 import { clubesEuropa, nomeLigaEuropa } from './europa.mjs';
 import { movePlayer } from './mercado.mjs';
-import { saidaAbaixoDoMinimo } from './partida.mjs';
+import { ELENCO_MAX, ELENCO_MIN } from './base.mjs';
 import { hashStr, money, mulberry32, rnd, shuffle } from './utils.mjs';
 
-export const MAX_NEGOCIOS = 20, MAX_EMPRESTIMOS = 6, ELENCO_MIN = 16, ELENCO_MAX = 32;
+export const MAX_NEGOCIOS = 20, MAX_EMPRESTIMOS = 6;
 const TITULARES = { G: 1, D: 4, M: 4, A: 2 }; // 4-4-2: a régua de "esse jogador entra no time?"
 const BUSCA = 8; // quantos clubes cada jogador consulta
 export const ehJanela = r => r === 0 || r === Math.floor(rodadasRegulares() / 2);
@@ -68,8 +68,7 @@ export function janelaIA() {
   for (const t of tecnicos()) {
     if (t.demitido || rnd() >= 0.6) continue;
     const uc = clubDo(t), nota = p => p.ovr + 3 * (p.forma || 0);
-    // #441: não oferece por quem não pode sair (mínimo por posição, #410): a proposta não poderia ser aceita
-    const alvo = uc.players.filter(p => !p.listed && !loanOf(p.id) && !saidaAbaixoDoMinimo(uc, p)).sort((a, b) => nota(b) - nota(a))[Math.floor(rnd() * 3)];
+    const alvo = uc.players.filter(p => !p.listed && !loanOf(p.id)).sort((a, b) => nota(b) - nota(a))[Math.floor(rnd() * 3)];
     if (!alvo || uc.players.length <= ELENCO_MIN) continue;
     const valor = Math.round(alvo.value * (1.05 + rnd() * 0.35) * 10) / 10;
     const quem = shuffle(ia.filter(c => c.balance >= valor && c.players.length < ELENCO_MAX && !temOferta(t, alvo.id, c.id))).slice(0, BUSCA).find(c => alvo.ovr >= pior(c, alvo.pos));
@@ -98,7 +97,7 @@ function propostasEuropeias() {
   for (const t of tecnicos()) {
     if (t.demitido || r() >= CHANCE_EUROPA) continue;
     const uc = clubDo(t); if (uc.players.length <= ELENCO_MIN) continue;
-    const alvo = uc.players.filter(p => !loanOf(p.id) && !temOferta(t, p.id) && !saidaAbaixoDoMinimo(uc, p)).sort((a, b) => b.ovr - a.ovr)[Math.floor(r() * 3)];
+    const alvo = uc.players.filter(p => !loanOf(p.id) && !temOferta(t, p.id)).sort((a, b) => b.ovr - a.ovr)[Math.floor(r() * 3)];
     if (!alvo) continue;
     const valor = Math.round(alvo.value * (1.25 + r() * 0.5) * 10) / 10;
     const quer = eu.filter(c => c.balance >= valor && c.players.length < ELENCO_MAX && alvo.ovr >= pior(c, alvo.pos));

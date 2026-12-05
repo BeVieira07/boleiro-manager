@@ -1,10 +1,10 @@
-import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX } from './base.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, ELENCO_MIN, elencoMax } from './base.mjs';
 import { P, S, addFin, addNews, addNewsTodos, clubById, clubDo, divOf, divisions, ehHumano, tec, tecnicos, userClub } from './estado.mjs';
 import { novoContrato } from './contratos.mjs';
 import { clubeDe } from './estrangeiros.mjs';
 import { ehEuropaDoMercado } from './europa.mjs';
 import { movePlayer } from './mercado.mjs';
-import { ensureSquad, saidaAbaixoDoMinimo } from './partida.mjs';
+import { ensureSquad } from './partida.mjs';
 import { numeroLivre } from './posicoes.mjs';
 import { money, rnd } from './utils.mjs';
 
@@ -68,10 +68,9 @@ export function proporEmprestimo({pid},imediato=false){
 export const emprestimoJa=pid=>proporEmprestimo({pid},true);
 export function loanCheck(p,lender,borrower){
   if(loanOf(p.id))return `${p.name} já está emprestado.`;
-  if(borrower.players.length>=32)return `${borrower.name} já tem 32 jogadores.`;
+  if(borrower.players.length>=elencoMax(borrower))return `${borrower.name} já tem ${elencoMax(borrower)} jogadores.`;
   if(lotadoDeEmprestimos(borrower))return avisoLotado(borrower);
-  if(ehHumano(lender)){const m=saidaAbaixoDoMinimo(lender,p);if(m)return m} // #410
-  if(ehHumano(lender)&&lender.players.length<=16)return 'Seu elenco ficaria pequeno demais (mínimo 16).';
+  if(ehHumano(lender)&&lender.players.length<=ELENCO_MIN)return `Seu elenco ficaria pequeno demais (mínimo ${ELENCO_MIN}).`;
   if(!ehHumano(lender)){
     if(p.bidRound===S.round+'_'+S.season)return `${lender.name} não quer negociar ${p.name} de novo nesta rodada.`;
     p.bidRound=S.round+'_'+S.season;
@@ -80,12 +79,12 @@ export function loanCheck(p,lender,borrower){
   return null;
 }
 export function startLoan(l){
-  const p=P[l.pid],to=clubeDe(l.to);movePlayer(p,to,true); // movePlayer só completa o elenco de quem cedeu se for clube da IA; o do técnico já foi barrado por saidaAbaixoDoMinimo
+  const p=P[l.pid],to=clubeDe(l.to);movePlayer(p,to,true); // movePlayer só completa o elenco de quem cedeu se for clube da IA; o do técnico só cede acima de ELENCO_MIN (#410, #520)
   loans().push(l);
   const msg=`🤝 ${p.name} emprestado do ${clubeDe(l.from).name} ao ${to.name} ${fimTxt(l)}.`;
   addNews(msg,l.from);addNews(msg,l.to); // para os técnicos dos dois clubes (clube da IA: descarta)
 }
-/* #436: a volta respeita o limite do elenco (ELENCO_MAX), no clube do técnico e nos da IA. O técnico é avisado
+/* #436: a volta respeita o limite do elenco (elencoMax), no clube do técnico e nos da IA. O técnico é avisado
    ANTECEDENCIA_VOLTA rodadas antes (notícia e alerta no Elenco); sem vaga no dia, o empréstimo é prorrogado por uma
    temporada nas mesmas condições (salário, opção de compra). Nenhum caminho cria jogador nem dinheiro. */
 const ANTECEDENCIA_VOLTA=3;
@@ -94,7 +93,7 @@ const voltaParaBase=(l,p,from)=>l.base&&p.age<=BASE_IDADE_MAX&&(from.base||[]).l
 /** Vagas que faltam no elenco de c para os emprestados que voltam nas próximas rodadas (0 = cabem todos). */
 export function vagasParaVoltas(c){
   const n=loansOut(c).filter(l=>P[l.pid]&&loanLeft(l)<=ANTECEDENCIA_VOLTA&&!voltaParaBase(l,P[l.pid],c)).length;
-  return n?Math.max(0,c.players.length+n-ELENCO_MAX):0;
+  return n?Math.max(0,c.players.length+n-elencoMax(c)):0;
 }
 export const vagasTxt=n=>n===1?'Falta 1 vaga':`Faltam ${n} vagas`;
 function avisarVoltas(){
@@ -113,7 +112,7 @@ function prorrogar(l,p,from,to){
 }
 export function endLoan(l,back){ // back: devolve ao clube de origem
   const p=P[l.pid];
-  if(p&&back&&!voltaParaBase(l,p,clubeDe(l.from))&&clubeDe(l.from).players.length>=ELENCO_MAX)return prorrogar(l,p,clubeDe(l.from),clubeDe(l.to));
+  if(p&&back&&!voltaParaBase(l,p,clubeDe(l.from))&&clubeDe(l.from).players.length>=elencoMax(clubeDe(l.from)))return prorrogar(l,p,clubeDe(l.from),clubeDe(l.to));
   S.loans=loans().filter(x=>x!==l);
   if(!p||!back)return;
   const from=clubeDe(l.from),to=clubeDe(l.to);
@@ -131,7 +130,7 @@ export function endLoan(l,back){ // back: devolve ao clube de origem
 export const JOVEM_RODAR=21;
 export function destinoParaRodar(p,uc){
   const ds=divisions(),i=ds.indexOf(divOf(uc)),abaixo=ds.slice(i+1);
-  const livres=c=>!ehHumano(c)&&c.players.length<32&&!lotadoDeEmprestimos(c);
+  const livres=c=>!ehHumano(c)&&c.players.length<ELENCO_MAX&&!lotadoDeEmprestimos(c);
   const L=S.clubs.filter(c=>livres(c)&&(abaixo.length?abaixo.includes(divOf(c)):divOf(c)===ds[i]));
   const titular=L.filter(c=>c.strength<=p.ovr+2).sort((a,b)=>b.strength-a.strength);
   return titular[0]||[...L].sort((a,b)=>a.strength-b.strength)[0]||null;
@@ -144,11 +143,10 @@ export function emprestarParaRodar(pid){
   if(loanOf(p.id))return {erro:`${p.name} já está emprestado.`};
   const to=destinoParaRodar(p,uc);if(!to)return {erro:'Nenhum clube tem vaga para recebê-lo agora.'};
   if(daBase){
-    if(uc.players.length>=32)return {erro:'Seu elenco está cheio: ele precisa passar pelo elenco para sair emprestado.'};
+    if(uc.players.length>=elencoMax(uc))return {erro:'Seu elenco está cheio: ele precisa passar pelo elenco para sair emprestado.'};
     uc.base=uc.base.filter(x=>x!==p);delete p.faixa;p.formadoEm=uc.id;p.number=numeroLivre(uc,p);uc.players.push(p);P[p.id]=p;
   }else{
-    const m=saidaAbaixoDoMinimo(uc,p);if(m)return {erro:m};
-    if(uc.players.length<=16)return {erro:'Seu elenco ficaria pequeno demais (mínimo 16).'};
+    if(uc.players.length<=ELENCO_MIN)return {erro:`Seu elenco ficaria pequeno demais (mínimo ${ELENCO_MIN}).`};
   }
   const l={pid:p.id,from:uc.id,to:to.id,fim:UM_ANO(),ovr0:p.ovr,...(daBase&&{base:true})};
   startLoan(l);

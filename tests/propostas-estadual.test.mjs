@@ -8,7 +8,7 @@ test('jogadores à venda e na lista de empréstimo recebem propostas durante o e
   j.run(`newGame('${clubeDaSerie(j, 'A', 10)}')`);
   assert.equal(j.run('emPreTemporada()'), true);
   j.run(`(() => {
-    const reservas = userClub().players.filter(p => !getXI(userClub()).includes(p.id) && !saidaAbaixoDoMinimo(userClub(), p));
+    const reservas = userClub().players.filter(p => !getXI(userClub()).includes(p.id));
     for (const p of reservas.slice(0, 4)) p.listed = true;
     for (const p of reservas.slice(4, 6)) if (emprestavel(p)) p.emprestar = true;
   })()`);

@@ -164,7 +164,7 @@ export function autoSlotXI(club,f){
 /** #288: ordem de cobrança de pênaltis do clube (ids do elenco, sem repetir); lista vazia volta à ordem automática. */
 export function definirCobradores(ids, uc = userClub()) {
   const doClube = new Set(uc.players.map(p => p.id));
-  const ok = [...new Set(Array.isArray(ids) ? ids : [])].filter(id => doClube.has(id)).slice(0, 32);
+  const ok = [...new Set(Array.isArray(ids) ? ids : [])].filter(id => doClube.has(id));
   if (ok.length) uc.cobradores = ok; else delete uc.cobradores;
   return { ok: true };
 }

@@ -1,5 +1,5 @@
 /* ================= categorias de base e potencial na tela (#50) ================= */
-import { BASE_IDADE_MAX, BASE_MAX, ELENCO_MAX, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, assinarContratoBase, custoRegiao, escolherFocoBase, escolherRegiaoBase, FOCOS_BASE, focoPermitido, faixaPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
+import { BASE_IDADE_MAX, BASE_MAX, elencoMax, NIVEIS_BASE, REGIAO_FORA_NIVEL, REGIOES_BASE, custoProximoNivel, assinarContratoBase, custoRegiao, escolherFocoBase, escolherRegiaoBase, FOCOS_BASE, focoPermitido, faixaPot, investirBase, manutencaoBase, nivelBase, promoverDaBase, regiaoBase, valorVendaBase, venderDaBase } from '../../core/base.mjs';
 import { S, clubById, userClub } from '../../core/estado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { confirmar } from '../avisos.mjs';
@@ -63,7 +63,7 @@ function jovem(p, cheio) {
     ${pedido(p)}
     ${treino(p)}
     <div class="acoes">
-      <button type="button" class="btn sm" data-acao="promoverBase|${id}" aria-label="Promover ${nome} ao elenco"${cheio ? ` disabled title="Elenco principal cheio (${ELENCO_MAX})"` : ''}>Promover</button>
+      <button type="button" class="btn sm" data-acao="promoverBase|${id}" aria-label="Promover ${nome} ao elenco"${cheio ? ` disabled title="Elenco principal cheio (${elencoMax(userClub())})"` : ''}>Promover</button>
       <button type="button" class="btn sec sm" data-acao="venderBase|${id}" aria-label="Vender ${nome}">Vender</button>
       ${rodarBtn(p)}
     </div>
@@ -72,7 +72,7 @@ function jovem(p, cheio) {
 
 const ORDENS = [['pot', 'Potencial'], ['ovr', 'Overall'], ['idade', 'Idade']];
 export function vBase() {
-  const uc = userClub(), todos = uc.base || [], f = ui.bf, cheio = uc.players.length >= ELENCO_MAX;
+  const uc = userClub(), todos = uc.base || [], f = ui.bf, max = elencoMax(uc), cheio = uc.players.length >= max;
   const base = filtrar(todos, f), proxima = S.season + 1;
   const joias = todos.filter(p => faixaPot(p)[0] >= 4).length, ultimo = todos.filter(p => p.age >= BASE_IDADE_MAX).length;
   return `<div class="figma-base">
@@ -80,7 +80,7 @@ export function vBase() {
       ${stat({ rotulo: 'Jovens na base', valor: todos.length, unid: `de ${BASE_MAX}`, pct: todos.length / BASE_MAX * 100 })}
       ${stat({ rotulo: 'Promissores', valor: joias, sub: '4 ou 5 estrelas de potencial' })}
       ${stat({ rotulo: 'No último ano', valor: ultimo, sub: ultimo ? 'Promova ou venda antes da virada' : 'Ninguém sai na virada', cor: ultimo ? 'var(--perigo-claro)' : '' })}
-      ${stat({ rotulo: 'Elenco principal', valor: uc.players.length, unid: `de ${ELENCO_MAX}`, sub: cheio ? 'Cheio: venda alguém para promover' : `${ELENCO_MAX - uc.players.length} vagas para promover` })}
+      ${stat({ rotulo: 'Elenco principal', valor: uc.players.length, unid: `de ${max}`, sub: cheio ? 'Cheio: venda alguém para promover' : `${max - uc.players.length} vagas para promover` })}
     </div>
     ${investimento(uc)}
     <section class="card" aria-labelledby="titulo-base">

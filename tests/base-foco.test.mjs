@@ -19,8 +19,8 @@ test('escolher foco: goleiro só no gol, jogador de linha fora do gol; vazio tir
 
 test('na virada: foco da posição cresce mais; foco de outra cresce menos e às vezes troca de posição', () => {
   const j = novo();
-  // 8 defensores iguais: metade treina defesa, metade finalização
-  j.run(`(()=>{const c=userClub();c.base=c.base.concat(c.base.map((p,i)=>({...p,id:p.id+'x'+i})));c.base.forEach((p,i)=>{p.pos='D';p.pd='ZAG';p.age=16;p.pot=95;p.ovr=50;delete p.faixa;p.foco=i%2?'finalizacao':'defesa'})})()`);
+  // 40 defensores iguais: metade treina defesa, metade finalização (amostra grande: a média não depende do sorteio)
+  j.run(`(()=>{const c=userClub(),b=c.base;c.base=Array.from({length:40},(_,i)=>({...b[i%b.length],id:b[i%b.length].id+'x'+i}));c.base.forEach((p,i)=>{p.pos='D';p.pd='ZAG';p.age=16;p.pot=95;p.ovr=50;delete p.faixa;p.foco=i%2?'finalizacao':'defesa'})})()`);
   jogarTemporada(j); virarTemporada(j);
   const L = j.run(`userClub().base.filter(p=>p.foco).map(p=>({f:p.foco,ovr:p.ovr,pos:p.pos,troca:mulberry32(hashStr(p.id+'|foco|'+(S.season-1)))()<FOCO_TROCA}))`);
   const media = f => { const x = L.filter(p => p.f === f); return x.reduce((s, p) => s + p.ovr, 0) / x.length };

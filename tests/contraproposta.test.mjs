@@ -137,7 +137,7 @@ test('contraproposta expira ao recusar, mudar de rodada, trocar de clube ou alte
     [(j, p) => j.run(`${p}.ovr = 95`), /não está mais disponível/],
     [(j, p) => j.run(`${p}.forma = 2`), /valor.*não é mais válido/],
     [j => j.run('userClub().balance = 9'), /Caixa insuficiente/],
-    [j => j.run('while(userClub().players.length < 32) userClub().players.push(userClub().players[0])'), /32 jogadores/],
+    [j => j.run('while(userClub().players.length < 40) userClub().players.push(userClub().players[0])'), /40 jogadores/],
   ];
   for (const [alterar, erro] of casos) {
     const { pid, cid } = preparar(j);
