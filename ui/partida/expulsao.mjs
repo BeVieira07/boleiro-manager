@@ -75,10 +75,6 @@ function htmlBanco(v, a) {
   return `<div class="exp-secao-topo${sai ? ' exp-escolhendo' : ''}">
     <h3><span class="exp-banco-padrao">Substituições</span>${sai ? `<span class="exp-banco-escolha">Quem entra no lugar de ${esc(sai.name)}?</span>` : ''}</h3>
     <span><b>${trocas.length}</b> de ${MAX_TROCAS}${feitas}</span>${a.leitura ? '' : '<button type="button" class="btn sm sec exp-sugeridas" data-acao="avExpSugeridas">Trocas sugeridas</button>'}</div>
-    <ol class="exp-passos">
-      <li${a.sel ? '' : ' aria-current="step"'}><b>1</b> Toque em um jogador no campo</li>
-      <li${a.sel ? ' aria-current="step"' : ''}><b>2</b> Escolha um reserva ou toque em outra vaga para mudar de posição</li>
-    </ol>
     <ul class="exp-reservas grade-banco" aria-label="Banco de reservas">${reservas.map(({ p, motivo }) => cartaoBanco(p, { // #519: o cartão da Escalação
       acao: 'avExpEntrar', energia: energiaDoElenco(p, a.elenco, a.min), motivo,
       nota: p.pos === 'G' && !a.elenco.goleiroExpulso ? 'Só por goleiro' : '' })).join('')}</ul>`;
