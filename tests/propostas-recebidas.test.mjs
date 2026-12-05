@@ -11,7 +11,7 @@ function novo(opcoes) {
 const avisosDePropostas = j => j.alertas.filter(a => a.includes('Veja em Mercado > Propostas.'));
 
 test('a rodada solo avisa sobre a nova proposta uma vez enquanto ela segue em aberto', () => {
-  const j = novo();
+  const j = novo({ semente: 1 }); // #535: um sorteio com uma proposta na rodada 1
   assert.equal(j.run('tec().offers.length'), 0);
   jogarRodada(j);
   assert.equal(j.run('tec().offers.length'), 1);

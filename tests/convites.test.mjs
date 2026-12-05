@@ -112,7 +112,7 @@ test('campeão da Série A recebe convite de clube de fora na virada', () => {
   const j = carregarJogo({ europa: true });
   virada(j, { pos: 1, alvo: 1, i: 0 });
   assert.equal(j.run('divOf(clubDo(tec()))'), 'A');
-  j.run("tec().carreira.temporadas.push({ s: S.season - 1, div: 'A', pos: 1, alvo: 1 }); tec().carreira.titulos.push({ s: S.season - 1, comp: 'serie', nome: 'Série A', clube: tec().clubId })");
+  j.run("tec().carreira.temporadas.push({ s: S.season - 1, div: 'A', pos: 1, alvo: 1 }); tec().carreira.titulos = [{ s: S.season - 1, comp: 'serie', nome: 'Série A', clube: tec().clubId }]"); // só este título, ganhe ou não a temporada jogada
   assert.equal(j.run('pesoTitulos(tec())'), 12);
   assert.ok(j.run("reputacao(tec(), 'convite') + pesoTitulos(tec())") >= j.run('REP_FORA'));
   for (let n = 0; n < 5; n++) assert.ok(j.run('gerarConvites(tec())').some(id => j.run(`propostaDeFora('${id}')`)), 'título garante o convite de fora');

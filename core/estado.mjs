@@ -98,6 +98,16 @@ export function zonasDaDivisao(div,clubes=S.clubs){
   return {acima,abaixo,acessoDireto:acima?vagas:0,rebaixamento:ds.length===1||abaixo?vagas:0,playoffAte:0};
 }
 export const rodadasRegulares=()=>S.fixtures.length-datasPlayoff(S.pais);
+export const TEMPORADA_INICIAL=2026; // #535: o jogo novo começa em 2026, qualquer que seja o ano dos dados
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+/** #535: data do calendário da rodada r ("5 abr"), espalhada entre o começo e o fim do campeonato. Brasil: estaduais de
+ *  18/jan a 22/mar e liga de 5/abr a 6/dez; Europa: liga de 15/ago a 24/mai do ano seguinte. estadual=true: r é a data do estadual. */
+export function dataDaRodada(r,estadual=false){
+  const y=S.season,[ini,fim,n]=estadual?[Date.UTC(y,0,18),Date.UTC(y,2,22),S.estaduais?.datas||1]
+    :jogaNoBrasil()?[Date.UTC(y,3,5),Date.UTC(y,11,6),S.fixtures.length]:[Date.UTC(y,7,15),Date.UTC(y+1,4,24),S.fixtures.length];
+  const d=new Date(ini+Math.round(Math.min(Math.max(r,0),n-1)/Math.max(n-1,1)*(fim-ini)/864e5)*864e5);
+  return `${d.getUTCDate()} ${MESES[d.getUTCMonth()]}`;
+}
 export function rodadasDaDivisao(div){
   const regra=regraLiga(div);
   return regra?2*(regra.clubes-1):rodadasRegulares();
@@ -139,7 +149,7 @@ export function criarJogo(quem,data,{pais=BRASIL}={}){
   if(lista.some(t=>!clubs.some(c=>c.id===t.clubId)))throw new Error('Escolha um clube do país do jogo.');
   prepararElencos(clubs,{posv:data.posv,europeu});
   const seed=novaSemente();
-  S={versao:VERSAO_SAVE,seed,rng:seed,posv:2,pais,season:data.season||2026,dataSource:data.source,round:0,clubs,
+  S={versao:VERSAO_SAVE,seed,rng:seed,posv:2,pais,season:TEMPORADA_INICIAL,dataSource:data.source,round:0,clubs,
      fixtures:makeAllFixtures(clubs,pais),history:[],
      managers:Object.fromEntries(lista.map(t=>[t.id,novoTecnico(t.id,t.nome,t.clubId)])),atual:lista[0].id};
   for(const c of S.clubs)c.balance=startBalance(divOf(c),c.strength); // clubes da IA também têm caixa
