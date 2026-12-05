@@ -28,6 +28,7 @@ import * as ligajogo from './liga/ligajogo.mjs';
 import * as mercado from './clube/mercado.mjs';
 import * as motor from './temporada/motor.mjs';
 import * as nuvem from './inicio/nuvem.mjs';
+import * as olheiros from './clube/olheiros.mjs';
 import * as partida from './partida/partida.mjs';
 import * as posicoes from './clube/posicoes.mjs';
 import * as saves from './inicio/saves.mjs';
@@ -37,7 +38,7 @@ import * as telas from './telas.mjs';
 import * as utils from './utils.mjs';
 
 export const acoes = Object.fromEntries(
-  [aovivo, avisos, base, competicoes, configuracoes, conta, convites, diretoria, elenco, emprestimos, escolha, escalacao, estado, expulsao, fichaJogador, forma, landing, layout, liga, ligajogo, mercado, motor, nuvem, partida, posicoes, saves, som, taticas, telas, utils]
+  [aovivo, avisos, base, competicoes, configuracoes, conta, convites, diretoria, elenco, emprestimos, escolha, escalacao, estado, expulsao, fichaJogador, forma, landing, layout, liga, ligajogo, mercado, motor, nuvem, olheiros, partida, posicoes, saves, som, taticas, telas, utils]
     .flatMap(m => Object.entries(m)).filter(([, f]) => typeof f === 'function'));
 
 /** Executa a ação descrita em data-acao / data-mudar. */
