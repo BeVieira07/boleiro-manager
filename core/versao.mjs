@@ -102,6 +102,7 @@ const MIGRACOES = [
     clubes.forEach(numerarElenco);
   },
   s => { for (const c of [...s.clubs, ...Object.values(s.continentais?.estrangeiros ?? {})]) numerarElenco(c) }, // 26: camisas repetidas no mesmo elenco (#416)
+  s => { for (const c of s.clubs) { delete c.cobradores; delete c.cantos } }, // 27: sem o quadro de pênaltis na Escalação, vale a ordem automática (#537)
 ];
 export const VERSAO_SAVE = MIGRACOES.length;
 

@@ -38,8 +38,6 @@
   display:flex;align-items:center;gap:var(--e3);padding:8px 4px;min-height:48px;cursor:pointer;text-align:left;border-radius:6px}
 .reserva:hover{background:var(--painel2)}
 .reserva.sel{background:var(--ouro-esc);box-shadow:inset 3px 0 var(--ouro)}
-.reserva.indisp .reserva-nome b{text-decoration:line-through;text-decoration-color:var(--perigo-claro)}
-.reserva-nome{flex:1;display:flex;flex-direction:column;line-height:1.3;min-width:0}
 @media(max-width:900px){
   .esc{grid-template-columns:minmax(0,1fr)}
   .campo{min-height:500px;padding:20px 6px}
@@ -60,15 +58,6 @@
 .carta:disabled{opacity:.55;cursor:not-allowed}
 
 /* Pênaltis: ordem dos batedores e cantos preferidos */
-.cobradores{list-style:none;margin:var(--e3) 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.cobradores li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--linha);border-radius:var(--r)}
-.cobrador-info{display:flex;flex:1 1 100%;min-width:0;align-items:center;gap:8px}
-.cobradores select{flex:1 1 100%;min-width:0;max-width:100%;font-size:13px} /* sempre na linha de baixo: a coluna da Escalação é estreita no computador */
-.cobradores .reserva-nome{overflow-wrap:anywhere}
-.cobradores li.titular-pen{border-color:var(--verde)}
-.cobradores .num{min-width:18px;text-align:right;color:var(--muted);font-weight:700}
-.cobradores .barra{width:48px}
-@media(max-width:520px){.cobradores li{gap:6px;padding:6px}.cobrador-info{gap:6px}.cobradores .barra{width:28px}}
 
 /* ---- banco em cartões (#519): Escalação e janela do jogo ao vivo ---- */
 .banco-cartoes{margin-top:var(--e4)}

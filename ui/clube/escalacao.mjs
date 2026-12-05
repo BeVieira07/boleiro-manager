@@ -3,8 +3,7 @@
    e os reservas ao lado. Toque num titular e depois num reserva (ou noutro titular) para trocar. */
 import { energiaDe, fatorEnergia } from '../../core/energia.mjs';
 import { BANCO_MAX, relacionados } from '../../core/lances.mjs';
-import { definirCantos, definirCobradores, definirFormacao, slotLayout, slotsDe, trocarNaEscalacao, unavailable } from '../../core/escalacao.mjs';
-import { forcaPenalti, NOMES_ALVOS_PENALTI, timeNaDisputa } from '../../core/penaltis.mjs';
+import { definirFormacao, slotLayout, slotsDe, trocarNaEscalacao, unavailable } from '../../core/escalacao.mjs';
 import { P, userClub } from '../../core/estado.mjs';
 import { getXI, power, titularesPossiveis } from '../../core/motor.mjs';
 import { POSD, ovrNaPosicao, penalidadePosicao, posDNome, posDSigla } from '../../core/posicoes.mjs';
@@ -19,44 +18,6 @@ import { posTag } from './posicoes.mjs';
 import { autoLineup, render } from '../telas.mjs';
 import { avisar } from '../avisos.mjs';
 
-/* ---------- Pênaltis: ordem dos batedores e cantos preferidos ---------- */
-const titulares = uc => (uc.lineup || []).filter(Boolean).map(id => P[id]).filter(Boolean);
-const ordemPenaltis = uc => timeNaDisputa(uc.id, titulares(uc), uc.cobradores).cobradores.filter(p => p.id);
-export function penMover(pid, dir) {
-  const uc = userClub(), o = ordemPenaltis(uc).map(p => p.id), i = o.indexOf(pid), j = i + Number(dir);
-  if (i < 0 || j < 0 || j >= o.length) return;
-  [o[i], o[j]] = [o[j], o[i]]; definirCobradores(o, uc); save(); render();
-}
-export function penOrdenar(modo) {
-  const uc = userClub();
-  const chave = modo === 'energia' ? p => energiaDe(p) * 1000 + forcaPenalti(p) : p => forcaPenalti(p) * 1000 + energiaDe(p);
-  definirCobradores(modo === 'auto' ? [] : [...titulares(uc)].sort((a, b) => chave(b) - chave(a)).map(p => p.id), uc);
-  save(); render();
-}
-export function penCanto(pid, alvo) {
-  const uc = userClub();
-  definirCantos({ ...uc.cantos, [pid]: alvo }, uc);
-  save(); render();
-}
-function seletorCanto(p, canto) {
-  const id = esc(p.id);
-  return `<label class="sr" for="pen-canto-${id}">Canto preferido de ${esc(p.name)}</label>
-    <select id="pen-canto-${id}" data-mudar="penCanto|${id}">
-      <option value=""${canto ? '' : ' selected'}>Variar</option>${Object.entries(NOMES_ALVOS_PENALTI).map(([alvo, nome]) =>
-        `<option value="${alvo}"${canto === alvo ? ' selected' : ''}>${nome}</option>`).join('')}
-    </select>`;
-}
-function quadroPenaltis(uc) {
-  const lista = ordemPenaltis(uc), escolhida = !!uc.cobradores;
-  const seta = (p, i, dir, nome, ic) => `<button type="button" class="btn fantasma icone-so sm" data-acao="penMover|${p.id}|${dir}" aria-label="${nome} ${esc(p.name)}"${(dir < 0 ? i === 0 : i === lista.length - 1) ? ' disabled' : ''}>${icone(ic, { tam: 16 })}</button>`;
-  return `<section class="card" aria-labelledby="titulo-penaltis"><div class="card-topo"><h2 class="t3" id="titulo-penaltis">Pênaltis</h2><span class="muted">${escolhida ? 'Ordem escolhida' : 'Ordem automática'}</span></div>
-    <div class="chips" role="group" aria-label="Ordenar os batedores">${chip('Por força', 'penOrdenar|forca')}${chip('Por energia', 'penOrdenar|energia')}${chip('Automática', 'penOrdenar|auto', !escolhida)}</div>
-    <p class="muted nota">Escolha o canto das cobranças automáticas. Os lados seguem o ponto de vista do batedor.</p>
-    <ol class="cobradores">${lista.map((p, i) => `<li${i < 5 ? ' class="titular-pen"' : ''}><div class="cobrador-info"><span class="num">${i + 1}</span><span class="pos ${p.pos}">${posDSigla(p)}</span>
-      <span class="reserva-nome"><b>${esc(p.name)}</b><span class="st">Pênalti ${forcaPenalti(p)}</span></span>${energiaBarra(p)}${seta(p, i, -1, 'Subir', 'subir')}${seta(p, i, 1, 'Descer', 'descer')}</div>
-      ${seletorCanto(p, uc.cantos?.[p.id])}</li>`).join('')}</ol>
-    <p class="muted nota">Batem os 5 primeiros que estiverem em campo no fim do jogo; na morte súbita, seguem os próximos. A força é a chance de converter (em %) contra um goleiro médio, já contando a energia.</p></section>`;
-}
 export function setFormation(f) { definirFormacao(f); ui.selEsc = null; save(); render() }
 export function clickEsc(pid) {
   const uc = userClub(), xi = getXI(uc), p = P[pid];
@@ -212,7 +173,6 @@ export function vEscalacao() {
       ${avisos.length ? `<section class="aviso-posicao" role="status">${icone('alerta', { tam: 20 })}<div><b>${avisos.length} aviso${avisos.length > 1 ? 's' : ''} na escalação</b>
         <ul>${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
         ${sug.map(x => `<button class="btn sm" data-acao="trocarTitulares|${x.a}|${x.b}">Trocar ${esc(P[x.a].name)} e ${esc(P[x.b].name)} de vaga (+${x.ganho}%)</button>`).join('')}</div></section>` : ''}
-      ${quadroPenaltis(uc)}
     </div>
   </div>
   <section class="card banco-cartoes" aria-labelledby="banco-titulo">
