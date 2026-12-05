@@ -34,7 +34,7 @@ test('tela e liga: chips da região, exterior bloqueado e ação pelo mercado da
   const j = novo();
   j.acao('go|base');
   const h = j.html();
-  assert.match(h, /Região de captação/); assert.match(h, /Todo o Brasil/);
+  assert.match(h, /Região da academia/); assert.match(h, /Todo o Brasil/);
   assert.match(h, /data-acao="regiaoNaBase\|africa" disabled/);
   assert.doesNotMatch(h, /undefined|NaN|\[object/);
   j.acao('regiaoNaBase|nordeste');

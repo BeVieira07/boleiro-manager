@@ -11,6 +11,7 @@ import { chipsGrupo, filtrar } from './jogadores.mjs';
 import { posTag } from './posicoes.mjs';
 import { rodarBtn } from './emprestimos.mjs';
 import { render } from '../telas.mjs';
+import { secaoOlheiros, secaoRelatorio } from './olheiros.mjs';
 
 /** Potencial como faixa de 1 a 5 estrelas (o número não aparece). */
 export function potTag(p) {
@@ -83,6 +84,7 @@ export function vBase() {
       ${stat({ rotulo: 'Elenco principal', valor: uc.players.length, unid: `de ${max}`, sub: cheio ? 'Cheio: venda alguém para promover' : `${max - uc.players.length} vagas para promover` })}
     </div>
     ${investimento(uc)}
+    ${secaoOlheiros(uc)}${secaoRelatorio(uc)}
     <section class="card" aria-labelledby="titulo-base">
       <header class="card-topo"><h2 class="t3" id="titulo-base" tabindex="-1">Jovens da base</h2>
         <span class="muted">Sub-${BASE_IDADE_MAX} · novos jovens em ${proxima}</span></header>
@@ -119,7 +121,7 @@ function investimento(c) {
     ${regiao(c)}
   </section>`;
 }
-// #491: para onde vão os olheiros
+// #491: de onde vêm os jovens da academia (os olheiros contratados, #532, são outra fonte)
 function regiao(c) {
   const atual = regiaoBase(c), trocou = c.baseRegiaoEm === S.season, n = nivelBase(c);
   const botao = ([id, rg]) => {
@@ -127,9 +129,9 @@ function regiao(c) {
     const motivo = trocou ? 'Já mudou nesta temporada' : `Só com a base no nível ${REGIAO_FORA_NIVEL}`;
     return `<button type="button" class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-acao="regiaoNaBase|${id}"${bloq ? ` disabled title="${motivo}"` : ''}>${esc(rg.nome)}</button>`;
   };
-  return `<div class="base-regiao"><h3 class="t3">Região de captação</h3>
-    <p class="muted">Os olheiros buscam em <b>${esc(atual.nome)}</b>: ${esc(atual.desc.toLowerCase())}. Vale para os jovens da próxima virada.${trocou ? ' Já mudou nesta temporada.' : ''}</p>
-    <div class="chips" role="group" aria-label="Região de captação">${Object.entries(REGIOES_BASE).map(botao).join('')}</div></div>`;
+  return `<div class="base-regiao"><h3 class="t3">Região da academia</h3>
+    <p class="muted">A academia capta jovens em <b>${esc(atual.nome)}</b>: ${esc(atual.desc.toLowerCase())}. Vale para os jovens da próxima virada.${trocou ? ' Já mudou nesta temporada.' : ''}</p>
+    <div class="chips" role="group" aria-label="Região da academia">${Object.entries(REGIOES_BASE).map(botao).join('')}</div></div>`;
 }
 export function regiaoNaBase(id) {
   const c = userClub(), rg = REGIOES_BASE[id]; if (!rg || regiaoBase(c) === rg) return;
