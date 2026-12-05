@@ -1,4 +1,4 @@
-import { estrelasPot } from './base.mjs';
+import { ELENCO_MAX, ELENCO_MIN, elencoMax, estrelasPot } from './base.mjs';
 import { novoContrato } from './contratos.mjs';
 import { UM_ANO, avisoLotado, emprestavel, loanOf, lotadoDeEmprestimos, naoEmpresta, startLoan, wageBill } from './emprestimos.mjs';
 import { clubeDe, ehEstrangeiro } from './estrangeiros.mjs';
@@ -8,7 +8,7 @@ import { FORMA_LIM } from './forma.mjs';
 import { ehJanela, sobrasDoElenco } from './mercadoIA.mjs';
 import { autoXI } from './motor.mjs';
 import { camisaNoElenco } from './posicoes.mjs';
-import { ensureSquad, saidaAbaixoDoMinimo } from './partida.mjs';
+import { ensureSquad } from './partida.mjs';
 import { clamp, money, pick, rnd } from './utils.mjs';
 
 /* ================= transferências ================= */
@@ -32,7 +32,7 @@ export function podeProporCompra(pid,{imediata=false}={}){
   if(ehHumano(seller))return 'O clube é de outro técnico: faça uma proposta a ele.';
   if(loanOf(pid))return `${p.name} está emprestado ao ${seller.name}: o contrato é com o clube de origem.`; // #117
   if(!imediata&&p.bidRound===rodadaDaProposta())return `${seller.name} não quer negociar ${p.name} de novo nesta rodada.`;
-  if(uc.players.length>=32)return 'Seu elenco já tem 32 jogadores. Venda alguém antes.';
+  if(uc.players.length>=elencoMax(uc))return `Seu elenco já tem ${elencoMax(uc)} jogadores. Venda alguém antes.`;
   return null;
 }
 const entreMelhores=(p,seller)=>[...seller.players].sort((a,b)=>b.ovr-a.ovr).slice(0,3).includes(p);
@@ -142,10 +142,9 @@ export function aceitarOferta(oid){
   const o=tec().offers.find(x=>x.id===oid);if(!o)return {erro:'Proposta não encontrada.'};const p=P[o.pid],b=clubeDe(o.from); // #355: a proposta pode ser de um clube europeu
   if(o.base)return aceitarOfertaBase(o,b); // #498
   const e=emprestado(o.pid);if(e)return e;
-  const m=saidaAbaixoDoMinimo(userClub(),p);if(m)return {erro:m}; // #410: vale para venda e empréstimo; antes dos 16, que esconderia a posição
-  if(userClub().players.length<=16)return {erro:'Seu elenco ficaria pequeno demais (mínimo 16).'};
+  if(userClub().players.length<=ELENCO_MIN)return {erro:`Seu elenco ficaria pequeno demais (mínimo ${ELENCO_MIN}).`}; // #520: sem mínimo por posição
   // #376: a vaga vale para venda e empréstimo (a oferta dura 3 rodadas, e o clube pode ter enchido o elenco)
-  if(b.players.length>=32){recusarOferta(oid);return {erro:`${b.name} ficou sem vaga no elenco e desistiu ${o.emprestimo?'do empréstimo':'da proposta'}.`}}
+  if(b.players.length>=elencoMax(b)){recusarOferta(oid);return {erro:`${b.name} ficou sem vaga no elenco e desistiu ${o.emprestimo?'do empréstimo':'da proposta'}.`}}
   if(o.emprestimo){ // #142: proposta de empréstimo da IA por um jogador da lista do técnico
     if(lotadoDeEmprestimos(b)){recusarOferta(oid);return {erro:`${avisoLotado(b)} A proposta caiu.`}} // #465
     recusarOferta(oid);startLoan({pid:p.id,from:userClub().id,to:b.id,fim:UM_ANO()});return {ok:true};
@@ -158,7 +157,7 @@ export function aceitarOferta(oid){
 function aceitarOfertaBase(o,b){
   const uc=userClub(),p=(uc.base||[]).find(x=>x.id===o.pid);recusarOferta(o.id);
   if(!p||!b)return {erro:'Proposta não encontrada.'};
-  if(b.players.length>=32)return {erro:`${b.name} ficou sem vaga no elenco e desistiu da proposta.`};
+  if(b.players.length>=elencoMax(b))return {erro:`${b.name} ficou sem vaga no elenco e desistiu da proposta.`};
   if(!ehHumano(b)&&b.balance<o.amount)return {erro:`${b.name} gastou o caixa em outros negócios e desistiu da proposta.`};
   uc.base=uc.base.filter(x=>x!==p);delete p.faixa;p.formadoEm=uc.id;uc.players.push(p);P[p.id]=p;p.clubId=uc.id;
   addFin(`Venda de ${p.name} (base, ${b.name})`,o.amount);caixaIA(b,-o.amount);movePlayer(p,b);
@@ -169,9 +168,8 @@ export const valorVendaRapida=pid=>Math.round(P[pid].value*0.7*10)/10;
 export function venderJa(pid){
   const e=emprestado(pid);if(e)return e;
   const p=P[pid],uc=userClub();
-  const m=saidaAbaixoDoMinimo(uc,p);if(m)return {erro:m}; // #410
-  if(uc.players.length<=16)return {erro:'Seu elenco ficaria pequeno demais (mínimo 16).'};
-  const amt=valorVendaRapida(pid),vagas=S.clubs.filter(c=>!ehHumano(c)&&c.players.length<32),comCaixa=vagas.filter(c=>c.balance>=amt);
+  if(uc.players.length<=ELENCO_MIN)return {erro:`Seu elenco ficaria pequeno demais (mínimo ${ELENCO_MIN}).`};
+  const amt=valorVendaRapida(pid),vagas=S.clubs.filter(c=>!ehHumano(c)&&c.players.length<ELENCO_MAX),comCaixa=vagas.filter(c=>c.balance>=amt);
   const b=pick(comCaixa.length?comCaixa:vagas); // venda rápida sempre sai; quem tem caixa paga (#103)
   addFin(`Venda de ${p.name} (${b.name})`,amt);if(b.balance>=amt)caixaIA(b,-amt);movePlayer(p,b);addNews(`💰 ${p.name} vendido ao ${b.name} por ${money(amt)}.`);return {ok:true};
 }

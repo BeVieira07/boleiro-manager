@@ -46,8 +46,8 @@ test('comprar já valida caixa, limite do elenco, reposição, empréstimo e an�
   const erro = () => j.run(`comprarJa('${pid}').erro`);
   j.run('userClub().balance=8.699');
   assert.match(erro(), /Caixa insuficiente.+8,7 mi/);
-  j.run('userClub().balance=8.7;while(userClub().players.length<32)userClub().players.push(userClub().players[0])');
-  assert.match(erro(), /32 jogadores/);
+  j.run('userClub().balance=8.7;while(userClub().players.length<40)userClub().players.push(userClub().players[0])');
+  assert.match(erro(), /40 jogadores/);
   j.run(`userClub().players.splice(26);S.loans=[{pid:'${pid}',to:'${clube}'}]`);
   assert.match(erro(), /está emprestado/);
   j.run(`S.loans=[];${p}.listed=false`);
@@ -70,12 +70,12 @@ test('indicadores: caixa, folha, elenco e propostas', () => {
   assert.match(h, /Caixa<\/span>/);
   assert.match(h, new RegExp(`Folha salarial<\\/span>[\\s\\S]*?${j.run('money(wageBill(userClub()))').replace(/[$ ]/g, '.')}[\\s\\S]*?\\/ rodada`));
   const tamanho = j.run('userClub().players.length');
-  assert.match(h, new RegExp(`Elenco<\\/span>[\\s\\S]*?${tamanho} / 32[\\s\\S]*?${32 - tamanho} vagas livres`));
+  assert.match(h, new RegExp(`Elenco<\\/span>[\\s\\S]*?${tamanho} / 40[\\s\\S]*?${40 - tamanho} vagas livres`));
   assert.match(h, /Suas propostas<\/span>[\s\S]*?>0<[\s\S]*?aguardando resposta/);
   assert.doesNotMatch(h, /stat-alerta/, 'elenco abaixo do limite não alerta');
-  j.run(`(()=>{const c=userClub();while(c.players.length<34)c.players.push({...c.players[0],id:'x'+c.players.length});go('mercado')})()`);
+  j.run(`(()=>{const c=userClub();while(c.players.length<42)c.players.push({...c.players[0],id:'x'+c.players.length});go('mercado')})()`);
   assert.match(j.html(), /class="stat stat-alerta"/);
-  assert.match(j.html(), /34 \/ 32/);
+  assert.match(j.html(), /42 \/ 40/);
   assert.match(j.html(), /2 acima do limite: venda ou empreste antes de contratar/);
 });
 

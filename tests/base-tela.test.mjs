@@ -20,7 +20,7 @@ test('tela da base: filtra por posição, ordena, mostra selos e trava o Promove
   assert.ok(h.includes(g) && !h.includes(`>${a}<`), 'só goleiros');
   assert.doesNotMatch(h, /promoverBase\|[^"]*"[^>]*disabled/);
   j.acao('filtrarBase|grupo|');
-  j.run('while(userClub().players.length<32)userClub().players.push({...userClub().players[0],id:"x"+userClub().players.length})');
+  j.run('while(userClub().players.length<40)userClub().players.push({...userClub().players[0],id:"x"+userClub().players.length})');
   j.acao('go|base');
   assert.match(j.html(), /promoverBase\|[^"]*"[^>]*disabled/, 'elenco cheio: Promover desabilitado');
   assert.match(j.html(), /Cheio: venda alguém para promover/);

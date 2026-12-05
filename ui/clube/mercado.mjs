@@ -1,4 +1,4 @@
-import { jogadorDaOferta } from '../../core/base.mjs';
+import { ELENCO_MIN, elencoMax, jogadorDaOferta } from '../../core/base.mjs';
 import { loanOf, wageBill } from '../../core/emprestimos.mjs';
 import { DIVS, P, S, clubById, divOf, divisions, ehHumano, jogaNoBrasil, tec, userClub } from '../../core/estado.mjs';
 import { clubeDe, competicaoDe, ehEstrangeiro, todosEstrangeiros } from '../../core/estrangeiros.mjs';
@@ -25,7 +25,7 @@ import { avisar, confirmar, pedirValor } from '../avisos.mjs';
 /* ================= Mercado (#63, #186): mesma tabela do Elenco, com indicadores, abas e filtros =================
    Maquete em docs/maquetes/mercado.png. Os indicadores, as abas e as contagens dos chips olham só para País, Liga, Clube e Valor
    máximo (listaMercado); busca e posição só mexem na tabela, então digitar não redesenha a tela (filtrarMercado). */
-const LIMITE = 120, VAGAS = 32;
+const LIMITE = 120;
 const ABAS = [['todos', 'Todos os jogadores', 'pessoas'], ['venda', 'À venda', 'etiqueta'], ['emprestimo', 'Para empréstimo', 'trocar'],
   ['clube', 'Por clube', 'escudo'], ['propostas', 'Propostas', 'financas'], ['observados', 'Observados', 'observados']];
 const ORDEM = { pos: 'posição', nome: 'nome', idade: 'idade', ovr: 'força', pot: 'potencial', valor: 'valor', salario: 'salário' };
@@ -139,7 +139,7 @@ export function filtrarMercado(campo, valor) {
   render();
 }
 function indicadores(uc) {
-  const n = uc.players.length, cheio = n >= VAGAS, minhas = propostas().filter(x => x.de === S.atual).length;
+  const n = uc.players.length, VAGAS = elencoMax(uc), cheio = n >= VAGAS, minhas = propostas().filter(x => x.de === S.atual).length;
   return `<div class="stats mer-stats">${stat({ rotulo: 'Caixa', valor: money(uc.balance), cor: uc.balance < 0 ? 'var(--perigo)' : '' })}
     ${stat({ rotulo: 'Folha salarial', valor: money(wageBill(uc)), unid: '/ rodada' })}
     ${stat({ rotulo: 'Elenco', valor: `${n} / ${VAGAS}`, cor: cheio ? 'var(--ouro)' : '', classe: cheio ? 'stat-alerta' : '', sub: n > VAGAS ? `${n - VAGAS} acima do limite: venda ou empreste antes de contratar` : n === VAGAS ? 'No limite: venda ou empreste antes de contratar' : `${VAGAS - n} vaga${VAGAS - n === 1 ? '' : 's'} livre${VAGAS - n === 1 ? '' : 's'}` })}
@@ -244,7 +244,7 @@ export function acceptOffer(oid) {
 }
 export function rejectOffer(oid){if(ui.liga)return mercadoLiga({tipo:'recusar',oid},'Proposta recusada.');feito(recusarOferta(oid),'Proposta recusada.','info')}
 export function quickSell(pid){
-  if(userClub().players.length<=16){avisar('Seu elenco ficaria pequeno demais (mínimo 16).','aviso');return}
+  if(userClub().players.length<=ELENCO_MIN){avisar(`Seu elenco ficaria pequeno demais (mínimo ${ELENCO_MIN}).`,'aviso');return}
   confirmar({dispensavel:true,titulo:`Vender ${P[pid].name} agora?`,texto:`Ele sai do elenco por ${money(valorVendaRapida(pid))}, 70% do valor de mercado (${money(P[pid].value)}). A venda não pode ser desfeita.`,ok:'Vender agora',perigo:true},()=>{const txt=`${P[pid].name} vendido por ${money(valorVendaRapida(pid))}.`;if(ui.liga)return mercadoLiga({tipo:'venderJa',pid},txt);feito(venderJa(pid),txt)});
 }
 export function toggleEmprestimo(pid){if(ui.liga)return mercadoLiga({tipo:'alternarEmprestimo',pid});feito(alternarEmprestimo(pid))} // #142

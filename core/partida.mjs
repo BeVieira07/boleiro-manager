@@ -1,4 +1,4 @@
-import { checarRevelacoes, potInicial, tetoOvr, virarBase } from './base.mjs';
+import { ELENCO_MIN, checarRevelacoes, potInicial, tetoOvr, virarBase } from './base.mjs';
 import { gerarConvites, registrarTitulo } from './carreira.mjs';
 import { CONTRATO_NOVO, vencerContratos } from './contratos.mjs';
 import { criarContinentais, vagasBrasileiras } from './continental.mjs';
@@ -8,7 +8,7 @@ import { criarEstaduais } from './estadual.mjs';
 import { prepararEstrangeiro, todosEstrangeiros } from './estrangeiros.mjs';
 import { SQUAD_SHAPE, fakePlayer, forcaDoElenco, refreshEconomics } from './dados.mjs';
 import { confiancaFimTemporada, confiancaNovaTemporada } from './diretoria.mjs';
-import { DIVS, MOVE_N, P, S, fixarFolhas, addFin, addNews, addNewsTodos, clubById, clubDo, divOf, divisions, hasTwoDivs, jogaNoBrasil, makeAllFixtures, reindex, seasonPrize, table, tecnicos, topScorers, zonasDaDivisao } from './estado.mjs';
+import { DIVS, MOVE_N, P, S, fixarFolhas, addFin, addNews, addNewsTodos, clubById, clubDo, divOf, divisions, ehHumano, hasTwoDivs, jogaNoBrasil, makeAllFixtures, reindex, seasonPrize, table, tecnicos, topScorers, zonasDaDivisao } from './estado.mjs';
 import { autoXI, concluirRodadaCopa, getXI } from './motor.mjs';
 import { POSD } from './posicoes.mjs';
 import { clamp, hashStr, mulberry32, ri, rnd } from './utils.mjs';
@@ -104,18 +104,8 @@ export function iniciarTemporada(){
   checarRevelacoes(); // #497: depois da evolução da virada
   for(const t of tecnicos()){const cv=gerarConvites(t);if(cv.length)t.convites=cv} // #484
 }
-// #410: elenco mínimo por posição, num só lugar. A IA é completada por ensureSquad; o técnico, só na virada e no fim do empréstimo
+// #410: elenco mínimo por posição dos clubes da IA, num só lugar (ensureSquad). O do técnico não tem mínimo por posição (#520)
 export const MINIMO_POSICAO={G:2,D:5,M:5,A:3};
-const NOME_POSICAO={G:'goleiros',D:'defensores',M:'meias',A:'atacantes'}; // os nomes das telas (Elenco)
-/** Texto do erro se a saída de p deixaria a posição do clube abaixo do mínimo; senão null.
- *  Só contam os jogadores próprios: o emprestado ao clube volta ao dono e não repõe quem saiu. */
-export function saidaAbaixoDoMinimo(c,p){
-  const min=MINIMO_POSICAO[p.pos];if(!min)return null;
-  const recebido=x=>(S.loans||[]).some(l=>l.pid===x.id&&l.to===c.id);
-  const daPos=c.players.filter(x=>x.pos===p.pos),proprios=daPos.filter(x=>!recebido(x));
-  if(proprios.length-1>=min)return null;
-  return `${c.name} precisa manter pelo menos ${min} ${NOME_POSICAO[p.pos]}.${daPos.length>proprios.length?' Jogadores emprestados não contam.':''}`;
-}
 /** #417/#434: jogador que sai do jogo (aposentado ou sem clube) entra em S.aposentados, e os clubes refeitos dos dados
  *  (copas e Europa) não o trazem de volta. Também cancela o empréstimo dele (#367). */
 export function saiuDoJogo(p){
@@ -145,13 +135,17 @@ function virarEstrangeiros(){
     delete c.mercado;prepararEstrangeiro(c);c.strength=forcaDoElenco(c);
   }
 }
+/** Completa o elenco com jovens "da base". IA: até o mínimo de cada posição. Técnico (#520): só até ELENCO_MIN no total
+ *  (aposentadoria, fim de contrato), na posição mais vazia; vender jogadores nunca é reposto (#410). */
 export function ensureSquad(c){
   const r=rnd;let i=c.players.length+100;
-  for(const [pos,n] of Object.entries(MINIMO_POSICAO)){
-    while(c.players.filter(p=>p.pos===pos).length<n){
-      const p=fakePlayer(c,i++,pos,r,[17,19]);p.ovr=clamp(c.strength-10+ri(-4,6),40,85);
-      p.goals=0;p.listed=false;p.contrato=CONTRATO_NOVO;p.pot=potInicial(p);refreshEconomics(p);p.clubId=c.id;c.players.push(p);P[p.id]=p;
-      addNews(`🌱 ${p.name} (${POSD[p.pd].nome}) subiu da base.`,c.id);
-    }
+  const qtd=pos=>c.players.filter(p=>p.pos===pos).length;
+  const falta=ehHumano(c)
+    ?()=>c.players.length<ELENCO_MIN&&Object.keys(SQUAD_SHAPE).sort((a,b)=>qtd(a)/SQUAD_SHAPE[a]-qtd(b)/SQUAD_SHAPE[b])[0]
+    :()=>Object.keys(MINIMO_POSICAO).find(pos=>qtd(pos)<MINIMO_POSICAO[pos]);
+  for(let pos=falta();pos;pos=falta()){
+    const p=fakePlayer(c,i++,pos,r,[17,19]);p.ovr=clamp(c.strength-10+ri(-4,6),40,85);
+    p.goals=0;p.listed=false;p.contrato=CONTRATO_NOVO;p.pot=potInicial(p);refreshEconomics(p);p.clubId=c.id;c.players.push(p);P[p.id]=p;
+    addNews(`🌱 ${p.name} (${POSD[p.pd].nome}) subiu da base.`,c.id);
   }
 }

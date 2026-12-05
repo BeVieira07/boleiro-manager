@@ -68,8 +68,8 @@ test('promover leva o jovem ao elenco; vender dá dinheiro e manda para um clube
   assert.equal(j.run(`clubById('${vendido.clubId}').players.filter(p=>p.number===${vendido.number}).length`), 1);
   // elenco cheio não promove
   const c = j.run('userClub().base[0].id');
-  j.run(`while(userClub().players.length<32)userClub().players.push({...userClub().players[0],id:'x'+userClub().players.length})`);
-  assert.match(j.run(`promoverDaBase('${c}').erro`), /já tem 32 jogadores/);
+  j.run(`while(userClub().players.length<40)userClub().players.push({...userClub().players[0],id:'x'+userClub().players.length})`);
+  assert.match(j.run(`promoverDaBase('${c}').erro`), /já tem 40 jogadores/);
 });
 
 test('promoções usam a menor camisa livre da posição e, sem ela, a menor livre do elenco', () => {
@@ -161,7 +161,7 @@ test('telas: base em aba própria com resumo, atributos, promoção e venda no m
   assert.match(j.run('lateral()'), /data-acao="go\|base" aria-current="page">Base/);
   assert.match(h, /<h1>Base<\/h1>/);
   assert.match(h, /Jovens na base[\s\S]*stat-valor">4<\/span><span class="stat-unid">de 12/);
-  assert.match(h, /Elenco principal[\s\S]*stat-valor">28<\/span><span class="stat-unid">de 32/);
+  assert.match(h, /Elenco principal[\s\S]*stat-valor">28<\/span><span class="stat-unid">de 40/);
   assert.ok(h.includes(`novos jovens em ${j.run('S.season+1')}`));
   assert.match(h, /class="pos [GDMA]"/);
   assert.match(h, /\d+ anos · (Pode ficar até \d+|Sai da base na virada)/);

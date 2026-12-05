@@ -11,6 +11,9 @@ import { numeroLivre, POSD, sorteiaPosD } from './posicoes.mjs';
 import { clamp, hashStr, money, mulberry32, pick, ri, rnd } from './utils.mjs';
 
 export const BASE_IDADE_MAX = 20, BASE_NOVOS = 4, BASE_MAX = 12, CRAQUE_RARO = 0.06, ELENCO_MAX = 32;
+// #520: elenco do técnico de 16 a 40, sem mínimo por posição; clubes da IA até 32 (posições completadas por ensureSquad)
+export const ELENCO_MIN = 16, ELENCO_MAX_TECNICO = 40;
+export const elencoMax = c => (ehHumano(c) ? ELENCO_MAX_TECNICO : ELENCO_MAX);
 // margem de crescimento por idade: [até a idade, mínimo, máximo]
 const MARGEM = [[19, 5, 14], [21, 3, 10], [23, 2, 7], [26, 1, 4], [99, 0, 2]];
 /** Potencial de um jogador que ainda não tem: sorteio fixo por jogador, a partir da idade e do overall. */
@@ -263,7 +266,7 @@ function treinar(p, c, d) {
 /** Regra: promove um jovem da base ao elenco principal. Devolve {erro} ou {ok, msg}. */
 export function promoverDaBase(id) {
   const uc = userClub(), p = daBase(id); if (!p) return NAO;
-  if (uc.players.length >= ELENCO_MAX) return { erro: `Seu elenco já tem ${ELENCO_MAX} jogadores. Venda alguém antes.` };
+  if (uc.players.length >= elencoMax(uc)) return { erro: `Seu elenco já tem ${elencoMax(uc)} jogadores. Venda alguém antes.` };
   uc.base = uc.base.filter(x => x !== p); delete p.faixa; delete p.pedido; p.formadoEm = uc.id; p.number = numeroLivre(uc, p); uc.players.push(p); P[p.id] = p; // #496
   addNews(`⬆️ ${p.name} (${POSD[p.pd].nome}, ${p.age} anos) foi promovido da base.`);
   return { ok: true, msg: `${p.name} agora faz parte do elenco principal.` };

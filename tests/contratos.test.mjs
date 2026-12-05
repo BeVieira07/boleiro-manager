@@ -86,7 +86,7 @@ test('virada: os contratos perdem um ano; no meu clube quem ficou sem contrato s
   for (const [id, c] of ficam) assert.equal(j.run(`P['${id}'].contrato`), c - 1);
   assert.match(j.run('tec().news.map(n=>n.t).join("|")'), /Fim de contrato: .+ saiu de graça/);
   assert.equal(j.run(`S.clubs.every(c=>c.players.length>=15)`), true, 'todo clube tem elenco');
-  assert.equal(j.run(`S.clubs.every(c=>['G','D','M','A'].every((g,i)=>c.players.filter(p=>p.pos===g).length>=[2,5,5,3][i]))`), true, 'com o mínimo por posição');
+  assert.equal(j.run(`S.clubs.filter(c=>!ehHumano(c)).every(c=>['G','D','M','A'].every((g,i)=>c.players.filter(p=>p.pos===g).length>=[2,5,5,3][i]))`), true, 'a IA com o mínimo por posição (o técnico não tem, #520)');
   assert.equal(j.run(`${todos}.every(p=>Number.isInteger(p.contrato)&&p.contrato>=1&&p.contrato<=4)`), true, 'ninguém começa a temporada sem contrato');
   assert.equal(j.run(`${todos}.every(p=>p.clubId&&clubById(p.clubId).players.includes(p))`), true);
   assert.equal(j.run('validateLineup()'), null, 'a escalação foi refeita sem quem saiu');

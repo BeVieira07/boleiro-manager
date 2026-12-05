@@ -32,7 +32,7 @@ test('clube da IA com 3 emprestados não recebe nem propõe mais', () => {
   j.run(`for (const id of S.clubs.filter(c => !ehHumano(c) && c.id !== '${ia}').slice(0, 3).map(c => c.players[0].id)) loans().push({ pid: id, from: P[id].clubId, to: '${ia}', until: 99, payer: 'to', buy: null })`);
   assert.equal(j.run(`lotadoDeEmprestimos(clubById('${ia}'))`), true);
   // proposta de empréstimo da IA por um jogador do técnico: cai se o clube lotou
-  const meu = j.run('userClub().players.find(p => !getXI(userClub()).includes(p.id) && !saidaAbaixoDoMinimo(userClub(), p)).id');
+  const meu = j.run('userClub().players.find(p => !getXI(userClub()).includes(p.id)).id');
   j.run(`tec().offers.push({ id: 'oe1', pid: '${meu}', from: '${ia}', amount: 0, until: 99, emprestimo: true })`);
   assert.match(j.run("aceitarOferta('oe1').erro"), /já tem 3 jogadores emprestados/);
   assert.ok(!j.run(`loanOf('${meu}')`));
