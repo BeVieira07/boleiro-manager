@@ -1,17 +1,16 @@
 import { minutoDoTempo, placarNoMinuto } from '../../core/aovivo.mjs';
 import { energiaDoElenco } from '../../core/energia.mjs';
-import { clubById } from '../../core/estado.mjs';
+import { P, clubById } from '../../core/estado.mjs';
 import { SUSPENSAO_POR_EXPULSAO, slotsDe } from '../../core/escalacao.mjs';
 import { aplicarLanceAoElenco } from '../../core/lances.mjs';
 import { banco, elencoParaTrocas, MAX_TROCAS, prepararFormacao, prepararPosicao, prepararTroca, trocasDe } from '../../core/substituicoes.mjs';
 import { ESTILOS, MODOS, taticaUser } from '../../core/taticas.mjs';
 import { esc, FORMS } from '../../core/utils.mjs';
 import { abrirCamada, fecharCamada } from '../avisos.mjs';
-import { chip, dicaTatica, energiaBarra, ovrChip } from '../componentes.mjs';
-import { campoHtml } from '../clube/escalacao.mjs';
+import { chip, dicaTatica } from '../componentes.mjs';
+import { campoHtml, cartaoBanco, trocasSugeridas } from '../clube/escalacao.mjs';
 import { ui } from '../estado.mjs';
 import { icone } from '../icones.mjs';
-import { posTag } from '../clube/posicoes.mjs';
 
 const el = id => document.getElementById(id);
 const OPCOES = { estilo: ESTILOS, modo: MODOS, form: FORMS };
@@ -74,17 +73,14 @@ function htmlBanco(v, a) {
   const feitas = sai ? '<span class="exp-banco-padrao"> feitas</span>' : ' feitas';
   return `<div class="exp-secao-topo${sai ? ' exp-escolhendo' : ''}">
     <h3><span class="exp-banco-padrao">Substituições</span>${sai ? `<span class="exp-banco-escolha">Quem entra no lugar de ${esc(sai.name)}?</span>` : ''}</h3>
-    <span><b>${trocas.length}</b> de ${MAX_TROCAS}${feitas}</span></div>
+    <span><b>${trocas.length}</b> de ${MAX_TROCAS}${feitas}</span>${a.leitura ? '' : '<button type="button" class="btn sm sec exp-sugeridas" data-acao="avExpSugeridas">Trocas sugeridas</button>'}</div>
     <ol class="exp-passos">
       <li${a.sel ? '' : ' aria-current="step"'}><b>1</b> Toque em um jogador no campo</li>
       <li${a.sel ? ' aria-current="step"' : ''}><b>2</b> Escolha um reserva ou toque em outra vaga para mudar de posição</li>
     </ol>
-    <ul class="exp-reservas" aria-label="Banco de reservas">${reservas.map(({ p, motivo }) => {
-      const nota = p.pos === 'G' && !a.elenco.goleiroExpulso ? 'só por goleiro' : '';
-      return `<li><button type="button" data-acao="avExpEntrar|${esc(p.id)}" class="exp-reserva">${posTag(p)}
-        <span class="exp-nome">${esc(p.name)}${nota ? `<small>${nota}</small>` : ''}</span>
-        ${motivo ? `<small class="exp-indisponivel">${esc(motivo)}</small>` : ''}<span class="exp-energia">${energiaBarra(p, energiaDoElenco(p, a.elenco, a.min))}</span>${ovrChip(p.ovr)}</button></li>`;
-    }).join('')}</ul>`;
+    <ul class="exp-reservas grade-banco" aria-label="Banco de reservas">${reservas.map(({ p, motivo }) => cartaoBanco(p, { // #519: o cartão da Escalação
+      acao: 'avExpEntrar', energia: energiaDoElenco(p, a.elenco, a.min), motivo,
+      nota: p.pos === 'G' && !a.elenco.goleiroExpulso ? 'Só por goleiro' : '' })).join('')}</ul>`;
 }
 
 function htmlAlteracoesAplicadas(a) {
@@ -279,6 +275,20 @@ export function avExpEntrar(id) {
   const elenco = elencoExibido(a), r = prepararTroca(v.g, a.min, a.sel, id, elenco, trocas);
   if (r.erro) { avisarRascunho(v, a, r.erro); return }
   registrarNoRascunho(v, a, elenco, r.lance, `${r.lance.name}. Troca no rascunho.`, id);
+}
+
+/** #519: monta no rascunho as trocas sugeridas (cansados e fora de posição pelo reserva que rende mais), até o limite. */
+export function avExpSugeridas() {
+  const v = ui.vivo, a = rascunhoAberto(v);
+  if (!a) return;
+  const elenco = elencoExibido(a), livres = banco(v.g, a.min, a.elenco, trocasNoRascunho(a)).filter(b => !b.motivo).map(b => b.p.id);
+  const sugestoes = trocasSugeridas(elenco.xi, a.form, livres, p => energiaDoElenco(p, elenco, a.min), () => false)
+    .slice(0, MAX_TROCAS - trocasNoRascunho(a).length);
+  if (!sugestoes.length) { avisarRascunho(v, a, 'Nenhuma troca sugerida agora: quem está em campo aguenta e joga na posição.'); return }
+  const feitas = [];
+  for (const s of sugestoes) { a.sel = s.sai; a.vagaSel = null; avExpEntrar(s.entra); if (a.sel) break; feitas.push(`${P[s.entra].name} no lugar de ${P[s.sai].name}`) }
+  a.sel = null;
+  if (feitas.length) { a.erro = false; a.msg = `No rascunho: ${feitas.join('; ')}.`; atualizar(v, a, []) }
 }
 
 export function avExpTatica(campo, valor) {

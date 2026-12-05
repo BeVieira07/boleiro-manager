@@ -530,7 +530,7 @@ test('a pausa mostra a energia atual em campo e a própria energia de quem está
   assert.notEqual(agora, depois);
   assert.notEqual(reservaDepois, 56);
   assert.match(caixa.innerHTML, new RegExp(`data-acao="avExpSair\\|${titular}"[^>]*energia ${agora}`));
-  assert.match(caixa.innerHTML, new RegExp(`data-acao="avExpEntrar\\|${reserva}"[^>]*>[\\s\\S]*?<span class="exp-energia"><span class="energia" title="Energia 56 de 100">`));
+  assert.match(caixa.innerHTML, new RegExp(`data-acao="avExpEntrar\\|${reserva}"[^>]*>[\\s\\S]*?<span class="energia" title="Energia 56 de 100">`));
   j.run('encerrarVivo()');
 });
 
