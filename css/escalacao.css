@@ -69,3 +69,35 @@
 .cobradores .num{min-width:18px;text-align:right;color:var(--muted);font-weight:700}
 .cobradores .barra{width:48px}
 @media(max-width:520px){.cobradores li{gap:6px;padding:6px}.cobrador-info{gap:6px}.cobradores .barra{width:28px}}
+
+/* ---- banco em cartões (#519): Escalação e janela do jogo ao vivo ---- */
+.banco-cartoes{margin-top:var(--e4)}
+.banco-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e3)}
+.banco-topo .acoes{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.grade-banco{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3)}
+.exp-janela .grade-banco{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2)}
+.cartao-banco{appearance:none;font:inherit;color:var(--texto);text-align:left;cursor:pointer;width:100%;height:100%;min-height:44px;
+  display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--painel2);border:1px solid var(--linha);border-radius:var(--r)}
+.cartao-banco:hover{border-color:var(--ouro-borda)}
+.cartao-banco:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.cartao-banco.sel{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro);background:var(--ouro-esc)}
+.cartao-banco.indisp{opacity:.6}
+.cartao-banco.indisp .cb-nome{text-decoration:line-through;text-decoration-color:var(--perigo-claro)}
+.cb-topo{display:flex;align-items:center;gap:var(--e2)}
+.cb-iniciais{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--painel3);border:1px solid var(--linha);font-weight:700;font-size:13px;color:var(--texto2)}
+.cb-ovr{margin-left:auto;font:700 30px/1 var(--f-titulo);font-variant-numeric:tabular-nums}
+.cb-nome{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-weight:600;line-height:1.25;overflow-wrap:anywhere;min-width:0}
+.cb-camisa{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.cartao-banco .energia{width:100%}
+.cartao-banco .energia .barra{flex:1;min-width:0}
+.cb-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:12px}
+.cb-motivo{color:var(--perigo-claro)}
+.cb-nota{color:var(--muted)}
+@media(max-width:900px){.grade-banco{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  .grade-banco,.exp-janela .grade-banco{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2)}
+  .cartao-banco{padding:8px 10px}
+  .cb-iniciais{width:30px;height:30px;font-size:12px}
+  .cb-ovr{font-size:24px}
+}

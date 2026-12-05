@@ -596,20 +596,8 @@ body.em-jogo .avisos{bottom:24px}
 .exp-passos li{display:flex;align-items:center;gap:var(--e2);padding:var(--e2);border:1px solid var(--linha);border-radius:var(--r);font-size:12px}
 .exp-passos li[aria-current]{border-color:var(--ouro);background:var(--ouro-esc)}
 .exp-passos b{font:700 18px/1 var(--f-titulo);color:var(--ouro)}
-.exp-reservas{max-height:278px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--linha);border-radius:var(--r-sm)}
-.exp-reservas li+li{border-top:1px solid var(--linha2)}
-.exp-reserva{
-  display:flex;align-items:center;gap:var(--e2);width:100%;padding:4px 10px;background:var(--painel);
-  border:0;color:var(--texto);text-align:left;font:inherit;cursor:pointer
-}
-.exp-reserva:hover{background:var(--painel2)}
-.exp-reserva:focus-visible{outline:2px solid var(--ouro);outline-offset:-3px;box-shadow:none}
-.exp-reserva .pos{flex:none;min-width:40px;text-align:center}
-.exp-nome{flex:1;min-width:0;overflow-wrap:anywhere}
-.exp-nome small{display:block;color:var(--muted)}
-.exp-energia{flex:none}
-.exp-energia .barra{width:48px}
-.exp-indisponivel{max-width:36%;text-align:end;color:var(--perigo-claro)}
+.exp-reservas{max-height:320px;overflow:auto;overscroll-behavior:contain;padding:2px}
+.exp-sugeridas{margin-left:auto}
 .exp-mensagem{min-height:1.4em;margin:var(--e2) 0 0;color:var(--verde-claro);font-size:13px}
 .exp-mensagem.exp-erro{color:var(--perigo-claro)}
 .exp-aplicadas{padding-inline-start:var(--e5)}
@@ -702,10 +690,6 @@ body.em-jogo .avisos{bottom:24px}
   .exp-escolhendo>span{white-space:nowrap}
   .exp-passos li{padding:var(--e1) var(--e2)}
   .exp-reservas{max-height:none;overflow:visible}
-  .exp-janela .exp-reserva{min-height:46px}
-  .exp-reservas li+li{border-top:0}
-  .exp-reservas li+li .exp-reserva{border-top:1px solid var(--linha2)}
-  .exp-indisponivel{overflow-wrap:anywhere}
   .exp-mensagem{position:sticky;bottom:0;min-height:0;margin:0;background:var(--painel3)}
   .exp-mensagem:not(:empty){padding:var(--e2);border-top:1px solid var(--linha)}
   .exp-rodape{
