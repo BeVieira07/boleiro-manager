@@ -107,3 +107,9 @@ export function rendaDoJogo(H, g, base) {
 }
 // média de público ÷ esperado com ingresso normal (fase, adversário, clássico e lotação), medida numa temporada simulada
 const AJUSTE_RENDA = 0.99;
+
+/* #553: mando de campo pelo público. 1 = a vantagem de sempre (chances × 1,12 em casa e × 0,9 fora); estádio vazio dá metade
+   dela e um bem cheio até 1,5 vez. OCUP_MEDIA é a ocupação média dos jogos numa temporada simulada (0,449 e 0,450), para a
+   média do fator ficar em 1 e a calibração de gols não mudar. Jogo sem público (de fora, ou de antes da #550): 1. */
+const OCUP_MEDIA = 0.45;
+export const fatorCasa = (g, H = clubById(g?.h)) => (g?.pub && H ? clamp(0.5 + 0.5 * g.pub / capacidade(H) / OCUP_MEDIA, 0.5, 1.5) : 1);

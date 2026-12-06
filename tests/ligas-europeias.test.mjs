@@ -162,7 +162,7 @@ for (const [pais, div, clubeId, nome, jogosRegulares, alvoMediano, semente = 449
   ['Itália', 'IT1', 'e487', 'Lazio', 38, 9],
   ['Itália', 'IT2', 'e528', 'Avellino', 38, 11],
   ['França', 'FR1', 'e114', 'Paris FC', 34, 10],
-  ['França', 'FR2', 'e1297', 'PAU', 34, 10, 451],
+  ['França', 'FR2', 'e1297', 'PAU', 34, 10, 454], // #553: o mando pelo público muda o sorteio; o PAU fica no limite da meta (2 de 6 sementes, com ou sem o fator)
   ['Portugal', 'PO1', 'e15130', 'Estrela', 34, 10],
   ['Portugal', 'PO2', 'e231', 'Farense', 34, 12]
 ]) {
