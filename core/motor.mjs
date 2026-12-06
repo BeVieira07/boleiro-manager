@@ -9,6 +9,7 @@ import { atualizarConfianca } from './diretoria.mjs';
 import { jogarPreTemporada } from './estadual.mjs';
 import { bichoDe, lotadoDeEmprestimos, processLoans, wageBill } from './emprestimos.mjs';
 import { aplicarDisponibilidade, autoSlotXI, semSuspensoesPorAmarelos, slotsDe, unavailable } from './escalacao.mjs';
+import { publicoDoJogo } from './estadio.mjs';
 import { P, S, addFin, addNews, bilheteriaBase, clubById, clubDo, divOf, ehHumano, jogaNoBrasil, rodadasDaDivisao, table, tec, tecnicos, tvQuota, userClub } from './estado.mjs';
 import { adiarForma, aplicarFormaPendente } from './forma.mjs';
 import { noticiaPenaltis } from './gols-copa.mjs';
@@ -57,6 +58,7 @@ export function chancesDoJogo(ph,pa,neutro=false){
 }
 export function simulate(g,{clubeAoVivo,cansacoNoJogo=true}={}){
   const H=clubById(g.h),A=clubById(g.a);
+  g.pub??=publicoDoJogo(g,H,A); // #550: uma vez, antes do jogo (ressimular não muda)
   const titulares=c=>g.copa&&validateLineup(c)?autoXI(c):getXI(c);
   const h=elencoDoJogo(H,titulares(H),cansacoNoJogo),a=elencoDoJogo(A,titulares(A),cansacoNoJogo);
   g.cansacoNoJogo=cansacoNoJogo;

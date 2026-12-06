@@ -17,6 +17,7 @@
     "notas": "node --env-file=.env scripts/baixar-notas.mjs",
     "continentais": "node --env-file=.env scripts/baixar-continentais.mjs",
     "europa": "node --env-file=.env scripts/baixar-europa.mjs",
+    "estadios": "node --env-file-if-exists=.env scripts/estadios.mjs",
     "overalls": "node scripts/auditar-overalls.mjs"
   }
 }
