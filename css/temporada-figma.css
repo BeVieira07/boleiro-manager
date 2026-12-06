@@ -242,3 +242,9 @@
 @media (max-width: 560px) { .carreira-visuais { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .carreira-assinatura { display: flex; gap: .75rem; align-items: center; padding-block: 1rem; border-block: 1px solid var(--linha); }
 .carreira-assinatura strong { display: block; font: italic 1.8rem Georgia, serif; overflow-wrap: anywhere; }
+.mer-contra { display:grid; align-content:start; gap:var(--e3); }
+.mer-contra h2 { margin-top:var(--e2); }
+.mer-contra dl { display:flex; flex-wrap:wrap; gap:var(--e4); margin:0; padding-block:var(--e3); border-block:1px solid var(--linha); }
+.mer-contra dt { color:var(--muted); font-size:.85rem; }
+.mer-contra dd { margin:0; font-variant-numeric:tabular-nums; }
+.mer-contra dd strong { color:var(--verde-claro); }

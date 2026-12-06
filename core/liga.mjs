@@ -14,7 +14,7 @@ import { BANCO_MAX } from './lances.mjs';
 import { contratarOlheiro, dispensarDoRelatorio, trazerDoRelatorio } from './olheiros.mjs';
 import { P, S, addNewsTodos, clubById, clubDo, criarJogo, ehHumano, tec, tecnicos, usarTecnico, userClub } from './estado.mjs';
 import { migrarSave } from './versao.mjs';
-import { aceitarOferta, alternarEmprestimo, alternarVenda, comprarJa, proporCompra, recusarOferta, venderJa } from './mercado.mjs';
+import { aceitarOferta, alternarEmprestimo, alternarVenda, comprarJa, proporCompra, recusarOferta, responderContraCompra, venderJa } from './mercado.mjs';
 import { autoXI, jogarRodada, titularesPossiveis, validateLineup } from './motor.mjs';
 import { fecharTemporada, iniciarTemporada } from './partida.mjs';
 import { aceitarProposta, cancelarProposta, contraproposta, proporTecnico, recusarProposta } from './propostas.mjs';
@@ -104,7 +104,9 @@ const meu = (pid, uc) => P[pid] && P[pid].clubId === uc.id ? null : invalido;
 // #142: só pedir emprestado da lista de um clube da IA; o técnico empresta os dele pondo-os na lista (alternarEmprestimo)
 const emprestimoLiga = (a, uc) => daIA(a.pid, uc) || proporEmprestimo({ pid: a.pid });
 const MERCADO = {
-  compra: (a, uc) => daIA(a.pid, uc) || proporCompra(a.pid, Number(a.valor), { comContraproposta: false }),
+  compra: (a, uc) => daIA(a.pid, uc) || proporCompra(a.pid, Number(a.valor), { guardar:true }),
+  aceitarContraCompra: a => responderContraCompra(a.id,true),
+  recusarContraCompra: a => responderContraCompra(a.id,false),
   comprarJa: (a, uc) => daIA(a.pid, uc) || comprarJa(a.pid),
   venderJa: (a, uc) => meu(a.pid, uc) || venderJa(a.pid),
   alternarVenda: (a, uc) => meu(a.pid, uc) || alternarVenda(a.pid),
