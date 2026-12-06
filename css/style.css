@@ -2,9 +2,9 @@
    Tokens e componentes do front. Documentação: docs/front.md. */
 :root{
   /* cores */
-  --bg:#0b1511; --lateral:#09110d; --painel:#12201a; --painel2:#182a22; --painel3:#0f1b15;
-  --linha:#25392f; --linha2:#1f3228;
-  --texto:#e9f3ee; --texto2:#b4c8bd; --muted:#8fa79b;
+  --bg:#0d1013; --lateral:#0a0d10; --painel:#151a1f; --painel2:#1b2228; --painel3:#11161a; /* #541: neutros, para combinar com a cor de qualquer clube */
+  --linha:#2a333b; --linha2:#222a31;
+  --texto:#eef2f5; --texto2:#b9c3cc; --muted:#929ea9;
   --verde:#2fbf71; --verde-esc:#1d4a32; --verde-claro:#bff3d4; --tinta-verde:#052414;
   --ouro:#f2c94c; --ouro-esc:#3a3517; --ouro-borda:#b39a2e; --ouro-claro:#f2e3a1;
   --perigo:#e5534b; --perigo-forte:#b8372f; --perigo-esc:#3a1d1b; --perigo-borda:#a8433d; --perigo-claro:#f4b8b4;

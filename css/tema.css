@@ -1,0 +1,49 @@
+/* ================= #541: a interface nas cores do clube do técnico =================
+   ui/tema.mjs (aplicarTema) troca estes tokens pelos do clube; aqui ficam os valores de fora do jogo (o verde do Boleiro).
+   O acento marca ação e o seu clube: botão principal, item ativo do menu e das abas, chip marcado, "Jogar rodada",
+   o seu jogo nas listas. O verde (--verde) continua onde significa "bom": vitória, ok, overall alto, valores positivos. */
+:root{--acento:#2fbf71; --acento-texto:#06180d; --acento-claro:#bff3d4; --acento-esc:#1c3d2c; --acento-fundo:#13221b}
+
+a{color:var(--acento-claro)}
+.btn{background:var(--acento);color:var(--acento-texto)}
+.btn.sec:hover,.chip:hover,.clube-mercado:hover{border-color:var(--acento)}
+.chip.on,.chip[aria-pressed="true"],.exp-opcoes .chip[aria-pressed="true"]{border-color:var(--acento);background:var(--acento-esc);color:var(--acento-claro)}
+input[type=checkbox]{accent-color:var(--acento)}
+th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--acento-claro)}
+.pular{background:var(--acento);color:var(--acento-texto)}
+
+/* ações que perdem algo (vender, demitir, excluir): contorno, não preenchidas, para não confundir com o botão principal
+   quando o clube é vermelho */
+.btn.perigo{background:transparent;border:1px solid var(--perigo-borda);color:var(--perigo-claro)}
+.btn.perigo:hover{background:var(--perigo-esc)}
+
+/* navegação */
+.hud{border-image:linear-gradient(90deg,var(--acento) 82%,var(--ouro) 82%) 1}
+.nav .nav-item[aria-current],.nav-lateral .nav-item[aria-current]{background:var(--acento);color:var(--acento-texto)}
+.nav-abas button:hover,.nav-abas button[aria-current]{background:linear-gradient(var(--painel),var(--acento-esc));border-bottom-color:var(--acento)}
+.barra-botoes .botao-jogar{background:var(--acento);color:var(--acento-texto)}
+@media(min-width:800px){
+  .nav>.nav-item[aria-current],.barra-botoes .botao-jogar{background:none}
+  .nav>.nav-item[aria-current]::before,.barra-botoes .botao-jogar::before{background:var(--acento)}
+}
+
+/* barra do topo: faixa e fundo leve na cor do clube */
+.barra-acoes{border-left-color:var(--acento);background:linear-gradient(110deg,var(--acento-fundo),var(--painel) 55%)}
+
+/* o seu clube e o seu jogo nas listas */
+tr.me td{background:var(--acento-esc)}
+.figma-tabela-liga tr.me th{background:var(--acento-esc)}
+.card.destaque{background:linear-gradient(135deg,var(--acento-esc),var(--painel) 60%)}
+.card.destaque.clube-proximo{background:url("../img/figma/circulo-central.svg") center 62px / 128px 128px no-repeat,
+  linear-gradient(90deg,transparent calc(50% - 1px),#eef2f516 calc(50% - 1px),#eef2f516 calc(50% + 1px),transparent calc(50% + 1px)),
+  linear-gradient(150deg,var(--acento-esc),var(--painel))}
+.jogo.meu{border-color:var(--acento);background:linear-gradient(135deg,var(--acento-esc),var(--painel) 70%)}
+.linha-jogo.meu,.ev.nosso{background:var(--acento-esc)}
+.ev.nosso b{color:var(--acento-claro)}
+.mer-aba.on,.mer-aba[aria-pressed="true"]{background:var(--acento-esc);color:var(--acento-claro)}
+.mer-aba.on .n{background:var(--acento);color:var(--acento-texto)}
+.btn.observar-jogador[aria-pressed="true"]{color:var(--acento-claro);border-color:var(--acento)}
+.lg-card.ativa{background:linear-gradient(135deg,var(--acento-esc),var(--painel) 65%);border-color:var(--acento-esc)}
+body.em-jogo{background:linear-gradient(180deg,var(--acento-fundo),var(--bg) 370px)}
+tr.tit td{background:var(--acento-fundo)}
+.tabela-jogadores tr.tit>*,.tabela-jogadores tr.tit{background:var(--acento-fundo)}
