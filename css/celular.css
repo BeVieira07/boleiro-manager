@@ -35,3 +35,8 @@
   .celular-tela{height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
   .celular-status,.celular-gesto{display:none}
 }
+/* #575: mensagem nova: o ícone treme e o número pula (só com as animações ligadas, veja animacoesLigadas) */
+.celular-novo .icone{animation:celular-treme .5s ease-in-out 2}
+.celular-novo .nav-contagem{animation:celular-pulo .5s ease-out}
+@keyframes celular-treme{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+@keyframes celular-pulo{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}

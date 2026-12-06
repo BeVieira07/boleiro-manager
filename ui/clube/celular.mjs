@@ -10,6 +10,7 @@ import { esc, money } from '../../core/utils.mjs';
 import { chaveJogoAtual, save, ui } from '../estado.mjs';
 import { store } from '../utils.mjs';
 import { icone } from '../icones.mjs';
+import { animacoesLigadas } from '../partida/festa.mjs';
 import { closeModal, crest, openModal } from '../partida/partida.mjs';
 import { go } from '../telas.mjs';
 import { renovarTodosUI } from './elenco.mjs';
@@ -75,11 +76,19 @@ const rotuloBotao = n => n ? `Celular, ${n} ${n === 1 ? 'mensagem nova' : 'mensa
 function disponivel() {
   return S && tec() && !tec().demitido && !['aovivo','inicio','menu','landing','lobby','ligas'].includes(ui.view);
 }
+// #575: o ícone treme e o aparelho vibra quando surge mensagem que ainda não tinha sido avisada; trocar de tela, abrir o save ou mudar de temporada não avisa
+function avisarNovas(novas) {
+  const chave = chaveJogoAtual() + ':' + S.atual + ':' + S.season, antes = ui.celularAvisado;
+  ui.celularAvisado = { chave, ids: novas };
+  if (antes?.chave !== chave || !novas.some(id => !antes.ids.includes(id)) || !animacoesLigadas()) return false;
+  globalThis.navigator?.vibrate?.(200); // Android; o Safari do iPhone não vibra
+  return true;
+}
 /** #571: botão do menu (ícone no topo; item "Celular" na barra lateral do computador), com o número de mensagens novas. */
 export function botaoCelular() {
   if (!disponivel()) return '';
-  const dados = caixa(), n = mensagens(dados).filter(m => !dados.lidas[m.id]).length;
-  return `<button type="button" class="btn fantasma icone-so celular-abrir" id="abrir-celular" data-acao="abrirCelular" aria-haspopup="dialog" aria-label="${rotuloBotao(n)}">${icone('celular')}<span class="celular-rotulo">Celular</span><span id="celular-contagem" class="nav-contagem" aria-hidden="true">${n || ''}</span></button>`;
+  const dados = caixa(), novas = mensagens(dados).filter(m => !dados.lidas[m.id]).map(m => m.id), n = novas.length;
+  return `<button type="button" class="btn fantasma icone-so celular-abrir${avisarNovas(novas) ? ' celular-novo' : ''}" id="abrir-celular" data-acao="abrirCelular" aria-haspopup="dialog" aria-label="${rotuloBotao(n)}">${icone('celular')}<span class="celular-rotulo">Celular</span><span id="celular-contagem" class="nav-contagem" aria-hidden="true">${n || ''}</span></button>`;
 }
 
 function conversa(m, dados) {

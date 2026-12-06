@@ -49,3 +49,26 @@ test('#571: botão no menu, contratos numa mensagem só e remetente com foto, es
   j.run('S.round = 0; ui.view = "aovivo"');
   assert.doesNotMatch(j.run('lateral()'), /abrir-celular/, 'some no jogo ao vivo');
 });
+
+test('#575: o celular treme e vibra só quando chega mensagem nova, com as animações ligadas', () => {
+  const j = carregarJogo({ boot:true });
+  j.run(`newGame('${clubeDaSerie(j)}')`);
+  const vibrou = [], nav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  globalThis.matchMedia = () => ({ matches: false });
+  Object.defineProperty(globalThis, 'navigator', { value: { vibrate: ms => vibrou.push(ms) }, configurable: true, writable: true });
+  try {
+    j.run('tec().conf = 60');
+    assert.doesNotMatch(j.run('lateral()'), /celular-novo/, 'abrir o jogo com mensagens antigas não avisa');
+    j.run('tec().conf = 40'); // a diretoria passa a cobrar: mensagem nova
+    assert.match(j.run('lateral()'), /celular-abrir celular-novo/);
+    assert.deepEqual(vibrou, [200]);
+    assert.doesNotMatch(j.run('lateral()'), /celular-novo/, 'trocar de tela não avisa de novo');
+    j.run("mudarPref('animacoes', false, { target: { type: 'checkbox', checked: false } })");
+    j.run('tec().conf = 90');
+    assert.doesNotMatch(j.run('lateral()'), /celular-novo/, 'animações desligadas: sem tremer');
+    assert.equal(vibrou.length, 1, 'nem vibrar');
+  } finally {
+    delete globalThis.matchMedia;
+    if (nav) Object.defineProperty(globalThis, 'navigator', nav); else delete globalThis.navigator;
+  }
+});
