@@ -166,6 +166,13 @@
     overflow-wrap: break-word;
   }
   .figma-mercado .mercado :is(th, td).c-nome { min-width: 8rem; overflow-wrap: anywhere; }
+  .figma-mercado .mercado .jogador > div {
+    flex-direction: column;
+    align-items: flex-start;
+    white-space: normal;
+    gap: 2px;
+  }
+  .figma-mercado .mercado .atr { font-size: 12px; }
   .figma-mercado .mercado td.c-sit { min-width: 9rem; }
   .figma-mercado .mercado .acoes {
     width: 11rem;

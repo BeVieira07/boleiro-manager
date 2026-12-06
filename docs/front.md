@@ -1,6 +1,6 @@
 # Front do Boleiro Manager
 
-Visual baseado na maquete do front (tema escuro). Tudo fica em `css/style.css` (tokens e componentes), `css/escalacao.css` (campo da escalação) e `css/tema.css` (acento nas cores do clube, #541). Não há build: as telas são HTML montado em `ui/*.mjs`.
+As telas usam o tema escuro da maquete e geram HTML em `ui/*.mjs`, sem etapa de build. Os tokens e componentes comuns ficam em `css/style.css`, o campo da Escalação em `css/escalacao.css` e o acento do clube em `css/tema.css`. Em `css/clube.css` ficam o cabeçalho do Painel, as fotos e os atributos nas listas do Elenco e do Mercado e os cartões da Escolha de clube.
 
 ## Tokens (`:root` em `css/style.css`)
 
@@ -57,7 +57,7 @@ Os nomes antigos (`--panel`, `--accent`, `--danger`…) apontam para os novos e 
 | Módulo | O que tem |
 |---|---|
 | `ui/layout.mjs` | navegação: barra lateral com todas as telas a partir de 1280 px (`.nav-lateral`, #360); abaixo disso, seções no alto com abas (barra inferior no celular); e a barra de ações do topo (#58) |
-| `ui/clube/clube.mjs` | painel do clube (#59) |
+| `ui/clube/clube.mjs` | Painel do clube (#59, #543). O cabeçalho `.clube-heroi` reúne escudo, nome, divisão e país do clube, além de ATA, MEI, DEF e condição em `.setores`. |
 | `ui/clube/elenco.mjs`, `ui/clube/jogadores.mjs` | tabela do Elenco; filtros, busca e ordenação reaproveitados pelo Mercado (#60). No celular (#435), cada jogador é uma linha compacta (posição, camisa, nome e situação, força, energia) e o botão Detalhes (`detalharJogador`, `aria-expanded`) abre o resto e as ações; no computador ele não aparece |
 | `ui/clube/base.mjs`, `css/temporada-figma.css` | aba Base do grupo Time, com resumo de vagas e chegada de jovens, lista e ações de promoção e venda (#270) |
 | `ui/clube/escalacao.mjs`, `css/escalacao.css` | campo com cartas (#61): foto, sigla da vaga na cor do setor (`data-g`), overall grande, número, energia e estrelas (#542); na pausa do jogo ao vivo (`mini`) a carta continua compacta, sem foto nem estrelas |
