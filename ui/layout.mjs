@@ -2,6 +2,7 @@ import { BRASIL } from '../core/campeonatos.mjs';
 import { DIVS, S, dataDaRodada, divOf, rodadasRegulares, table, tec, tecnicos, userClub } from '../core/estado.mjs';
 import { fasePlayoff } from '../core/playoffs.mjs';
 import { esc, money } from '../core/utils.mjs';
+import { botaoCelular } from './clube/celular.mjs';
 import { propostasAbertas } from './clube/propostas-recebidas.mjs';
 import { ui } from './estado.mjs';
 import { icone } from './icones.mjs';
@@ -60,6 +61,7 @@ export function lateral() {
     <nav class="nav" aria-label="Seções do jogo">${secoes}</nav>
     <nav class="nav-lateral" aria-label="Telas do jogo">${lista}</nav>
     <div class="clube-cartao" role="group" aria-label="${esc(uc.name)}, ${esc(liga)}, ${esc(pais)}">${crest(uc, 'm')}<div><b>${esc(uc.name)}</b><span class="muted">${esc(liga)} · ${esc(pais)}</span></div></div>
+    ${botaoCelular()}
     <button type="button" id="opcoes-jogo" class="btn fantasma icone-so nav-mais" data-acao="alternarMais" aria-label="Opções" aria-expanded="${!!ui.maisAberto}" aria-controls="navResto">${icone('menu')}</button>
     <div class="nav-resto" id="navResto" role="group" aria-labelledby="opcoes-jogo"${ui.maisAberto ? '' : ' hidden'}>
       ${ui.liga ? opcao('go|liga', 'Liga', 'liga') : ''}

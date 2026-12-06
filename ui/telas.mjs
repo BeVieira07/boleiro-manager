@@ -20,7 +20,6 @@ import { vElenco } from './clube/elenco.mjs';
 import { vEscalacao } from './clube/escalacao.mjs';
 import { save, ui } from './estado.mjs';
 import { aplicarTema } from './tema.mjs';
-import { botaoCelular } from './clube/celular.mjs';
 import { vInicio } from './inicio/escolha.mjs';
 import { icone } from './icones.mjs';
 import { TITULOS, barraAcoes, lateral } from './layout.mjs';
@@ -86,7 +85,7 @@ export function render(){
   document.getElementById('lateral').innerHTML=lateral();
   const V={menu:vMenu,landing:vLanding,inicio:vInicio,clube:vClube,elenco:vElenco,escalacao:vEscalacao,base:vBase,competicoes:vCompeticoes,jogos:vJogos,mercado:vMercado,financas:vFin,tecnico:vTecnico,rodada:vRodada,aovivo:vAoVivo,ligas:vLigas,lobby:vLobby,liga:vLigaJogo,config:vConfig,carreira:vCarreira};
   const topo=S?barraAcoes(TITULOS[ui.view]):['menu','inicio','landing'].includes(ui.view)?'':`<div class="topo-simples"><button class="btn fantasma" data-acao="go|menu">${icone('voltar')}Tela inicial</button></div>`;
-  document.getElementById('app').innerHTML=topo+V[ui.view]()+botaoCelular();
+  document.getElementById('app').innerHTML=topo+V[ui.view]();
   if(pag){
     const els=[...document.querySelectorAll(ROLAVEIS)];
     if(els.length===rol.length){
