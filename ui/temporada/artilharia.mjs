@@ -2,11 +2,12 @@
    Cada competição vira o mesmo modelo de linhas (linhasDe): {pid, nome, sub, clube, j, gols, meu, rank}.
    Liga: topScorers. Copas e estaduais: artilhariaCopa. */
 import { clubeCont } from '../../core/continental.mjs';
+import { nomeCopa } from '../../core/copa.mjs';
 import { artilhariaCopa } from '../../core/gols-copa.mjs';
 import { S, clubById, divisions, rodadasDaDivisao, table, tec, topScorers } from '../../core/estado.mjs';
 import { posDNome } from '../../core/posicoes.mjs';
 
-const COPA = { id: 'copa', nome: 'Copa do Brasil' };
+const COPA = { id: 'copa', get nome() { return nomeCopa() } }; // #578: FA Cup, Copa del Rey...
 const estaduais = () => S.estaduais?.temporada === S.season ? S.estaduais.torneios : [];
 // posição do ranking com empate: 1º, 2º, 2º, 4º
 const ranquear = L => L.map(x => ({ ...x, rank: 1 + L.filter(y => y.gols > x.gols).length }));

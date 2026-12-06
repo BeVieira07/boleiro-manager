@@ -7,7 +7,7 @@
    #267: mata-mata empatado no fim (volta da copa, final do estadual) segue para a disputa de pênaltis, uma cobrança por vez. */
 import { estatisticas, minutoDoTempo, placarNoMinuto, tabelaGrupoNoMinuto, tabelaNoMinuto, ultimoLance } from '../../core/aovivo.mjs';
 import { nomeData, penaltiDaFinal } from '../../core/estadual.mjs';
-import { COPA, copaNaRodada, penaltiDaCopa } from '../../core/copa.mjs';
+import { copaNaRodada, nomeCopa, penaltiDaCopa, pernaTxt, temJogo } from '../../core/copa.mjs';
 import { NOMES_ALVOS_PENALTI, baterNaDisputa, batedoresDaVez, forcaPenalti, ladoDaVez, novaDisputa, placarAte, placarPenaltis, resultadoDisputa, vencedorPenaltis } from '../../core/penaltis.mjs';
 import { timesDaVolta } from '../../core/gols-copa.mjs';
 import { ESTILOS, MODOS, mudarTatica, recobrarPenalti, ressimularDepois, taticaUser } from '../../core/taticas.mjs';
@@ -95,7 +95,7 @@ export function iniciarReplaysDaRodada(games, copa, done, opcoes = {}) {
   const liga = games.find(meu), jogoCopa = copa.find(meu);
   const abrirCopa = jogoCopa && verAoVivo(jogoCopa) && (() => iniciarVivo(copa, jogoCopa, done, opcoes));
   if (liga && verAoVivo(liga)) {
-    iniciarVivo(games, liga, abrirCopa || done, { ...opcoes, proximo: abrirCopa ? COPA : null });
+    iniciarVivo(games, liga, abrirCopa || done, { ...opcoes, proximo: abrirCopa ? nomeCopa() : null });
   } else if (abrirCopa) abrirCopa();
   else done();
 }
@@ -500,7 +500,7 @@ function htmlControles(v) {
 }
 
 const torneioDoVivo = v => v.estadual != null && S.estaduais ? S.estaduais.torneios.find(t => t.uf === v.g.uf) : null;
-const faseCopa = c => `${COPA} · ${c.nome} (${c.volta ? 'volta' : 'ida'})`;
+const faseCopa = c => `${nomeCopa()} · ${c.nome}${pernaTxt(c)}`;
 const competicao = v => { const tor = torneioDoVivo(v); return v.g.copa ? faseCopa(v.g.copa) : tor ? `${tor.nome} · ${nomeData(tor, v.estadual)}` : `${DIVS[divOf(userClub())] || 'Campeonato'} · ${v.g.playoff || 'Rodada ' + (v.rodada + 1)}` };
 const agregadoDoJogo = g => g.copa?.ida || (!g.neutro && g.agregado);
 function textoAgregado(v) {
@@ -552,14 +552,15 @@ function htmlRodadaEstadual(v) {
 }
 function htmlRodada(v) {
   if (v.estadual != null) return htmlRodadaEstadual(v);
-  if (v.g.copa) return `<h2 class="t3">Jogos da ${COPA}</h2>${listaJogos([...v.jogos].sort(meusPrimeiro(userClub().id)), v, userClub().id)}`;
+  if (v.g.copa) return `<h2 class="t3">Jogos da ${nomeCopa()}</h2>${listaJogos([...v.jogos].sort(meusPrimeiro(userClub().id)), v, userClub().id)}`;
   const me = userClub().id, copa = copaNaRodada(v.rodada), comp = copa && v.comp === 'copa' ? 'copa' : 'liga';
-  const comps = copa ? `<div class="chips abas" role="group" aria-label="Competição">${chip('Campeonato', 'avComp|liga', comp === 'liga')}${chip(COPA, 'avComp|copa', comp === 'copa')}</div>` : '';
+  const comps = copa ? `<div class="chips abas" role="group" aria-label="Competição">${chip('Campeonato', 'avComp|liga', comp === 'liga')}${chip(nomeCopa(), 'avComp|copa', comp === 'copa')}</div>` : '';
   if (comp === 'copa') {
     const fase = S.copa.fases[copa.fase];
-    const aJogar = j => `<li class="jogo${j.h === me || j.a === me ? ' meu' : ''}"><span class="jogo-time casa">${esc(clubById(j.h).name)} ${crest(clubById(j.h))}</span><span class="jogo-placar"><span class="muted">x</span></span><span class="jogo-time fora">${crest(clubById(j.a))} ${esc(clubById(j.a).name)}</span></li>`;
-    const lista = v.fim || !fase ? jogosCopa(v.rodada) : `<section class="fase-copa"><div class="card-topo"><h2 class="t3">${COPA} · ${copa.nome} (${copa.volta ? 'volta' : 'ida'})</h2></div>
-      <p class="muted">O resultado da copa aparece quando a rodada termina.</p><ul class="jogos">${[...fase.jogos].sort(meusPrimeiro(me)).map(aJogar).join('')}</ul></section>`;
+    const aJogar = j => { const [c, f] = (copa.unico ? [j.a, j.h] : [j.h, j.a]).map(clubById); // #578: no jogo único, o mandante (a) à esquerda
+      return `<li class="jogo${j.h === me || j.a === me ? ' meu' : ''}"><span class="jogo-time casa">${esc(c.name)} ${crest(c)}</span><span class="jogo-placar"><span class="muted">x</span></span><span class="jogo-time fora">${crest(f)} ${esc(f.name)}</span></li>` };
+    const lista = v.fim || !fase ? jogosCopa(v.rodada) : `<section class="fase-copa"><div class="card-topo"><h2 class="t3">${nomeCopa()} · ${copa.nome}${pernaTxt(copa)}</h2></div>
+      <p class="muted">O resultado da copa aparece quando a rodada termina.</p><ul class="jogos">${fase.jogos.filter(temJogo).sort(meusPrimeiro(me)).map(aJogar).join('')}</ul></section>`;
     return `<h2 class="t3">Outros jogos</h2>${comps}${lista}`;
   }
   const gs = v.jogos.filter(g => divOf(clubById(g.h)) === v.div).sort(meusPrimeiro(me));

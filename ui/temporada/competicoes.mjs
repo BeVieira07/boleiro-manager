@@ -5,7 +5,7 @@
    COMPETICOES: os cartões de cada competição dão o próximo jogo do técnico (proximoCompromisso, no Painel e em Jogos). */
 import { jogosDaDataCont, torneioContDe } from '../../core/continental.mjs';
 import { regraPlayoff } from '../../core/campeonatos.mjs';
-import { COPA } from '../../core/copa.mjs';
+import { nomeCopa } from '../../core/copa.mjs';
 import { DIVS, P, S, clubById, divOf, divisions, jogaNoBrasil, rodadasDaDivisao, rodadasRegulares, tec, userClub } from '../../core/estado.mjs';
 import { jogosDaData, torneioDe } from '../../core/estadual.mjs';
 import { fasePlayoff, jogosDaRodada, resultadoPlayoff } from '../../core/playoffs.mjs';
@@ -43,7 +43,7 @@ const proximos = ds => ds.filter(([, d]) => d.proximo).map(([c, d]) => ({ ...d.p
   .sort((a, b) => a.ordem - b.ordem);
 
 export function proximoCompromisso() {
-  return proximos(cartoes(jogaNoBrasil() ? COMPETICOES : [campeonato]))[0];
+  return proximos(cartoes(jogaNoBrasil() ? COMPETICOES : [campeonato, cartaoCopa]))[0]; // #578: a copa também fora do Brasil
 }
 
 /* ---------- qual competição está aberta ---------- */
@@ -51,7 +51,7 @@ const daTemporada = e => e?.temporada === S.season ? e.torneios : [];
 /** As abas e as competições de cada uma (só as que existem nesta temporada). */
 export function abasCompeticoes() {
   return [
-    { id: 'nacional', nome: 'Nacional', lista: [...divisions().map(d => ({ id: d, nome: DIVS[d], tipo: 'liga' })), ...(S.copa ? [{ id: 'copa', nome: COPA, tipo: 'copa' }] : [])] },
+    { id: 'nacional', nome: 'Nacional', lista: [...divisions().map(d => ({ id: d, nome: DIVS[d], tipo: 'liga' })), ...(S.copa ? [{ id: 'copa', nome: nomeCopa(), tipo: 'copa' }] : [])] },
     ...(jogaNoBrasil() ? [{ id: 'internacional', nome: 'Internacional', vazia: 'Não há copas sul-americanas nesta temporada.',
       lista: daTemporada(S.continentais).map(t => ({ id: t.id, nome: t.nome, tipo: 'continental', tor: t })) },
     { id: 'estadual', nome: 'Estadual', vazia: 'Não há estaduais nesta temporada.',

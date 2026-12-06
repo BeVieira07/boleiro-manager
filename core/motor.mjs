@@ -173,7 +173,7 @@ export function jogarRodada({ adiarCopa = false, assistir = null, cansacoNoJogo 
       if(gf>ga)addFin('Bicho por vitória',-bicho,uc)}
     sortearPropostas(t,uc);
   }
-  const {copa,pendente}=brasil?semSuspensoesPorAmarelos(()=>{
+  const {copa,pendente}=brasil||S.copa?semSuspensoesPorAmarelos(()=>{ // #578: a copa nacional também nos países europeus
     const copa=jogarCopa(S.round,true,cansacoNoJogo);
     const pendente=adiarCopa&&copa.some(g=>ehHumano(g.h)||ehHumano(g.a));
     if(!pendente)concluirCopa();

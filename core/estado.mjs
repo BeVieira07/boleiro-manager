@@ -8,7 +8,7 @@ import { criarCopa } from './copa.mjs';
 import { criarEstaduais } from './estadual.mjs';
 import { SQUAD_MIN, SQUAD_SHAPE, fakePlayer, forcaDoElenco, rate, refStrength, refreshEconomics } from './dados.mjs';
 import { migrarDiretoria } from './diretoria.mjs';
-import { clubesEuropa, dadosParaCarreira, definirBaseEuropa, montarEuropa, nomeLigaEuropa } from './europa.mjs';
+import { clubeEuropeu, clubesEuropa, dadosParaCarreira, definirBaseEuropa, montarEuropa, nomeLigaEuropa } from './europa.mjs';
 import { autoXI } from './motor.mjs';
 import { atribuirPosicoes, converterPosicoesAntigas, numerarElenco } from './posicoes.mjs';
 import { hashStr, money, mulberry32, novaSemente, shuffle } from './utils.mjs';
@@ -36,7 +36,8 @@ export function migrarTecnicos(s){
   const c=s.clubs.find(x=>x.id===s.userClubId);if(c){c.balance=s.balance??0;c.fin=s.fin||[]}
   for(const k of ['userClubId','balance','fin','conf','confBaixa','confFat','meta','demitido','news','offers'])delete s[k];
 }
-export const clubById=id=>S.clubs.find(c=>c.id===id);
+// #578: os clubes de fora de S.clubs que jogam a copa da temporada (League One na FA Cup...) também são achados, para o jogo e as telas
+export const clubById=id=>S.clubs.find(c=>c.id===id)||(S.copa?.convidados?.includes(id)&&clubeEuropeu(id)||undefined);
 export function usarEstado(s){S=s} // único jeito de trocar o jogo atual de fora deste módulo
 // índice de jogadores; as migrações de saves antigos ficam em core/versao.mjs (#46)
 export function reindex(){
@@ -155,7 +156,8 @@ export function criarJogo(quem,data,{pais=BRASIL}={}){
   darPotencial(S.clubs);
   if(europeu)definirBaseEuropa(data);
   reindex();criarBases();
-  if(!europeu){criarCopa();criarEstaduais();criarContinentais(vagasBrasileiras())} // #133: na 1ª temporada, os mais fortes da Série A
+  criarCopa(); // #578: também nos países europeus
+  if(!europeu){criarEstaduais();criarContinentais(vagasBrasileiras())} // #133: na 1ª temporada, os mais fortes da Série A
   for(const t of tecnicos()){const uc=clubDo(t);abrirPassagem(t);uc.lineup=autoXI(uc);addNews(`${lista.length>1?t.nome+', você':'Você'} assumiu o comando do ${uc.name}! Caixa inicial: ${money(uc.balance)}.`,uc.id)}
   fixarFolhas();
   migrarDiretoria(S);

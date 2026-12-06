@@ -1,4 +1,4 @@
-import { COPA } from '../../core/copa.mjs';
+import { nomeCopa } from '../../core/copa.mjs';
 import { esc } from '../../core/utils.mjs';
 import { S, tec, tecnicos, usarTecnico, userClub } from '../../core/estado.mjs';
 import { concluirRodadaCopa, confirmarRodada, jogarRodada } from '../../core/motor.mjs';
@@ -33,7 +33,7 @@ export function playRound(aoVivo=true){
   if(!aoVivo)return;
   const temCopa=!!S.copa?.pendente, seguir=temCopa?retomarCopa:mostrarResultados;
   if(mine&&(solo?mine.expulsaoAoVivo===userClub().id:verAoVivo(mine)))iniciarVivo(games,mine,seguir,{
-    estadual:r.estadual?.dia,proximo:temCopa?COPA:null,aoTerminar:mine.playoff?()=>{if(mine.penInterativa)save()}:null
+    estadual:r.estadual?.dia,proximo:temCopa?nomeCopa():null,aoTerminar:mine.playoff?()=>{if(mine.penInterativa)save()}:null
   });
   else seguir();
 }

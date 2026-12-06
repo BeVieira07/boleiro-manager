@@ -96,7 +96,7 @@ export function iniciarTemporada(){
   for(const c of S.clubs)c.strength=forcaDoElenco(c); // #374: meta, bilheteria e Copa pela força do elenco de agora, não a do jogo novo
   virarEstrangeiros(); // #417: antes da volta dos empréstimos, para cada jogador envelhecer uma vez
   S.season++;S.round=0;S.fixtures=makeAllFixtures(S.clubs,S.pais);
-  reindex();if(brasil){criarCopa();criarEstaduais();criarContinentais(vagas)}
+  reindex();criarCopa();if(brasil){criarEstaduais();criarContinentais(vagas)} // #578: a copa também nos países europeus
   processLoans(); // #142: empréstimo de 1 ano feito na rodada 0 volta agora
   for(const c of todosEstrangeiros())c.strength=forcaDoElenco(c); // #417: com quem voltou de empréstimo
   fixarFolhas(); // #456: receita da temporada pela folha de agora

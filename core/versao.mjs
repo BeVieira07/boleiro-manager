@@ -8,7 +8,7 @@ import { garantirBase, migrarBase } from './base.mjs';
 import { BRASIL } from './campeonatos.mjs';
 import { adicionarTitulo, abrirPassagem, fecharPassagem, garantirCarreira, gerarPropostas } from './carreira.mjs';
 import { migrarContratos } from './contratos.mjs';
-import { COPA } from './copa.mjs';
+import { nomeCopa } from './copa.mjs';
 import { emprestavel } from './emprestimos.mjs';
 import { limparSuspensao } from './escalacao.mjs';
 import { valueOf } from './dados.mjs';
@@ -46,7 +46,7 @@ export function migrarCarreira(t) {
   const incluir = (comp, nome, campeao) => {
     if (campeao === c.id) adicionarTitulo(t, { s: S.season, comp, nome, clube: c.id });
   };
-  if (S.copa?.temporada === S.season) incluir('copa', COPA, S.copa.campeao);
+  if (S.copa?.temporada === S.season) incluir('copa', nomeCopa(), S.copa.campeao);
   if (S.estaduais?.temporada === S.season) for (const tor of S.estaduais.torneios) incluir('estadual', tor.nome, tor.campeao);
   if (S.continentais?.temporada === S.season) for (const tor of S.continentais.torneios) incluir(tor.id, tor.nome, tor.campeao);
 }
