@@ -5,7 +5,7 @@ import { carregarJogo, clubeDaSerie } from './jogo.mjs';
 test('celular usa dados do clube e preserva leitura e resposta no save', () => {
   const j = carregarJogo({ boot:true });
   j.run(`newGame('${clubeDaSerie(j)}')`);
-  assert.match(j.html(), /data-acao="abrirCelular"/);
+  assert.match(j.run('lateral()'), /data-acao="abrirCelular"/);
   const id = j.run(`(() => {
     S.round = 5;
     const jogadores = userClub().players;
@@ -23,4 +23,27 @@ test('celular usa dados do clube e preserva leitura e resposta no save', () => {
   assert.match(dados.conversas['reserva-'+id].resposta, /banco/);
   j.acao('responderCelular|reserva-'+id+'|0');
   assert.deepEqual(j.run('tec().celular'), dados);
+});
+
+test('#571: botão no menu, contratos numa mensagem só e remetente com foto, escudo ou ícone', () => {
+  const j = carregarJogo({ boot:true });
+  j.run(`newGame('${clubeDaSerie(j)}')`);
+  assert.doesNotMatch(j.html(), /abrirCelular/, 'o botão saiu de cima do conteúdo');
+  const ids = j.run(`(() => {
+    for (const p of userClub().players) p.contrato = 3;
+    const ps = userClub().players.slice(0, 3);
+    for (const p of ps) p.contrato = 1;
+    return ps.map(p => p.id);
+  })()`);
+  const msgs = j.run('mensagensCelular()'), contratos = msgs.filter(m => m.de === 'Departamento de futebol');
+  assert.equal(contratos.length, 1);
+  assert.deepEqual(contratos[0].contratos, ids);
+  assert.match(contratos[0].assunto, /^3 contratos acabam/);
+  assert.ok(msgs.every(m => m.pid || m.clube || m.ic), 'toda mensagem diz de quem é a foto');
+  const n = msgs.length;
+  assert.match(j.run('lateral()'), new RegExp(`aria-label="Celular, ${n} mensage`));
+  j.acao('abrirCelular|contratos');
+  assert.match(j.run('lateral()'), new RegExp(n === 2 ? 'aria-label="Celular, 1 mensagem nova"' : `aria-label="Celular, ${n - 1} mensagens`));
+  j.run('S.round = 0; ui.view = "aovivo"');
+  assert.doesNotMatch(j.run('lateral()'), /abrir-celular/, 'some no jogo ao vivo');
 });

@@ -1,15 +1,37 @@
-﻿.celular-abrir{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:12;box-shadow:0 3px 16px #0005}
-@media(max-width:760px){.celular-abrir{bottom:calc(76px + env(safe-area-inset-bottom))}.em-jogo #app{padding-bottom:145px}}
+﻿/* #566: celular do treinador. #571: botão no menu (ícone no topo, item na barra lateral do computador), tela cheia no celular e conversa sem corte. */
+.celular-abrir{position:relative;flex:none}
+.celular-rotulo{display:none}
+.celular-abrir .nav-contagem{position:absolute;top:-7px;right:-7px;min-width:19px;text-align:center;background:var(--acento);color:var(--acento-texto)}
+.celular-abrir .nav-contagem:empty{display:none}
+@media(min-width:1280px){
+  body.em-jogo .celular-abrir{position:static;justify-content:flex-start;gap:12px;min-height:38px;padding:6px 12px;border:0;font:600 15px/1.2 var(--f-texto);letter-spacing:0;text-transform:none}
+  body.em-jogo .celular-abrir:hover{background:var(--painel);color:var(--texto);filter:none}
+  body.em-jogo .celular-abrir .celular-rotulo{display:inline}
+  body.em-jogo .celular-abrir .nav-contagem{position:static;margin-left:auto}
+}
 #modal:has(.celular-tela){align-items:center;justify-content:center;backdrop-filter:blur(3px)}
 #mbox:has(.celular-tela){margin:0;padding:0;width:min(330px,94vw);max-height:none;border:6px solid #101512;border-radius:32px;background:#142019;color:#f1f5f2;box-shadow:0 0 0 1px #637068,0 15px 55px #0008;overflow:hidden}
 .celular-tela{display:flex;flex-direction:column;height:min(560px,85dvh)}
 .celular-status,.celular-tela header{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#203027;padding:8px 15px}
 .celular-status{font-size:11px}.celular-status i,.celular-gesto{width:58px;height:12px;background:#0c100d;border-radius:10px}
 .celular-tela header{padding:12px 8px;border-bottom:1px solid #37493c}
-.celular-tela header div{flex:1}.celular-tela header small{font-size:10px;letter-spacing:.09em;color:#a2e7ba}
-.celular-tela header h2{font-size:19px;margin:0}.celular-corpo{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.celular-tela header div{flex:1;min-width:0}.celular-tela header small{font-size:10px;letter-spacing:.09em;color:#a2e7ba}
+.celular-tela header h2{font-size:19px;margin:0;overflow-wrap:anywhere}.celular-corpo{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .celular-linha{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:12px;border:0;border-bottom:1px solid #2c3b31;background:transparent;color:inherit;font:inherit;cursor:pointer}
-.celular-linha:hover{background:#263b2c}.celular-avatar{display:grid;place-items:center;background:#294532;color:#bcebc8;width:35px;height:35px;border-radius:50%;flex:none}
+.celular-linha:hover{background:#263b2c}
+.celular-avatar{display:grid;place-items:center;overflow:hidden;background:#294532;color:#bcebc8;width:35px;height:35px;border-radius:50%;flex:none}
+.celular-avatar .crest{width:25px;height:25px}.celular-avatar .foto-jog{width:100%;height:100%;border:0}
 .celular-linha small,.celular-chat small{display:block;color:#b7c7bc}.celular-linha i{margin-left:auto;font-size:11px;color:#9ceab5}
-.celular-chat{display:grid;gap:10px;padding:14px}.celular-chat p{margin:0;padding:12px;border-radius:4px 13px 13px;background:#26382d}.celular-chat .celular-enviada{background:#30553d;margin-left:15px}
+.celular-chat{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}
+.celular-chat p{margin:0;padding:12px;border-radius:4px 13px 13px;background:#26382d}.celular-chat .celular-enviada{background:#30553d;margin-left:15px}
+.celular-chat .btn{white-space:normal}
+.celular-chat .celular-resposta{justify-content:flex-start;text-align:left;font:600 15px/1.3 var(--f-texto);letter-spacing:0;text-transform:none}
+.celular-jogadores{border-radius:13px;overflow:hidden;background:#1b2a21}.celular-jogadores .celular-linha:last-child{border-bottom:0}
 .celular-gesto{height:4px;width:86px;margin:9px auto;background:#bfc8c2}
+/* no celular de verdade, sem a moldura: a tela inteira */
+@media(max-width:799px){
+  #modal:has(.celular-tela){padding:0;backdrop-filter:none}
+  #mbox:has(.celular-tela){width:100%;max-width:none;height:100%;border:0;border-radius:0;box-shadow:none}
+  .celular-tela{height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .celular-status,.celular-gesto{display:none}
+}
