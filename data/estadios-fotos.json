@@ -1,0 +1,6623 @@
+{
+ "c118": {
+  "clube": "Q198032",
+  "estadio": "Q6499360",
+  "nomes": [
+   "Arena Fonte Nova",
+   "arena Fonte Nova",
+   "Itaipava Arena Fonte Nova",
+   "Fonte Nova",
+   "Complexo Esportivo Cultural Octávio Mangabeira",
+   "Casa de Apostas Arena Fonte Nova"
+  ],
+  "cidade": "Salvador",
+  "cap": 47915,
+  "foto": {
+   "arquivo": "9/98/Salvador_aerea_arenafontenova.jpg",
+   "ano": 2014,
+   "autor": "ME/ Portal da Copa/",
+   "licenca": "CC BY 3.0 br"
+  }
+ },
+ "c119": {
+  "clube": "Q80845",
+  "estadio": "Q1050224",
+  "nomes": [
+   "Estádio Beira-Rio",
+   "stade José-Pinheiro-Borba",
+   "Estadio Beira-Rio",
+   "Stadio Beira-Rio",
+   "Estádio José Pinheiro Borda",
+   "Beira-Rio",
+   "Stade José Pinheiro Borba",
+   "stade Beira-Rio",
+   "Gigante da Beira Rio",
+   "Estadio José Pinheiro Borda",
+   "Estadio Beira Rio",
+   "Estadio Jose Pinheiro Borda",
+   "Stadio Beira Rio",
+   "Stadio Gigante da Beira-Rio",
+   "Stadio José Pinheiro Borda",
+   "José Pinheiro Borda Stadium",
+   "Beira-Rio Stadium",
+   "Giant Stadium of Beira-Rio"
+  ],
+  "cidade": "Praia de Belas",
+  "cap": 49055,
+  "foto": {
+   "arquivo": "3/38/IBPA_22591_-_A_Empresa_P%C3%BAblica_de_Transporte_e_Circula%C3%A7%C3%A3o_%28EPTC%29_preparou_-_2019-02-01_-_Luciano_Lanes-Arquivo_PMPA.jpg",
+   "ano": 2018,
+   "autor": "Luciano Lanes/Arquivo PMPA",
+   "licenca": "Attribution"
+  }
+ },
+ "c120": {
+  "clube": "Q80958",
+  "estadio": "Q17489",
+  "nomes": [
+   "Estádio Nilton Santos",
+   "Estadio João Havelange",
+   "stade olympique Nilton-Santos",
+   "stadio olimpico Nilton Santos",
+   "Engenhão",
+   "Estadio Nilton Santos",
+   "stade olympique João-Havelange",
+   "stade olympique",
+   "Estádio Olímpico João Havelange"
+  ],
+  "cidade": "Rio de Janeiro",
+  "cap": 46931,
+  "foto": {
+   "arquivo": "9/96/Nilton_Santos%2C_Est%C3%A1dio_Nilton_Santos.jpg",
+   "ano": 2023,
+   "autor": "Andrea Hernández",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c121": {
+  "clube": "Q80964",
+  "estadio": "Q4788902",
+  "nomes": [
+   "Nubank Parque",
+   "Allianz Parque",
+   "Estadio Allianz Parque",
+   "Arena Palestra Itália",
+   "Arena Palmeiras"
+  ],
+  "cidade": "Barra Funda",
+  "cap": 43713,
+  "foto": {
+   "arquivo": "8/86/NuBank_Parque_%2855293434390%29_%28cropped%29.jpg",
+   "ano": 2026,
+   "autor": "Mílton Jung",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "c124": {
+  "clube": "Q80987",
+  "estadio": "Q155174",
+  "nomes": [
+   "Estádio Jornalista Mário Filho",
+   "Maracanã Stadium",
+   "stade Maracanã",
+   "Estadio de Maracaná",
+   "stadio Maracanã",
+   "Maracana",
+   "Estadio Maracanã",
+   "Stade Maracanã",
+   "Stade Maracana",
+   "Estadio Maracana",
+   "Estádio do Maracanã",
+   "Maracanã",
+   "Estádio Maracaná",
+   "Maracaná",
+   "Estadio Jornalista Mario Filho",
+   "Estadio Jornalista Mário Filho",
+   "Maracana Stadium",
+   "Stadio Maracanà",
+   "Stadio Mário Filho",
+   "Maracanà",
+   "O Dromo",
+   "Estádio Mário Filho",
+   "Maralrkeueoecana Stadium"
+  ],
+  "cidade": "Maracanã",
+  "cap": 78838,
+  "foto": {
+   "arquivo": "a/a4/Maracana_2022.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "c126": {
+  "clube": "Q38568",
+  "estadio": "Q821761",
+  "nomes": [
+   "Estádio do Morumbi",
+   "stade Cícero-Pompeu-de-Toledo",
+   "Estadio Morumbi",
+   "stadio Morumbi",
+   "Morumbi",
+   "Morumbis",
+   "Estádio Morumbis",
+   "Estádio Cícero Pompeu de Toledo",
+   "Estadio do Morumbi",
+   "Stade de Morumbi",
+   "Stade Cícero Pompeu de Toledo",
+   "Estadio de Morumbí",
+   "Estadio Cícero Pompeu de Toledo",
+   "Estadio Morumbí",
+   "Estadio del Morumbi",
+   "Estádio Cicero Pompeu de Toledo",
+   "Estadio del Morumbí",
+   "Estadio de Morumbi",
+   "Estadio Cicero Pompeu de Toledo",
+   "Morumbi Stadium",
+   "Stadio do Morumbi",
+   "Estádio MorumBIS"
+  ],
+  "cidade": "Morumbi",
+  "cap": 120000,
+  "foto": {
+   "arquivo": "7/77/Est%C3%A1dio_do_Morumbi.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "c127": {
+  "clube": "Q17479",
+  "estadio": "Q155174",
+  "nomes": [
+   "Estádio Jornalista Mário Filho",
+   "Maracanã Stadium",
+   "stade Maracanã",
+   "Estadio de Maracaná",
+   "stadio Maracanã",
+   "Maracana",
+   "Estadio Maracanã",
+   "Stade Maracanã",
+   "Stade Maracana",
+   "Estadio Maracana",
+   "Estádio do Maracanã",
+   "Maracanã",
+   "Estádio Maracaná",
+   "Maracaná",
+   "Estadio Jornalista Mario Filho",
+   "Estadio Jornalista Mário Filho",
+   "Maracana Stadium",
+   "Stadio Maracanà",
+   "Stadio Mário Filho",
+   "Maracanà",
+   "O Dromo",
+   "Estádio Mário Filho",
+   "Maralrkeueoecana Stadium"
+  ],
+  "cidade": "Maracanã",
+  "cap": 78838,
+  "foto": {
+   "arquivo": "a/a4/Maracana_2022.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "c130": {
+  "clube": "Q221695",
+  "estadio": "Q655753",
+  "nomes": [
+   "Arena do Grêmio",
+   "Arena Grêmio",
+   "Arena do Gremio",
+   "Arena of Gremio",
+   "Arena of Grêmio"
+  ],
+  "cidade": "Porto Alegre",
+  "cap": 60540,
+  "foto": {
+   "arquivo": "a/ac/Arena_do_Gr%C3%AAmio_2014.jpg",
+   "ano": 2014,
+   "autor": "Contato: clickdearaujo@gmail.com",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c131": {
+  "clube": "Q35933",
+  "estadio": "Q1362236",
+  "nomes": [
+   "Neo Química Arena",
+   "Arena Corinthians",
+   "stadio Corinthians",
+   "Arena Itaquera",
+   "Itaquerão",
+   "Nouveau stade des Corinthians",
+   "Nouveau stade du Corinthians",
+   "Nuevo Estadio del Corinthians"
+  ],
+  "cidade": "Itaquera",
+  "cap": 47252,
+  "foto": {
+   "arquivo": "c/c6/ARENA_CORINTHIANS.jpg",
+   "ano": 2014,
+   "autor": "Alexandre Breveglieri",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c133": {
+  "clube": "Q5014111",
+  "estadio": "Q721419",
+  "nomes": [
+   "Estádio Vasco da Gama",
+   "Estádio São Januário",
+   "stade São Januário",
+   "Estadio São Januário",
+   "estádio São Januário",
+   "Stade Sao Januario",
+   "Estadio São Januario",
+   "Estadio Sao Januário",
+   "Estadio Sao Januario"
+  ],
+  "cidade": "Rio de Janeiro",
+  "cap": 25000,
+  "foto": {
+   "arquivo": "b/b2/Est%C3%A1dio_de_S%C3%A3o_Janu%C3%A1rio_by_Diego_Baravelli.jpg",
+   "ano": 2016,
+   "autor": "Diego Baravelli",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c134": {
+  "clube": "Q506832",
+  "estadio": "Q606803",
+  "nomes": [
+   "Estádio Mário Celso Petraglia",
+   "Arena da Baixada",
+   "Estadio Joaquim Américo Guimarães",
+   "stade Joaquim-Américo-Guimarães",
+   "stadio Joaquim Américo Guimarães",
+   "Estádio Joaquim Américo Guimarães"
+  ],
+  "cidade": "Curitiba",
+  "cap": 42372,
+  "foto": {
+   "arquivo": "b/b6/Arena-fifa-wc-2014_%289%29.jpg",
+   "ano": 2016,
+   "autor": "Luiz Carlos Volpato",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c135": {
+  "clube": "Q188277",
+  "estadio": "Q910370",
+  "nomes": [
+   "Estádio Governador Magalhães Pinto",
+   "Mineirão",
+   "Estadio Mineirão",
+   "Estádio Magalhães Pinto",
+   "Estádio do Mineirão",
+   "Estádio Mineirão",
+   "Stade Mineirão",
+   "Mineirao",
+   "Estadio Magalhães Pinto",
+   "Estadio Governador Magalhaes Pinto",
+   "Estádio Mineirao",
+   "Estadio Mineirao",
+   "Estadio Magalhaes Pinto",
+   "Estadio Governador Magalhães Pinto",
+   "Stadio Mineirão",
+   "Governor Magalhães Pinto Stadium"
+  ],
+  "cidade": "Belo Horizonte",
+  "cap": 66658,
+  "foto": {
+   "arquivo": "3/3e/Mineir%C3%A3o_%28Top_View%29.jpg",
+   "ano": 2013,
+   "autor": "Governo Federal Brasileiro",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c136": {
+  "clube": "Q274465",
+  "estadio": "Q176157",
+  "nomes": [
+   "Estádio Manoel Barradas",
+   "Barradão",
+   "Estadio Manoel Barradas",
+   "stade Manoel-Barradas",
+   "estádio Manoel Barradas",
+   "Estádio do Barradão",
+   "Estádio Barradão",
+   "La Mamonera"
+  ],
+  "cidade": "Salvador",
+  "cap": 35632,
+  "foto": {
+   "arquivo": "e/e0/Est%C3%A1dio_Barrad%C3%A3o_-_Esporte_Clube_Vit%C3%B3ria_8.jpg",
+   "ano": 2017,
+   "autor": "Jaorge",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c794": {
+  "clube": "Q541744",
+  "estadio": "Q5402133",
+  "nomes": [
+   "Estádio Nabi Abi Chedid",
+   "Estadio Nabi Abi Chedid",
+   "Stade Nabi Abi Chedid",
+   "Estádio marcelo stéfani",
+   "Marcelo Stéfani",
+   "Estádio Marcelo Stéfani",
+   "Estádio Marcelo Stefani"
+  ],
+  "cidade": "Bragança Paulista",
+  "cap": 21209,
+  "foto": {
+   "arquivo": "e/eb/Est%C3%A1dio_Nabi.jpg",
+   "ano": 2020,
+   "autor": "FANÁTICO POR FUTEBOL TV",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "c1062": {
+  "clube": "Q270995",
+  "estadio": "Q97177489",
+  "nomes": [
+   "Arena MRV",
+   "arena do Galo",
+   "estádio do Galo"
+  ],
+  "cidade": "Belo Horizonte",
+  "cap": null,
+  "foto": {
+   "arquivo": "7/7e/Atl%C3%A9tico_Mineiro_v_Bahia%2C_Arena_MRV%2C_Belo_Horizonte%2C_2024.jpg",
+   "ano": 2024,
+   "autor": "Felipebini",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c132": {
+  "clube": "Q2536715",
+  "estadio": "Q14928349",
+  "nomes": [
+   "Arena Condá",
+   "arena Condá",
+   "Arena Conda"
+  ],
+  "cidade": "Chapecó",
+  "cap": 22600,
+  "foto": {
+   "arquivo": "e/ed/Arena_Cond%C3%A1%2C_estadio_da_Chapecoense.jpg",
+   "ano": 2017,
+   "autor": "Faxinalense",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c147": {
+  "clube": "Q478317",
+  "estadio": "Q1327235",
+  "nomes": [
+   "Estádio Major Antônio Couto Pereira",
+   "Estádio Couto Pereira",
+   "Estadio Couto Pereira",
+   "stade Major-Antônio-Couto-Pereira",
+   "stadio Major Antônio Couto Pereira"
+  ],
+  "cidade": "Curitiba",
+  "cap": 34872,
+  "foto": {
+   "arquivo": "c/c8/Est%C3%A1dio_Major_Ant%C3%B4nio_Couto_Pereira.jpg",
+   "ano": 2022,
+   "autor": "Unknown author Unknown author",
+   "licenca": "CC0"
+  }
+ },
+ "c1198": {
+  "clube": "Q2552872",
+  "estadio": "Q1370732",
+  "nomes": [
+   "stade olympique du Pará",
+   "Estádio Estadual Jornalista Edgar Augusto Proença",
+   "estádio Olímpico do Pará",
+   "Mangueirão",
+   "Estádio Olímpico do Pará",
+   "Estádio olímpico do pará",
+   "Estádio Mangueirão",
+   "Stadio Olímpico do Pará"
+  ],
+  "foto": {
+   "arquivo": "6/6e/Mangueir%C3%A3o_em_2023.jpg",
+   "ano": 2023,
+   "autor": "Roni Moreira",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c7848": {
+  "clube": "Q2622870",
+  "estadio": "Q10277233",
+  "nomes": [
+   "Estádio Municipal José Maria de Campos Maia",
+   "Estadio Municipal José Maria de Campos Maia",
+   "stade José Maria de Campos Maia",
+   "Estádio municipal josé maria de campos maia"
+  ],
+  "cidade": "São Paulo",
+  "cap": null,
+  "foto": {
+   "arquivo": "7/7a/Patinhas_esteve_aqui_-_Estadio_Mirassol_2_-_panoramio.jpg",
+   "ano": 2009,
+   "autor": "Renato Patinhas",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "c128": {
+  "clube": "Q80955",
+  "estadio": "Q741755",
+  "nomes": [
+   "Estádio Urbano Caldeira",
+   "estádio Vila Belmiro",
+   "Estadio Urbano Caldeira",
+   "stade Urbano-Caldeira",
+   "Estádio da Vila Belmiro",
+   "Vila Belmiro"
+  ],
+  "cidade": "Vila Belmiro",
+  "cap": 16068,
+  "foto": {
+   "arquivo": "4/47/Vila_Belmiro_pre-match_Santos_vs_Gr%C3%AAmio_2021.jpg",
+   "ano": 2021,
+   "autor": "BrazilianDude70",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c125": {
+  "clube": "Q338285",
+  "estadio": "Q909851",
+  "nomes": [
+   "Estádio Raimundo Sampaio",
+   "Estádio Independência",
+   "Estadio Independencia",
+   "stade de l'Indépendance",
+   "stadio Raimundo Sampaio",
+   "Independência"
+  ],
+  "cidade": "Belo Horizonte",
+  "cap": 23018,
+  "foto": {
+   "arquivo": "a/ac/Arena_Independ%C3%AAncia_-_Atl%C3%A9tico_x_Fluminense.jpg",
+   "ano": 2012,
+   "autor": "Higor Douglas",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c13975": {
+  "clube": "Q9636189",
+  "estadio": "Q11697182",
+  "nomes": [
+   "Estádio Joaquim Portugal",
+   "Joaquim Portugal Stadium",
+   "Estadio Joaquim Portugal"
+  ],
+  "cidade": "São João del-Rei",
+  "cap": null,
+  "foto": {
+   "arquivo": "5/54/Est%C3%A1dio_Joaquim_Portugal.jpg",
+   "ano": 2024,
+   "autor": "GustavoDetomi1",
+   "licenca": "CC0"
+  }
+ },
+ "c144": {
+  "clube": "Q198034",
+  "estadio": "Q924172",
+  "nomes": [
+   "Estádio Serra Dourada",
+   "Estadio Serra Dourada",
+   "stade Serra-Dourada",
+   "estádio Serra Dourada",
+   "Serra Dourada Stadium"
+  ],
+  "cidade": "Goiânia",
+  "cap": 54084,
+  "foto": {
+   "arquivo": "5/5f/Serra_Dourada_Lotado.jpg",
+   "ano": 2019,
+   "autor": "Muriloreisb",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c145": {
+  "clube": "Q374069",
+  "estadio": "Q1370775",
+  "nomes": [
+   "Ressacada",
+   "Estádio da Ressacada",
+   "stade Ressacada",
+   "Estadio de la Ressacada",
+   "Stade Aderbal Ramos da Silva",
+   "Estádio Aderbal Ramos da Silva",
+   "Estádio da ressacada",
+   "Aderbal Ramos da Silva (Ressacada)",
+   "Estadio Aderbal Ramos da Silva",
+   "Estadio de la ressacada",
+   "Ressacada Stadium"
+  ],
+  "cidade": "Florianópolis",
+  "cap": 17800,
+  "foto": {
+   "arquivo": "0/08/Ressacada_5.jpg",
+   "ano": 2017,
+   "autor": "Mdsantos85",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2618": {
+  "clube": "Q2332493",
+  "estadio": "Q5402167",
+  "nomes": [
+   "Estádio Santa Cruz",
+   "Estádio santa cruz",
+   "Estadio Santa Cruz"
+  ],
+  "cidade": "Ribeirão Preto",
+  "cap": 31527,
+  "foto": {
+   "arquivo": "c/cd/27529_thumbzoom.jpg",
+   "ano": 2017,
+   "autor": "(Botafogo F.C.)",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c129": {
+  "clube": "Q1052219",
+  "estadio": "Q958185",
+  "nomes": [
+   "stade Governador-Plácido-Castelo",
+   "Castelão",
+   "Estadio Aderaldo Plácido Castelo",
+   "Estádio Governador Plácido Castelo",
+   "stadio Castelão",
+   "Estádio Plácido Aderaldo Castelo",
+   "Gigante da Boa Vista",
+   "Estadio Placido Aderaldo Castelo",
+   "Estadio Aderaldo Placido Castelo"
+  ],
+  "foto": {
+   "arquivo": "a/ac/Fortaleza_Arena_on_March_2014..jpg",
+   "ano": 2014,
+   "autor": "Brazilian Government",
+   "licenca": "CC BY 3.0 br"
+  }
+ },
+ "c146": {
+  "clube": "Q1024264",
+  "estadio": "Q5402169",
+  "nomes": [
+   "Estádio Rei Pelé",
+   "Estadio Rei Pelé",
+   "estádio Rei Pelé",
+   "Estádio rei pelé",
+   "Estadio Rey Pelé",
+   "Estadio Trapichão",
+   "Estádio Trapichão",
+   "Estadio Trapichao",
+   "Estadio Rei Pele",
+   "Estadio Rey Pele"
+  ],
+  "cidade": "Alagoas",
+  "cap": 20551,
+  "foto": {
+   "arquivo": "8/84/Rei_Pel%C3%A9.jpg",
+   "ano": 2006,
+   "autor": "José Oliveira",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c140": {
+  "clube": "Q598834",
+  "estadio": "Q219506",
+  "nomes": [
+   "Estádio Heriberto Hülse",
+   "Estadio Heriberto Hülse"
+  ],
+  "cidade": "Criciúma",
+  "cap": 19300,
+  "foto": {
+   "arquivo": "a/a6/Est%C3%A1dio_Heriberto_H%C3%BClse.jpg",
+   "ano": 2023,
+   "autor": "Vinícius Barbosa Vieira",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c1193": {
+  "clube": "Q2945011",
+  "estadio": "Q641448",
+  "nomes": [
+   "Arena Pantanal",
+   "Arena Pantaloneta",
+   "arena Pantanal"
+  ],
+  "cidade": "Cuiabá",
+  "cap": 42968,
+  "foto": {
+   "arquivo": "1/1c/Arena_Pantanal.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "c154": {
+  "clube": "Q188841",
+  "estadio": "Q958185",
+  "nomes": [
+   "Estádio Governador Plácido Castelo",
+   "Castelão",
+   "stade Governador-Plácido-Castelo",
+   "Estadio Aderaldo Plácido Castelo",
+   "stadio Castelão",
+   "Estádio Plácido Aderaldo Castelo",
+   "Gigante da Boa Vista",
+   "Estadio Placido Aderaldo Castelo",
+   "Estadio Aderaldo Placido Castelo"
+  ],
+  "cidade": "Fortaleza",
+  "cap": 57876,
+  "foto": {
+   "arquivo": "a/ac/Fortaleza_Arena_on_March_2014..jpg",
+   "ano": 2014,
+   "autor": "Brazilian Government",
+   "licenca": "CC BY 3.0 br"
+  }
+ },
+ "c151": {
+  "clube": "Q816779",
+  "estadio": "Q4347027",
+  "nomes": [
+   "Estádio Hailé Pinheiro",
+   "Estádio da Serrinha",
+   "Estadio Hailé Pinheiro",
+   "stade Hailé-Pinheiro",
+   "Estadio da Serrinha"
+  ],
+  "foto": {
+   "arquivo": "b/b3/Est%C3%A1dio_Hail%C3%A9_Pinheiro.jpg",
+   "ano": 2023,
+   "autor": "Boaventuravinicius",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c152": {
+  "clube": "Q910453",
+  "estadio": "Q3311998",
+  "nomes": [
+   "Estádio Alfredo Jaconi",
+   "Estadio Alfredo Jaconi",
+   "Stade Alfredo Jaconi",
+   "Stadio Alfredo Jaconi"
+  ],
+  "cidade": "Caxias do Sul",
+  "cap": 30519,
+  "foto": {
+   "arquivo": "8/82/EstadioAlfredoJaconi22.jpg",
+   "ano": 2010,
+   "autor": "Tetraktys",
+   "licenca": "Public domain"
+  }
+ },
+ "c148": {
+  "clube": "Q1633430",
+  "estadio": "Q143064",
+  "nomes": [
+   "Estádio do Café",
+   "Estadio Jacy Scaff",
+   "Estadio do Cafe"
+  ],
+  "cidade": "Londrina",
+  "cap": 36000,
+  "foto": {
+   "arquivo": "8/81/Est%C3%A1dio_Municipal_Jacy_Scaff_-_Est%C3%A1dio_do_Caf%C3%A9.jpg",
+   "ano": 2014,
+   "autor": "Luxxem",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c755": {
+  "clube": "Q73971",
+  "estadio": "Q640421",
+  "nomes": [
+   "Estádio Eládio de Barros Carvalho",
+   "Estádio dos Aflitos",
+   "Estadio Eládio de Barros Carvalho",
+   "stade Eládio-de-Barros-Carvalho",
+   "Estadio Eladio de Barros Carvalho",
+   "Estadio dos Aflitos"
+  ],
+  "cidade": "Recife",
+  "cap": 19800,
+  "foto": {
+   "arquivo": "5/5f/N%C3%A1utico_0X2_Sport_Pernambucano_BetNacional_2024_Final_%2853622356829%29.jpg",
+   "ano": 2024,
+   "autor": "Federação Pernambucana de Futebol from Brasil",
+   "licenca": "Public domain"
+  }
+ },
+ "c7834": {
+  "clube": "Q10292312",
+  "estadio": "Q10277026",
+  "nomes": [
+   "Estádio Jorge Ismael de Biasi",
+   "Estadio Jorge Ismael de Biasi",
+   "Estádio Jorge Ismael de Biase"
+  ],
+  "cidade": "São Paulo",
+  "cap": null,
+  "foto": {
+   "arquivo": "e/e5/Est%C3%A1dio_Doutor_Jorge_Ismael_de_Biasi_2025_Novorizontino_x_Santos_5.jpg",
+   "ano": 2025,
+   "autor": "JoãoDaCunhaNeto",
+   "licenca": "CC0"
+  }
+ },
+ "c1223": {
+  "clube": "Q2580083",
+  "estadio": "Q9255258",
+  "nomes": [
+   "Estádio Germano Krüger",
+   "Estadio Germano Krüger",
+   "stade Germano-Krüger",
+   "Estádio germano kruger",
+   "Estádio Germano Kruger"
+  ],
+  "cidade": "Ponta Grossa",
+  "cap": 13000,
+  "foto": {
+   "arquivo": "2/22/Germano_Kr%C3%BCger_3.jpg",
+   "ano": 2019,
+   "autor": "Lelemr04",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c139": {
+  "clube": "Q219120",
+  "estadio": "Q691270",
+  "nomes": [
+   "Estádio Moisés Lucarelli",
+   "Estadio Moisés Lucarelli",
+   "Stadio Moisés Lucarelli",
+   "Estadio Moises Lucarelli"
+  ],
+  "cidade": "Campinas",
+  "cap": 19728,
+  "foto": {
+   "arquivo": "0/0f/Vista_geral_do_est%C3%A1dio.jpg",
+   "ano": 2009,
+   "autor": "Paulo Humberto",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c7865": {
+  "clube": "Q557103",
+  "estadio": "Q10277414",
+  "nomes": [
+   "Estádio Primeiro de Maio (São Bernardo do Campo)",
+   "Estádio Primeiro de Maio",
+   "Estadio Primeiro de Maio (São Bernardo do Campo)",
+   "Estádio Municipal Primeiro de Maio",
+   "Estádio 1.º de Maio (São Bernardo)",
+   "Estádio Primeiro de Maio (São Bernardo)",
+   "Estádio 1.º de Maio (São Bernardo do Campo)"
+  ],
+  "cidade": "São Paulo",
+  "cap": null,
+  "foto": {
+   "arquivo": "a/a5/Est%C3%A1dio_Primeiro_de_Maio_%2816_de_abril_de_2022%29.jpg",
+   "ano": 2022,
+   "autor": "Antônio Lucarelli",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c123": {
+  "clube": "Q219098",
+  "estadio": "Q1370676",
+  "nomes": [
+   "Estádio Adelmar da Costa Carvalho",
+   "Estádio Ilha do Retiro",
+   "stade Adelmar-da-Costa-Carvalho",
+   "stadio Adelmar da Costa Carvalho",
+   "Estadio Ilha do Retiro",
+   "Ilha do Retiro",
+   "Stade Adelmar da Costa Carvalho",
+   "Estádio adelmar da costa carvalho",
+   "Estádio ilha do retiro",
+   "Caldeirão da Ilha",
+   "Ilha Mais Famosa do Brasil",
+   "Estadio Adelmar da Costa Carvalho",
+   "Estadio ilha do retiro",
+   "Estádio Ilha do Retiro, Ilha do Retiro"
+  ],
+  "cidade": "Recife",
+  "cap": 35020,
+  "foto": {
+   "arquivo": "6/6c/BRUNO_LIMA_ILHA_DO_RETIRO_RECIFE-PE.jpg",
+   "ano": 2018,
+   "autor": "Bruno Lima/MTur Destinos",
+   "licenca": "Attribution"
+  }
+ },
+ "c142": {
+  "clube": "Q1513287",
+  "estadio": "Q924172",
+  "nomes": [
+   "Estádio Serra Dourada",
+   "Estadio Serra Dourada",
+   "stade Serra-Dourada",
+   "estádio Serra Dourada",
+   "Serra Dourada Stadium"
+  ],
+  "cidade": "Goiânia",
+  "cap": 54084,
+  "foto": {
+   "arquivo": "5/5f/Serra_Dourada_Lotado.jpg",
+   "ano": 2019,
+   "autor": "Muriloreisb",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c10862": {
+  "clube": "Q86729529",
+  "estadio": "Q18476159",
+  "nomes": [
+   "Estádio Municipal Carlos Zamith",
+   "stade municipal Carlos-Zamith"
+  ],
+  "cidade": "Amazonas",
+  "cap": null
+ },
+ "c7852": {
+  "clube": "Q2857911",
+  "estadio": "Q5402063",
+  "nomes": [
+   "Estádio Jonas Duarte",
+   "stade Jonas-Duarte",
+   "Estadio Jonas Duarte"
+  ],
+  "cidade": "Anápolis",
+  "cap": 20000
+ },
+ "c1197": {
+  "clube": "Q2911646",
+  "estadio": "Q4733759",
+  "nomes": [
+   "Estádio José Américo de Almeida Filho",
+   "Almeidão",
+   "stadio José Américo de Almeida Filho",
+   "Estadio José Américo de Almeida Filho",
+   "Estádio josé américo de almeida filho",
+   "O Almeidão",
+   "Estadio Jose Americo de Almeida Filho"
+  ],
+  "cidade": "João Pessoa",
+  "cap": 40000,
+  "foto": {
+   "arquivo": "1/1a/Final_Paraibano_Sub-20_%2815393022364%29.jpg",
+   "ano": 2014,
+   "autor": "Botafogo-PB / Perfil Oficial from João Pessoa, Brazil",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "c1211": {
+  "clube": "Q2663005",
+  "estadio": "Q9255182",
+  "nomes": [
+   "Estádio Augusto Bauer",
+   "stade Augusto-Bauer",
+   "Estadio Augusto Bauer"
+  ],
+  "cidade": "Brusque",
+  "cap": 5000,
+  "foto": {
+   "arquivo": "b/bb/Est%C3%A1dio_Augusto_Bauer.jpg",
+   "ano": 2021,
+   "autor": "Mochilando com o Fogão",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "c7770": {
+  "clube": "Q1703589",
+  "estadio": "Q5402002",
+  "nomes": [
+   "Estádio Francisco Stédile",
+   "Francisco Stédile Stadium",
+   "Estadio Francisco Stédile",
+   "stade Francisco-Stédile",
+   "Stadio Francisco Stédile",
+   "Estádio francisco stédile",
+   "Francisco Stedile Stadium",
+   "Estadio Centenario Francisco Stedile"
+  ],
+  "cidade": "Rio Grande do Sul",
+  "cap": 30802,
+  "foto": {
+   "arquivo": "5/5b/Est%C3%A1dio_Francisco_St%C3%A9dile_2019.jpg",
+   "ano": 2019,
+   "autor": "JonasBR",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c7772": {
+  "clube": "Q739701",
+  "estadio": "Q4405503",
+  "nomes": [
+   "Estádio Estadual Lourival Baptista",
+   "Batistão",
+   "Estadio Estadual Lourival Baptista",
+   "Estádio Batistão",
+   "Estádio Lourival Batista",
+   "Estádio Lourival Baptista"
+  ],
+  "cidade": "Aracaju",
+  "cap": 14000,
+  "foto": {
+   "arquivo": "6/62/Batist%C3%A3o_celebra_55_anos_de_hist%C3%B3ria_e_tradi%C3%A7%C3%A3o_esportiva_%281%29.jpg",
+   "ano": 2023,
+   "autor": "Governo de Sergipe / Johnny Canon",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "c7826": {
+  "clube": "Q4810263",
+  "estadio": "Q5402040",
+  "nomes": [
+   "Estádio Doutor Adhemar de Barros",
+   "Estádio Fonte Luminosa",
+   "Estadio Dr. Adhemar de Barros",
+   "stade Fonte Luminosa",
+   "Estádio da Fonte Luminosa",
+   "Estádio da fonte luminosa",
+   "Estádio municipal dr. adhemar de barros",
+   "Estádio Municipal Dr. Adhemar de Barros",
+   "Estádio Dr. Adhemar de Barros",
+   "Estádio Adhemar de Barros",
+   "Arena da Fonte Luminosa",
+   "Estadio Fonte Luminosa"
+  ],
+  "cidade": "Araraquara",
+  "cap": 20287,
+  "foto": {
+   "arquivo": "b/b8/Fonte_Luminosa_2011.jpg",
+   "ano": 2011,
+   "autor": "- Marcos Digital",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c137": {
+  "clube": "Q218334",
+  "estadio": "Q1370730",
+  "nomes": [
+   "Estádio Orlando Scarpelli",
+   "stade Orlando-Scarpelli",
+   "Stade Orlando Scarpelli",
+   "Orlando Scarpelli",
+   "Scarpelli",
+   "Estadio Orlando Scarpelli",
+   "Orlando Scarpelli Stadium",
+   "Stadio Orlando Scarpelli"
+  ],
+  "cidade": "Florianópolis",
+  "cap": 19584,
+  "foto": {
+   "arquivo": "7/72/Est%C3%A1dio_Orlando_Scarpelli.jpg",
+   "ano": 2010,
+   "autor": "Alessandra A.",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c7774": {
+  "clube": "Q10282853",
+  "estadio": "Q10277376",
+  "nomes": [
+   "Estádio Olímpico Horácio Domingos de Sousa",
+   "Estadio Olímpico Horácio Domingos de Sousa",
+   "Estádio Domingão"
+  ]
+ },
+ "c138": {
+  "clube": "Q1133475",
+  "estadio": "Q2670268",
+  "nomes": [
+   "Estádio Brinco de Ouro da Princesa",
+   "Estádio Brinco de Ouro",
+   "Stade Brinco de Ouro da Princesa",
+   "Stadio Brinco de Ouro da Princesa",
+   "Estadio Brinco de Ouro da Princesa",
+   "Estadio Brinco de Ouro"
+  ],
+  "cidade": "Campinas",
+  "cap": 29130,
+  "foto": {
+   "arquivo": "5/5f/Est%C3%A1dio_Brinco_de_Ouro_da_Princesa.JPG",
+   "ano": 2011,
+   "autor": "Nadelschwein",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c1201": {
+  "clube": "Q286409",
+  "estadio": "Q10277121",
+  "nomes": [
+   "Estádio Major José Levy Sobrinho",
+   "Estadio Major José Levy Sobrinho",
+   "Stadio Maggiore José Levy Sobrinho"
+  ],
+  "cidade": "Limeira",
+  "cap": 23475,
+  "foto": {
+   "arquivo": "b/b9/Est%C3%A1dio_Major_Jos%C3%A9_Levy_Sobrinho.jpg",
+   "ano": 2010,
+   "autor": "Renato Patinhas",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "c2204": {
+  "clube": "Q2868258",
+  "estadio": "Q9255525",
+  "nomes": [
+   "Estádio Presidente Emílio Garrastazu Médici",
+   "Estádio Etelvino Mendonça",
+   "Estadio Etelvino Mendonça",
+   "Estádio Presidente Médici"
+  ],
+  "cidade": "Itabaiana",
+  "cap": 12000,
+  "foto": {
+   "arquivo": "8/86/Governador_F%C3%A1bio_Mitidieri_entrega_est%C3%A1dio_Mendon%C3%A7%C3%A3o_em_Itabaiana_%289%29.jpg",
+   "ano": 2024,
+   "autor": "Johnny Canon",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c7779": {
+  "clube": "Q1675351",
+  "estadio": "Q5402138",
+  "nomes": [
+   "Estádio Municipal Doutor Novelli Júnior",
+   "Estádio Novelli Júnior",
+   "Estadio Municipal Doutor Novelli Júnior",
+   "Estádio Municipal Dr. Novelli Jr.",
+   "Estádio Municipal Dr. Novelli Júnior",
+   "Estadio Novelli Junior"
+  ],
+  "cidade": "São Paulo",
+  "cap": 18000,
+  "foto": {
+   "arquivo": "2/24/Est%C3%A1dioNovelliJ%C3%BAnior.jpg",
+   "ano": 2011,
+   "autor": "Jimmy Baikovicius",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "c7832": {
+  "clube": "Q3287448",
+  "estadio": "Q1309033",
+  "nomes": [
+   "Estádio Governador João Castelo",
+   "Castelão"
+  ],
+  "cidade": "São Luís",
+  "cap": 40000,
+  "foto": {
+   "arquivo": "d/d0/Est%C3%A1dio_Castel%C3%A3o_em_S%C3%A3o_Lu%C3%ADs%2C_Maranh%C3%A3o%2C_Brasil.jpg",
+   "ano": 2015,
+   "autor": "Bruno MMendes",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "c7833": {
+  "clube": "Q10372656",
+  "estadio": "Q5402185",
+  "nomes": [
+   "Estádio Willie Davids",
+   "Estadio Regional Willie Davids",
+   "Willie davids",
+   "Estádio willie davids",
+   "Estadio Willie Davids"
+  ],
+  "cidade": "Maringá",
+  "cap": 21600,
+  "foto": {
+   "arquivo": "f/f8/Est%C3%A1dio_Regional_Willie_Davids.jpg",
+   "ano": 2009,
+   "autor": "Sulamericano",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c149": {
+  "clube": "Q1508285",
+  "estadio": "Q9255328",
+  "nomes": [
+   "Estádio Leônidas Sodré de Castro",
+   "Estádio da Curuzú",
+   "Estadio Leônidas Sodré de Castro",
+   "stade Leônidas Sodré de Castro",
+   "Estádio leônidas castro",
+   "Estádio da Curuzu",
+   "Estádio Curuzu",
+   "Estádio Leônidas Castro",
+   "Estadio da Curuzu"
+  ],
+  "cidade": "Belém",
+  "cap": 20000,
+  "foto": {
+   "arquivo": "b/bd/Estadio_Curuzu_2013.jpg",
+   "ano": 2013,
+   "autor": "Luiizcruz",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "c7814": {
+  "clube": "Q2553450",
+  "estadio": "Q1370657",
+  "nomes": [
+   "Estádio Raulino de Oliveira",
+   "Estadio Raulino de Oliveira",
+   "stade Raulino de Oliveira",
+   "Estádio raulino de oliveira",
+   "Estádio da Cidadania",
+   "Estádio de Cidadania",
+   "Estádio General Sylvio Raulino de Oliveira"
+  ],
+  "cidade": "Volta Redonda",
+  "cap": 21000,
+  "foto": {
+   "arquivo": "8/8a/Est%C3%A1dio_General_Sylvio_Raulino_de_Oliveira.jpeg",
+   "ano": 2014,
+   "autor": "No machine-readable author provided. Junius assumed (based on copyright claims).",
+   "licenca": "Public domain"
+  }
+ },
+ "c1221": {
+  "clube": "Q674632",
+  "estadio": "Q5402140",
+  "nomes": [
+   "Estádio Olímpico Colosso da Lagoa",
+   "Estadio Olímpico Colosso da Lagoa",
+   "Estádio olímpico colosso da lagoa",
+   "Estádio Colosso da Lagoa",
+   "Colosso da Lagoa",
+   "Estadio Olimpico Colosso da Lagoa"
+  ],
+  "cidade": "Erechim",
+  "cap": 30000,
+  "foto": {
+   "arquivo": "1/16/Colosso_da_Lagoa.jpg",
+   "ano": 2010,
+   "autor": "Heler Mendes",
+   "licenca": "Public domain"
+  }
+ },
+ "c150": {
+  "clube": "Q928885",
+  "estadio": "Q5402169",
+  "nomes": [
+   "Estádio Rei Pelé",
+   "Estadio Rei Pelé",
+   "estádio Rei Pelé",
+   "Estádio rei pelé",
+   "Estadio Rey Pelé",
+   "Estadio Trapichão",
+   "Estádio Trapichão",
+   "Estadio Trapichao",
+   "Estadio Rei Pele",
+   "Estadio Rey Pele"
+  ],
+  "foto": {
+   "arquivo": "8/84/Rei_Pel%C3%A9.jpg",
+   "ano": 2006,
+   "autor": "José Oliveira",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c754": {
+  "clube": "Q287129",
+  "estadio": "Q9296368",
+  "nomes": [
+   "Estádio Maria Lamas Farache",
+   "Frasqueirão",
+   "Estadio Maria Lamas Farache",
+   "stade Maria Lamas Farache",
+   "Maria lamas farache",
+   "Estádio Maria Lamas Farache - Frasqueirão",
+   "Estádio frasqueirão"
+  ],
+  "cidade": "Natal",
+  "cap": 18000,
+  "foto": {
+   "arquivo": "d/df/Est%C3%A1dio_Maria_Lamas_Farache_20191.jpg",
+   "ano": 2019,
+   "autor": "JonasBR",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c13098": {
+  "clube": "Q65164985",
+  "estadio": "Q1362211",
+  "nomes": [
+   "Arena Pernambuco",
+   "Arena Cidade da Copa",
+   "Itaipava Arena Pernambuco",
+   "Arena Capibaribe",
+   "Cidade da Copa"
+  ],
+  "foto": {
+   "arquivo": "3/39/Sport_0%285%29X%283%290_Santa_Cruz_-_Pernambucano_BetNacional_2024.jpg",
+   "ano": 2024,
+   "autor": "Federação Pernambucana de Futebol from Brasil",
+   "licenca": "Public domain"
+  }
+ },
+ "c2208": {
+  "clube": "Q522566",
+  "estadio": "Q8144188",
+  "nomes": [
+   "Estádio Elmo Serejo Farias",
+   "Serejão",
+   "Estadio Elmo Serejo Farias",
+   "stade Elmo Serejo Farias",
+   "Boca do jacaré",
+   "Estádio Serejão",
+   "Estádio Boca do Jacaré"
+  ],
+  "cidade": "Taguatinga",
+  "cap": 35000,
+  "foto": {
+   "arquivo": "9/93/Torcida_do_Brasiliense_Futebol_Clube.jpg",
+   "ano": 2011,
+   "autor": "Oliveirar99",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c7787": {
+  "clube": "Q1387757",
+  "estadio": "Q975748",
+  "nomes": [
+   "Estádio Governador Ernani Sátyro",
+   "Amigão",
+   "Estadio Governador Ernani Sátyro",
+   "Amigao",
+   "O amigão",
+   "Estádio Governador Ernani Sátiro",
+   "Estadio Governador Ernani Satyro"
+  ],
+  "foto": {
+   "arquivo": "7/71/Amigao.jpg",
+   "ano": 2008,
+   "autor": "Oxente",
+   "licenca": "Public domain"
+  }
+ },
+ "c18308": {
+  "clube": "Q108686294",
+  "estadio": "Q18476159",
+  "nomes": [
+   "Estádio Municipal Carlos Zamith",
+   "stade municipal Carlos-Zamith"
+  ]
+ },
+ "c7782": {
+  "clube": "Q3345324",
+  "estadio": "Q10277090",
+  "nomes": [
+   "Estádio Jânio Moraes",
+   "stade Jânio-Moraes"
+  ],
+  "cidade": "Rio de Janeiro",
+  "cap": null,
+  "foto": {
+   "arquivo": "d/d3/Est%C3%A1dio_J%C3%A2nio_Moraes_Nova_Igua%C3%A7u.jpg",
+   "ano": 2009,
+   "autor": "Buda Mendes",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c12946": {
+  "clube": "Q61002496",
+  "estadio": "Q5401951",
+  "nomes": [
+   "Estádio Aluízio Ferreira",
+   "Estádio aluízio ferreira de oliveira",
+   "Estádio Municipal Aluizio Ferreira",
+   "Estadio Aluizio Ferreira"
+  ],
+  "foto": {
+   "arquivo": "c/cd/Est%C3%A1dio_Alu%C3%ADzio_Ferreira.jpg",
+   "ano": 2025,
+   "autor": "Unknown author Unknown author",
+   "licenca": "CC0"
+  }
+ },
+ "c7835": {
+  "clube": "Q2341011",
+  "estadio": "Q3495715",
+  "nomes": [
+   "Estádio Luso-Brasileiro",
+   "stade Luso-Brasileiro",
+   "Estadio Luso Brasileiro",
+   "estádio Luso Brasileiro",
+   "Arena Petrobras",
+   "Estádio dos Ventos Uivantes",
+   "Estadio Luso-Brasileiro"
+  ],
+  "cidade": "Rio de Janeiro",
+  "cap": 4400,
+  "foto": {
+   "arquivo": "1/1d/Ilha_do_urubu.jpeg",
+   "ano": 2017,
+   "autor": "Monique Danello",
+   "licenca": "Attribution"
+  }
+ },
+ "c1203": {
+  "clube": "Q23465149",
+  "estadio": "Q56349392",
+  "nomes": [
+   "Estádio Municipal Felipe Raulino"
+  ],
+  "cidade": "Altos",
+  "cap": null,
+  "foto": {
+   "arquivo": "9/96/Est%C3%A1dio_Felip%C3%A3o.jpg",
+   "ano": 2015,
+   "autor": "TV Antena 10",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "c2214": {
+  "clube": "Q20059057",
+  "estadio": "Q641527",
+  "nomes": [
+   "Arena Amazônia",
+   "arena Amazônia",
+   "Arena Amazonia",
+   "Arena da Amazônia",
+   "Arena Manaus",
+   "Arena da Amazonia"
+  ],
+  "foto": {
+   "arquivo": "4/43/Arena_Amaz%C3%B4nia_Manaus.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "c1194": {
+  "clube": "Q617367",
+  "estadio": "Q9255442",
+  "nomes": [
+   "Estádio Municipal Olímpico Albino Turbay"
+  ],
+  "cidade": "Cianorte",
+  "cap": 8000
+ },
+ "c141": {
+  "clube": "Q1474977",
+  "estadio": "Q5401982",
+  "nomes": [
+   "Estádio Bento da Silva Freitas",
+   "Estádio Bento Freitas",
+   "Estadio Bento Freitas",
+   "stade Bento-Freitas",
+   "Estádio bento freitas"
+  ],
+  "cidade": "Pelotas",
+  "cap": 18000,
+  "foto": {
+   "arquivo": "f/fb/Est%C3%A1dio_Bento_Freitas.jpg",
+   "ano": 2025,
+   "autor": "Jefferson Botega",
+   "licenca": "CC BY 2.5"
+  }
+ },
+ "c2233": {
+  "clube": "Q482262",
+  "estadio": "Q1343986",
+  "nomes": [
+   "Arena das Dunas",
+   "arena das Dunas",
+   "Estádio das Dunas",
+   "Estádio Estrela dos Reis Magos"
+  ],
+  "foto": {
+   "arquivo": "4/41/Arena_das_Dunas.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "c7862": {
+  "clube": "Q3403436",
+  "estadio": "Q9255398",
+  "nomes": [
+   "Estádio Olímpico Municipal Gilberto Mestrinho",
+   "stade olympique municipal Gilberto-Mestrinho",
+   "Estádio olímpico municipal gilberto mestrinho"
+  ],
+  "cidade": "Amazonas",
+  "cap": 15000
+ },
+ "c18831": {
+  "clube": "Q3155833",
+  "estadio": "Q570404",
+  "nomes": [
+   "Estádio Luiz Viana Filho",
+   "Estádio Luiz Viana Filho, Itabuna",
+   "stade Luiz Viana Filho"
+  ],
+  "cidade": "Itabuna",
+  "cap": 20000,
+  "foto": {
+   "arquivo": "5/5a/Itabuna_Estadio_Itabunao.jpg",
+   "ano": 2008,
+   "autor": "Torcida Jovem do Itabuna",
+   "licenca": "Public domain"
+  }
+ },
+ "c155": {
+  "clube": "Q2453706",
+  "estadio": "Q1309033",
+  "nomes": [
+   "Estádio Governador João Castelo",
+   "Castelão"
+  ],
+  "cidade": "São Luís",
+  "cap": 40000,
+  "foto": {
+   "arquivo": "d/d0/Est%C3%A1dio_Castel%C3%A3o_em_S%C3%A3o_Lu%C3%ADs%2C_Maranh%C3%A3o%2C_Brasil.jpg",
+   "ano": 2015,
+   "autor": "Bruno MMendes",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "c1195": {
+  "clube": "Q2667793",
+  "estadio": "Q9255227",
+  "nomes": [
+   "Estádio Elzir Cabral",
+   "Vila Olímpica Elzir Cabral",
+   "Estadio Elzir Cabral",
+   "stade Elzir-Cabral",
+   "Estádio elzir cabral",
+   "Elzir Cabral",
+   "Vila Olimpica Elzir Cabral"
+  ],
+  "cidade": "Fortaleza",
+  "cap": 8000,
+  "foto": {
+   "arquivo": "3/30/Elzircabral_noturno.jpg",
+   "ano": 2008,
+   "autor": "Mansueto77",
+   "licenca": "Public domain"
+  }
+ },
+ "c1202": {
+  "clube": "Q2337706",
+  "estadio": "Q10276754",
+  "nomes": [
+   "Estádio Annibal Batista de Toledo"
+  ],
+  "cap": null
+ },
+ "c2227": {
+  "clube": "Q1138634",
+  "estadio": "Q18476053",
+  "nomes": [
+   "Estádio Antônio Guimarães de Almeida",
+   "Almeidão",
+   "Estadio Antônio Guimarães de Almeida",
+   "Stade Antônio Guimarães de Almeida"
+  ],
+  "cidade": "Tombos",
+  "cap": null,
+  "foto": {
+   "arquivo": "2/2f/Est%C3%A1dio_Ant%C3%B4nio_Guimar%C3%A3es_de_Almeida.jpg",
+   "ano": 2015,
+   "autor": "GSantos 07",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2232": {
+  "clube": "Q2508225",
+  "estadio": "Q9255514",
+  "nomes": [
+   "Estádio Passo d'Areia",
+   "Estádio Passo D'Areia",
+   "Estadio de Passo D'Areia"
+  ],
+  "cidade": "Porto Alegre",
+  "cap": 8000,
+  "foto": {
+   "arquivo": "5/53/Est%C3%A1dio_Passo_d%27Areia_2020_04.jpg",
+   "ano": 2020,
+   "autor": "JonasBR",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2315": {
+  "clube": "Q207373",
+  "estadio": "Q1369435",
+  "nomes": [
+   "Estádio Monumental David Arellano",
+   "Estadio Monumental (Chile)",
+   "Estadio Monumental David Arellano",
+   "Sport Clube do Recife",
+   "Monumental david arellano",
+   "Monumental David Arellano",
+   "Stadio Monumental David Arellano",
+   "Estadio David Arellano",
+   "Estadio Monumental de Chile",
+   "campeonodromo"
+  ],
+  "cidade": "Santiago",
+  "cap": 47000,
+  "foto": {
+   "arquivo": "9/9f/Est%C3%A1dio_Monumental_-_Colo_Colo_-_Santiago_-_Chile_-_panoramio.jpg",
+   "ano": 2012,
+   "autor": "Paulo JC Nogueira",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c1176": {
+  "clube": "Q914086",
+  "estadio": "Q1369223",
+  "nomes": [
+   "Estádio General Pablo Rojas",
+   "Estadio General Pablo Rojas",
+   "stade Général Pablo Rojas",
+   "stadio General Pablo Rojas",
+   "La Olla Monumental",
+   "La Olla",
+   "Estadio La Olla"
+  ],
+  "cidade": "Assunção",
+  "cap": null,
+  "foto": {
+   "arquivo": "c/c4/Estadio_General_Pablo_Rojas.jpg",
+   "ano": 2017,
+   "autor": "Jamedenp",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2553": {
+  "clube": "Q572957",
+  "estadio": "Q1369054",
+  "nomes": [
+   "Estádio Alejandro Villanueva",
+   "Alejandro Villanueva Stadium",
+   "Estadio Alejandro Villanueva",
+   "Matute",
+   "Estadio de Alianza",
+   "Estadio Alianza Lima"
+  ],
+  "cidade": "La Victoria",
+  "cap": 33938,
+  "foto": {
+   "arquivo": "5/57/Vista_a%C3%A9rea_del_Estadio_Alejandro_Villanueva_2023.jpg",
+   "ano": 2023,
+   "autor": "Carlos Pozo Albirena",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "c456": {
+  "clube": "Q1022939",
+  "estadio": "Q1062157",
+  "nomes": [
+   "Estádio Mario Alberto Kempes",
+   "Mario Alberto Kempes Stadium",
+   "stade Mario Alberto Kempes",
+   "Estadio Mario Alberto Kempes",
+   "stadio Mario Alberto Kempes",
+   "Estádio Mario Kempes",
+   "Estádio Olímpico Chateau Carreras",
+   "Estadio Córdoba",
+   "Estadio Olímpico Chateau Carreras",
+   "Stadio Mario Alberto Kempes",
+   "Estadio Olimpico Cordoba",
+   "Chateau Carreras Stadium",
+   "Estadio Olímpico Córdoba"
+  ],
+  "cidade": "Córdova",
+  "cap": 60000,
+  "foto": {
+   "arquivo": "e/ef/Argentina_-_Colombia_2022_%28134%29.jpg",
+   "ano": 2022,
+   "autor": "jmmuguerza",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c1152": {
+  "clube": "Q248782",
+  "estadio": "Q1369436",
+  "nomes": [
+   "Estádio Monumental Isidro Romero Carbo",
+   "Estadio Monumental Banco Pichincha",
+   "Estadio Monumental Isidro Romero Carbo",
+   "Stadio monumentale Isidro Romero Carbo",
+   "Stade Monumental Isidro Romero Carbo",
+   "Estadio Banco Pichincha",
+   "Estadio Isidro Romero Carbo",
+   "Stadio Monumental Banco Pichincha",
+   "Stadio Monumental Isidro Romero Carbo",
+   "Stadio Isidro Romero",
+   "Stadio Banco Pichincha"
+  ],
+  "cidade": "Guaiaquil",
+  "cap": 60,
+  "foto": {
+   "arquivo": "b/b0/Estadio_BSC.jpg",
+   "ano": 2016,
+   "autor": "GabrielEche",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2331": {
+  "clube": "Q642669",
+  "estadio": "Q793766",
+  "nomes": [
+   "Estádio El Cobre",
+   "Estadio El Cobre",
+   "stadio El Cobre"
+  ],
+  "cidade": "El Salvador",
+  "cap": 20752,
+  "foto": {
+   "arquivo": "a/a6/Fotoestadio.jpg",
+   "ano": 2007,
+   "autor": "Cristián D.",
+   "licenca": "Public domain"
+  }
+ },
+ "c3711": {
+  "clube": "Q128020",
+  "estadio": "Q1369261",
+  "nomes": [
+   "Estádio Hernando Siles",
+   "Estadio Hernando Siles",
+   "estadio Hernando Siles",
+   "Stade Hernando Siles",
+   "Estádio Hernando Silles",
+   "Estadio Olímpico \"La Paz\""
+  ],
+  "cidade": "La Paz",
+  "cap": 38000,
+  "foto": {
+   "arquivo": "9/9d/Hernando_Siles_Stadium_-_La_Paz.jpg",
+   "ano": 2011,
+   "autor": "psyberartist",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c2328": {
+  "clube": "Q1023191",
+  "estadio": "Q962877",
+  "nomes": [
+   "Estádio CAP",
+   "club real pollin estadio",
+   "Estadio Huachipato-CAP Acero",
+   "stadio CAP",
+   "Estadio CAP"
+  ],
+  "cidade": "Talcahuano",
+  "cap": 10500,
+  "foto": {
+   "arquivo": "b/b3/Estadio_CAP.jpg",
+   "ano": 2012,
+   "autor": "Municipalidad de Talcahuano",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "c450": {
+  "clube": "Q214940",
+  "estadio": "Q1369163",
+  "nomes": [
+   "stade Diego Armando Maradona",
+   "Unique Diego Armando Maradona Stadium",
+   "Estádio Único Diego Armando Maradona",
+   "stadio Ciudad de La Plata",
+   "Estadio Único Diego Armando Maradona",
+   "Stade Ciudad de La Plata",
+   "Estadio Ciudad de La Plata",
+   "Estadio Único Tricampeones del Mundo Diego Armando Maradona",
+   "Estadio Unico de La Plata",
+   "City of La Plata Stadium",
+   "Estadio Unico Diego Maradona"
+  ],
+  "foto": {
+   "arquivo": "9/97/Estadio_%C3%9Anico_Ciudad_de_La_Plata.jpg",
+   "ano": 2014,
+   "autor": "Wikiscioli",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c1135": {
+  "clube": "Q332524",
+  "estadio": "Q1369387",
+  "nomes": [
+   "Estádio Metropolitano Roberto Meléndez",
+   "Estadio Metropolitano Roberto Meléndez",
+   "stade Metropolitano Roberto Meléndez",
+   "stadio metropolitano Roberto Meléndez",
+   "Stade Metropolitano Roberto Melendez",
+   "Estádio Metropolitano de Barranquilla",
+   "Estadio Metropolitano (Barranquilla)",
+   "Estadio Metropolitano de Barranquilla",
+   "Estadio Metropolitano Roberto Melendez",
+   "El metro.",
+   "La casa de la selección."
+  ],
+  "cidade": "Barranquilla",
+  "cap": 65000,
+  "foto": {
+   "arquivo": "2/2a/HXhYbdSWwAAk5iV.jpg",
+   "ano": 2026,
+   "autor": "Daniel bhqz",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c1158": {
+  "clube": "Q249643",
+  "estadio": "Q1369320",
+  "nomes": [
+   "Estádio de Liga Deportiva Universitaria",
+   "Estadio Rodrigo Paz Delgado",
+   "stade de Liga Deportiva Universitaria",
+   "estadio de Liga Deportiva Universitaria",
+   "Estadio de Liga Deportiva Universitaria",
+   "La Casa Blanca",
+   "Estádio Casablanca",
+   "Estádio La Casa Blanca",
+   "Sport Clube do Recife",
+   "Stadio La Casa Blanca",
+   "Estadio La Casa Blanca",
+   "Estadio Casa Blanca",
+   "La Casa Blanca (Estadio)",
+   "Estadio de liga deportiva universitaria",
+   "La tasa Blanca del baño"
+  ],
+  "cap": 41596,
+  "foto": {
+   "arquivo": "2/22/Estadio_de_LDU_Tribuna_E.jpg",
+   "ano": 2011,
+   "autor": "Paulce1527",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c2540": {
+  "clube": "Q19066",
+  "estadio": "Q1369426",
+  "nomes": [
+   "Estadio Monumental U",
+   "Stade Monumental U",
+   "Stadio Monumentale",
+   "Stade Monumental de Lima",
+   "Estadio Monumental 'U'",
+   "Stade Monumental du Pérou",
+   "Stade Monumental \"U\"",
+   "Estadio Monumental \"U\"",
+   "Estádio monumental de lima",
+   "Estádio Monumental de Lima",
+   "Monumental de Lima",
+   "Monumental U Stadium",
+   "Monumental of Lima"
+  ],
+  "cidade": "Ate",
+  "cap": 80093,
+  "foto": {
+   "arquivo": "f/f3/Monu2023_u.jpg",
+   "ano": 2023,
+   "autor": "Sigloestadio21",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c3702": {
+  "clube": "Q128024",
+  "estadio": "Q1369261",
+  "nomes": [
+   "Estadio Hernando Siles",
+   "Estádio Hernando Siles",
+   "estadio Hernando Siles",
+   "Stade Hernando Siles",
+   "Estádio Hernando Silles",
+   "Estadio Olímpico \"La Paz\""
+  ],
+  "foto": {
+   "arquivo": "9/9d/Hernando_Siles_Stadium_-_La_Paz.jpg",
+   "ano": 2011,
+   "autor": "psyberartist",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c2318": {
+  "clube": "Q719719",
+  "estadio": "Q685284",
+  "nomes": [
+   "Estádio Municipal de La Cisterna",
+   "Estadio Municipal Sin Iluminacion",
+   "Estadio Municipal de La Cisterna",
+   "Estadio de La Cisterna"
+  ],
+  "cidade": "La Cisterna",
+  "cap": 6000,
+  "foto": {
+   "arquivo": "c/cf/Estadio_Municipal_de_La_Cisterna_Palestino_v_Deportes_Copiap%C3%B3_20230730_03.jpg",
+   "ano": 2023,
+   "autor": "Carlos yo",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c1125": {
+  "clube": "Q391984",
+  "estadio": "Q179027",
+  "nomes": [
+   "Estádio El Campín",
+   "Estadio El Campín",
+   "Estadio Nemesio Camacho El Campín",
+   "stade Nemesio Camacho El Campín",
+   "estadio Nemesio Camacho",
+   "Estadio El Campin",
+   "Estadio Nemesio Camacho El Campin"
+  ],
+  "cidade": "Bogotá",
+  "cap": 39512,
+  "foto": {
+   "arquivo": "a/aa/Estadio_El_Campin_vac%C3%ADo.jpg",
+   "ano": 2019,
+   "autor": "Futbolero",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c460": {
+  "clube": "Q218282",
+  "estadio": "Q1192472",
+  "nomes": [
+   "Estádio Pedro Bidegain",
+   "Estadio Pedro Bidegain",
+   "stadio Pedro Bidegain",
+   "stade Pedro Bidegain",
+   "El Nuevo Gasómetro",
+   "Nuevo gasómetro",
+   "Nuevo Gasometro",
+   "Estadio Nuevo Gasometro"
+  ],
+  "cidade": "Buenos Aires",
+  "cap": 50000,
+  "foto": {
+   "arquivo": "1/10/Platea_Este_Nuevo_Gasometro_1.jpg",
+   "ano": 2015,
+   "autor": "Nicocuervo95",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c1153": {
+  "clube": "Q249648",
+  "estadio": "Q106054690",
+  "nomes": [
+   "Estadio de Independiente del Valle",
+   "Estádio Banco Guayaquil",
+   "Estadio Banco Guayaquil"
+  ],
+  "foto": {
+   "arquivo": "6/65/Estadio_Banco_Guayaquil1.jpg",
+   "ano": 2022,
+   "autor": "Rosaelisil4",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2358": {
+  "clube": "Q1131189",
+  "estadio": "Q577232",
+  "nomes": [
+   "Estádio Belvedere",
+   "Belvedere Stadium",
+   "stadio Belvedere",
+   "Estadio Belvedere",
+   "Estadio del Liverpool de Uruguay"
+  ],
+  "cidade": "Department de Montevidéu",
+  "cap": 10000,
+  "foto": {
+   "arquivo": "a/a2/BelvedereLFC.jpg",
+   "ano": 2005,
+   "autor": "Luciam1988",
+   "licenca": "Public domain"
+  }
+ },
+ "c2348": {
+  "clube": "Q16320",
+  "estadio": "Q16564746",
+  "nomes": [
+   "Estádio Campeón del Siglo",
+   "Estadio Campeón del Siglo",
+   "stade de Peñarol",
+   "stadio Campeon del Siglo"
+  ],
+  "cidade": "Montevidéu",
+  "cap": 45000,
+  "foto": {
+   "arquivo": "8/87/Estadio_Campe%C3%B3n_del_Siglo_setiembre_2021.jpg",
+   "ano": 2021,
+   "autor": "NicoCDS",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c437": {
+  "clube": "Q318307",
+  "estadio": "Q713597",
+  "nomes": [
+   "Estádio Gigante de Arroyito",
+   "Gigante de Arroyito Stadium",
+   "stade Gigante de Arroyito",
+   "Estadio Gigante de Arroyito",
+   "stadio Dr. Lisandro de la Torre",
+   "Estádio Dr. Lisandro de la Torre",
+   "Gigante de Arroyito",
+   "Stadio Gigante de Arroyito",
+   "Rosario Central Stadium"
+  ],
+  "cidade": "Rosario (departamento)",
+  "cap": 46000,
+  "foto": {
+   "arquivo": "9/99/2009_Argentina-Brasil_en_el_Gigante.jpg",
+   "ano": 2009,
+   "autor": "Rodrigo Accurcio from São Paulo, Brasil",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "c2808": {
+  "clube": "Q1130244",
+  "estadio": "Q1369553",
+  "nomes": [
+   "Estádio Olímpico de la Universidad Central de Venezuela",
+   "Estadio Olímpico",
+   "estadio Olímpico de la Ciudad Universitaria",
+   "Estadio Olímpico de la Universidad Central de Venezuela",
+   "Estadio Olimpico (Caracas)",
+   "Estádio Olímpico de Caracas",
+   "Estádio olímpico de caracas",
+   "Estadio olímpico de la universidad central de venezuela",
+   "Estádio Olímpico de la UCV",
+   "Estádio Olímpico (Caracas)",
+   "Estadio Olímpico de la UCV",
+   "Estadio Olímpico de Caracas",
+   "Estadio Olimpico de la UCV",
+   "Estadio de la Universidad Central de Venezuela",
+   "Estadio Olimpico de la Universidad Central de Venezuela",
+   "Estadio Olimpico de Caracas",
+   "Olímpico de la UCV",
+   "Olimpico de la UCV",
+   "Estadio Olimpico"
+  ],
+  "cidade": "Caracas",
+  "cap": 24900,
+  "foto": {
+   "arquivo": "3/31/Ccs-catolica.jpg",
+   "ano": 2011,
+   "autor": "Vinotinto1000",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "c435": {
+  "clube": "Q15799",
+  "estadio": "Q276354",
+  "nomes": [
+   "Estádio Mâs Monumental",
+   "Monumental Stadium, Buenos Aires",
+   "stade Monumental,Buenos Aires",
+   "stadio monumentale Antonio Vespucio Liberti",
+   "Estadio Monumental, Buenos Aires",
+   "River Plate Stadium",
+   "Estadio Monumental Antonio Vespucio Liberti",
+   "El Monumental",
+   "Estadio Antonio Vespucio Liberti",
+   "Stadio monumentale Antonio Vespucio Liberti",
+   "Estádio Monumental de Nuñez",
+   "Monumental de Nuñes",
+   "Monumental de Núñez",
+   "Estádio Monumental de Nuñes",
+   "Estádio Monumental Antonio Vespucio Liberti",
+   "Antonio Vespucio Liberti Stadium",
+   "El Monumental Estadio",
+   "The Monumental Stadium",
+   "Estadio Mas Monumental",
+   "Mas Monumental",
+   "Estadio Monumental de Buenos Aires",
+   "Estadio de River",
+   "El Monumental de River",
+   "Estadio Monumental, Argentina",
+   "cancha de River",
+   "Estadio Monumental",
+   "Estadio Mâs Monumental"
+  ],
+  "cidade": "Buenos Aires",
+  "cap": 84567,
+  "foto": {
+   "arquivo": "d/d0/Estadio_mas_monumental.jpg",
+   "ano": 2024,
+   "autor": "Dibumartinez23",
+   "licenca": "CC0"
+  }
+ },
+ "c2356": {
+  "clube": "Q499616",
+  "estadio": "Q786149",
+  "nomes": [
+   "Estádio Gran Parque Central",
+   "Estadio Gran Parque Central",
+   "stadio Gran Parque Central",
+   "El Parque",
+   "Gran Parque Central Stadium"
+  ],
+  "cap": 37000,
+  "foto": {
+   "arquivo": "c/c8/GPC_por_dentro_2021.jpg",
+   "ano": 2022,
+   "autor": "ChinoChino96",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c1179": {
+  "clube": "Q848642",
+  "estadio": "Q1369179",
+  "nomes": [
+   "Estádio Dr. Nicolás Leoz",
+   "Estadio Dr. Nicolás Léoz",
+   "Estadio Dr. Nicolás Leoz",
+   "Stadio Dr. Nicolás Leoz",
+   "Estadio dr. nicolás leoz",
+   "Estadio Dr. Nicolas Leoz",
+   "Estadio Dr Nicolas Leoz"
+  ],
+  "cidade": "Assunção",
+  "cap": 10000,
+  "foto": {
+   "arquivo": "3/36/Club_Libertad.jpg",
+   "ano": 2008,
+   "autor": "Edgar Andino",
+   "licenca": "Public domain"
+  }
+ },
+ "c2807": {
+  "clube": "Q178378",
+  "estadio": "Q1369592",
+  "nomes": [
+   "Estádio Polideportivo de Pueblo Nuevo",
+   "Estadio Polideportivo de Pueblo Nuevo",
+   "estadio Polideportivo de Pueblo Nuevo",
+   "Polideportivo de Pueblo Nuevo",
+   "Estadio polideportivo de pueblo nuevo",
+   "Estadio Polideportivo De Pueblo Nuevo",
+   "Polideportivo de pueblo nuevo",
+   "Estádio Polideportivo de Pueblo Novo",
+   "Estadio Polideportivo de Pueblo Novo",
+   "Estadio Pueblo Nuevo",
+   "Estadio de Pueblo Nuevo",
+   "Polideportivo Pueblo Nuevo"
+  ],
+  "cidade": "San Cristóbal",
+  "cap": 42500,
+  "foto": {
+   "arquivo": "a/a8/Inauguraci%C3%B3n_Copa_Am%C3%A9rica_2007.jpg",
+   "ano": 2007,
+   "autor": "Johann Cárdenas",
+   "licenca": "Attribution"
+  }
+ },
+ "c1128": {
+  "clube": "Q332527",
+  "estadio": "Q963264",
+  "nomes": [
+   "Unidad Deportiva Atanasio Girardot",
+   "Atanasio Girardot Sports Complex",
+   "Stade Atanasio-Girardot",
+   "stadio Atanasio Girardot",
+   "Estadio Atanasio Girardot"
+  ],
+  "cidade": "Medellín",
+  "cap": 46000,
+  "foto": {
+   "arquivo": "c/c1/Atanasio_Girardot-Atl%C3%A9tico_Nacional-Fortaleza.jpg",
+   "ano": 2025,
+   "autor": "User34790",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c3700": {
+  "clube": "Q1102942",
+  "estadio": "Q60588818",
+  "nomes": [
+   "Estádio Municipal de El Alto",
+   "Estadio Municipal de El Alto",
+   "\"El Panal\" de Villa Ingenio"
+  ],
+  "cidade": "El Alto",
+  "cap": null,
+  "foto": {
+   "arquivo": "2/26/Estadio_Municipal_El_Alto_Tribunas.jpg",
+   "ano": 2017,
+   "autor": "Ande Vega",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c442": {
+  "clube": "Q1024338",
+  "estadio": "Q5400433",
+  "nomes": [
+   "Estádio Norberto \"Tito\" Tomaghello",
+   "Norberto Tomaghello Stadium",
+   "Estadio Norberto Tomaghello",
+   "stadio Norberto Tomaghello",
+   "stade Norberto-Tomaghello",
+   "Estadio Norbeto Tito Tomaghello",
+   "Estadio Norbeto \"Tito\" Tomaghello",
+   "Estadio Norberto Tito Tomaghello",
+   "Estadio Norberto \"Tito\" Tomaghello"
+  ],
+  "cap": 18700,
+  "foto": {
+   "arquivo": "d/df/Norberto_Tomaghello.jpg",
+   "ano": 2020,
+   "autor": "Ignacio Her11",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2541": {
+  "clube": "Q603023",
+  "estadio": "Q539837",
+  "nomes": [
+   "Estádio Mansiche",
+   "Estadio Mansiche",
+   "Mansiche Stadium"
+  ],
+  "cidade": "Trujillo",
+  "cap": 24000,
+  "foto": {
+   "arquivo": "4/41/El_estadio_Trujillano_fue_remodelado_en_el_2004_con_una_capacidad_actual_de_25_000_personas.jpg",
+   "ano": 2025,
+   "autor": "Famidoc",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "c2994": {
+  "clube": "Q427446",
+  "estadio": "Q788867",
+  "nomes": [
+   "Estadio Santa Laura-Universidad SEK",
+   "Estadio Santa Laura",
+   "Estádio Santa Laura",
+   "stadio Santa Laura-Universidad SEK",
+   "Estadio Santa Laura - Universidad SEK",
+   "Estadio Universidad SEK"
+  ],
+  "foto": {
+   "arquivo": "e/e1/Estadio_Santa_Laura%2C_Independencia%2C_Santiago_20230723.jpg",
+   "ano": 2023,
+   "autor": "Carlos yo",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c1141": {
+  "estadio": "Q5847891",
+  "nomes": [
+   "Estadio Daniel Villa Zapata",
+   "Stade Daniel Villa Zapata"
+  ],
+  "foto": {
+   "arquivo": "7/76/Alianza_Petrolera_vs_Atl%C3%A9tico_Bucaramanga.jpg",
+   "ano": 2023,
+   "autor": "Miguel9201",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2326": {
+  "clube": "Q719383",
+  "estadio": "Q5400398",
+  "nomes": [
+   "Estádio Municipal Nicolás Chahuán Nazar",
+   "Nicolás Chahuán Nazar Municipal Stadium",
+   "Estadio Municipal Nicolás Chahuán Nazar",
+   "Estadio Municipal Nicolás Chahuán",
+   "Estadio Municipal Nicolás Chahúan Nazar",
+   "Estadio Municipal Nicolas Chahuan Nazar",
+   "Estadio Municipal Nicolas Chahuan",
+   "Estadio Municipal Nicolas Chahuán",
+   "Estadio Municipal Nicolas Chahuán Nazar",
+   "Estadio Municipal Nicolas Chahúan Nazar",
+   "Estadio Municipal Nicolás Chahuan Nazar",
+   "Estadio Nicolás Chahuán",
+   "1 copa chile 2013"
+  ],
+  "cidade": "La Calera",
+  "cap": 10000,
+  "foto": {
+   "arquivo": "c/c5/Estadio_Municipal_Nicol%C3%A1s_Chahu%C3%A1n_Nazar%2C_La_Calera_20220319_01.jpg",
+   "ano": 2022,
+   "autor": "Carlos Figueroa Rojas",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c440": {
+  "clube": "Q59962",
+  "estadio": "Q1369290",
+  "nomes": [
+   "Estádio Julio César Villagra",
+   "Julio Cesar Villagra Stadium",
+   "stade Julio César Villagra",
+   "estadio Julio César Villagra",
+   "Estadio Julio César Villagra",
+   "Estadio Gigante de Alberdi",
+   "Gigante de Alberdi"
+  ],
+  "cidade": "Córdova",
+  "cap": 34830,
+  "foto": {
+   "arquivo": "2/25/Gigante_de_alberdi.jpg",
+   "ano": 2023,
+   "autor": "TheProxy18",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c1149": {
+  "clube": "Q5253709",
+  "estadio": "Q5400264",
+  "nomes": [
+   "Estádio Jocay",
+   "Estadio Jocay"
+  ],
+  "cidade": "Manta",
+  "cap": 20000,
+  "foto": {
+   "arquivo": "6/6f/Estadio_Jocay_13.jpg",
+   "ano": 2022,
+   "autor": "Rosaelisil4",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c451": {
+  "clube": "Q170703",
+  "estadio": "Q499855",
+  "nomes": [
+   "La Bombonera",
+   "stadio Alberto José Armando",
+   "Estadio Alberto J. Armando",
+   "Bombonera",
+   "Stadio Alberto Jacinto Armando",
+   "Stadio Alberto J. Armando",
+   "Estadio alberto j. armando",
+   "Estádio La Bombonera",
+   "Estádio Alberto J. Armando",
+   "Boca Juniors Stadium",
+   "Alberto José Armando Stadium",
+   "Alberto J. Armando Stadium",
+   "Camilo Cichero Stadium",
+   "La d de Davo Stadium",
+   "Estadio del Club Atlético Boca Juniors",
+   "Estadio de Boca Juniors",
+   "Estadio Boca Juniors",
+   "Estadio Doctor Camilo Cichero",
+   "Estadio Dr. Camilo Cichero",
+   "Estadio Camilo Cichero",
+   "Estadio La d de Davo"
+  ],
+  "cidade": "Buenos Aires",
+  "cap": 58840,
+  "foto": {
+   "arquivo": "8/8b/Vista_a%C3%A9rea_del_Estadio_Alberto_J._Armando_%22La_Bombonera%22_01.jpg",
+   "ano": 2025,
+   "autor": "ProtoplasmaKid",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c3706": {
+  "clube": "Q676897",
+  "estadio": "Q2408913",
+  "nomes": [
+   "Estádio Víctor Agustín Ugarte",
+   "Estadio Víctor Agustín Ugarte",
+   "estadio Víctor Agustín Ugarte",
+   "Estádio Mario Mercado Vaca Guzmán",
+   "Estadio Mario Mercado Vaca Guzmán",
+   "Estadio Victor Agustín Ugarte",
+   "Estádio Victor Agustín Ugarte",
+   "Estadio Victor Agustin Ugarte"
+  ],
+  "cidade": "Potosí",
+  "cap": 32000,
+  "foto": {
+   "arquivo": "1/1d/Vista_Panor%C3%A1mica_Estadio_V%C3%ADctor_Agust%C3%ADn_Ugarte.jpg",
+   "ano": 2012,
+   "autor": "Intihack",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c1187": {
+  "clube": "Q2980011",
+  "estadio": "Q1369359",
+  "nomes": [
+   "Estadio Martín Torres",
+   "Estadio Martin Torres",
+   "Anexo:Resultados de la segunda rueda del Torneo de la División Intermedia de Paraguay 2011"
+  ],
+  "cidade": "Assunção",
+  "cap": 3000,
+  "foto": {
+   "arquivo": "c/c5/Estadio_Martin_Torres_del_Club_Trinidense_de_Asunci%C3%B3n%2C_Paraguay.jpg",
+   "ano": 2024,
+   "autor": "Chipachyryry",
+   "licenca": "CC0"
+  }
+ },
+ "c10487": {
+  "clube": "Q15294976",
+  "estadio": "Q5848036",
+  "nomes": [
+   "Estadio José Tomás Silva",
+   "Estadio Jose Tomas Silva"
+  ],
+  "cidade": "Assunção",
+  "cap": 2000,
+  "foto": {
+   "arquivo": "1/1c/Entrada_principal_al_Estadio_Jos%C3%A9_Tom%C3%A1s_Silva%2C_Sportivo_Ameliano%2C_Asunci%C3%B3n%2C_Paraguay.jpg",
+   "ano": 2025,
+   "autor": "Chipachyryry",
+   "licenca": "CC0"
+  }
+ },
+ "c2352": {
+  "clube": "Q584316",
+  "estadio": "Q32197",
+  "nomes": [
+   "Estádio Jardines del Hipódromo",
+   "harwood 6417",
+   "Estadio Jardines del Hipódromo",
+   "Jardines Del Hipódromo",
+   "Jardines del Hipódromo",
+   "Jardines del Hipodromo"
+  ],
+  "cidade": "Montevidéu",
+  "cap": 18000,
+  "foto": {
+   "arquivo": "c/c9/Estadio_Jardines_del_Hip%C3%B3dromo_Maria_Mincheff_de_Lazarof.jpg",
+   "ano": 2019,
+   "autor": "SebaZX",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2359": {
+  "clube": "Q1417183",
+  "estadio": "Q328080",
+  "nomes": [
+   "Estádio Parque Osvaldo Roberto",
+   "Estadio Osvaldo Roberto",
+   "Estadio Parque Osvaldo Roberto",
+   "stade Osvaldo-Roberto",
+   "Stadio Osvaldo Roberto",
+   "parc Osvaldo-Roberto",
+   "Estadio Parque Roberto"
+  ],
+  "cidade": "Montevidéu",
+  "cap": 8500
+ },
+ "c458": {
+  "clube": "Q220621",
+  "estadio": "Q1369186",
+  "nomes": [
+   "Estádio Diego Armando Maradona",
+   "Diego Armando Maradona Stadium",
+   "Estadio Diego Armando Maradona",
+   "stadio Diego Armando Maradona",
+   "Stadio Maradona",
+   "Stadio Diego Maradona",
+   "Stade Diego Armando Maradona",
+   "Estadio Argentinos Juniors"
+  ],
+  "cidade": "Buenos Aires",
+  "cap": 24000,
+  "foto": {
+   "arquivo": "7/7c/Argentina_vs_Paraguay_%28Liga_de_Naciones_Femenina_Conmebol_2025-26%29_05.jpg",
+   "ano": 2025,
+   "autor": "Dubstar",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c1175": {
+  "clube": "Q603101",
+  "estadio": "Q685185",
+  "nomes": [
+   "Estadio Arsenio Erico",
+   "Estadio Erico"
+  ],
+  "cidade": "Assunção",
+  "cap": 10000,
+  "foto": {
+   "arquivo": "1/1f/Preferencias_Estadio_Arsenio_Erico.jpg",
+   "ano": 2015,
+   "autor": "Robslpy",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c446": {
+  "clube": "Q324589",
+  "estadio": "Q533015",
+  "nomes": [
+   "Estádio Ciudad de Lanús-Néstor Díaz Pérez",
+   "Estadio Ciudad de Lanús Néstor Díaz Pérez",
+   "estadio Ciudad de Lanús - Néstor Díaz Pérez",
+   "stade Ciudad de Lanús",
+   "Estadio Ciudad de Lanus",
+   "La Fortaleza Granate"
+  ],
+  "cidade": "Lanús",
+  "cap": 49584,
+  "foto": {
+   "arquivo": "3/3f/Hinchada_del_Club_Lan%C3%BAs.jpg",
+   "ano": 2025,
+   "autor": "1915CAL",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "c20960": {
+  "clube": "Q5136204",
+  "estadio": "Q129115",
+  "nomes": [
+   "Estádio Inca Garcilaso de la Vega",
+   "Estadio Garcilaso",
+   "Estadio Inca Garcilaso de la Vega",
+   "estadio Garcilaso de la Vega",
+   "Estádio Garcilaso de la Vega",
+   "Estadio Garcilaso de la Vega",
+   "Estadio Garcilazo de la Vega",
+   "en el años 2012 fue remodelado con gras sintético, para luego volver a ser de grasa natural tras reclamos del aficionado cusqueño"
+  ],
+  "cidade": "Cusco",
+  "cap": 34500,
+  "foto": {
+   "arquivo": "1/10/Estadio_garcilaso_cienciano.jpg",
+   "ano": 2019,
+   "autor": "Chalisimo5",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "c2825": {
+  "clube": "Q6012105",
+  "estadio": "Q1369553",
+  "nomes": [
+   "Estadio Olímpico",
+   "Estádio Olímpico de la Universidad Central de Venezuela",
+   "estadio Olímpico de la Ciudad Universitaria",
+   "Estadio Olímpico de la Universidad Central de Venezuela",
+   "Estadio Olimpico (Caracas)",
+   "Estádio Olímpico de Caracas",
+   "Estádio olímpico de caracas",
+   "Estadio olímpico de la universidad central de venezuela",
+   "Estádio Olímpico de la UCV",
+   "Estádio Olímpico (Caracas)",
+   "Estadio Olímpico de la UCV",
+   "Estadio Olímpico de Caracas",
+   "Estadio Olimpico de la UCV",
+   "Estadio de la Universidad Central de Venezuela",
+   "Estadio Olimpico de la Universidad Central de Venezuela",
+   "Estadio Olimpico de Caracas",
+   "Olímpico de la UCV",
+   "Olimpico de la UCV",
+   "Estadio Olimpico"
+  ],
+  "foto": {
+   "arquivo": "3/31/Ccs-catolica.jpg",
+   "ano": 2011,
+   "autor": "Vinotinto1000",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "c436": {
+  "clube": "Q276533",
+  "estadio": "Q1196031",
+  "nomes": [
+   "Estádio Juan Domingo Perón",
+   "El Cilindro",
+   "Estadio Presidente Juan Domingo Perón",
+   "Estadio El Cilindro",
+   "estadio Juan Domingo Perón",
+   "Stadio Juan Domingo Perón",
+   "Cilindro de Avellaneda",
+   "Racing Club Stadium",
+   "President Perón Stadium",
+   "Presidente Peron Stadium",
+   "Estadio Presidente Perón",
+   "Estadio Racing Club",
+   "Estadio del Racing Club",
+   "Estadio de Racing Club"
+  ],
+  "cidade": "Avellaneda",
+  "cap": 55880,
+  "foto": {
+   "arquivo": "8/8e/Racing_Club_vs._Corinthians_-_CONMEBOL_Sudamericana_2024.jpg",
+   "ano": 2024,
+   "autor": "Furnarius ( Furnarius )",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "c2330": {
+  "clube": "Q2407595",
+  "estadio": "Q1246331",
+  "nomes": [
+   "Estádio Municipal Francisco Sánchez Rumoroso",
+   "Estadio Francisco Sánchez Rumoroso",
+   "stade Francisco-Sánchez-Rumoroso",
+   "estadio Francisco Sánchez Rumoroso",
+   "Estadio Francisco Sanchez Rumoroso",
+   "stade Francisco Sánchez Rumoroso"
+  ],
+  "cidade": "Coquimbo",
+  "cap": 17750,
+  "foto": {
+   "arquivo": "9/9f/Estadio_Mundialista_y_La_Herradura_-_panoramio.jpg",
+   "ano": 2011,
+   "autor": "Seba Flores",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "c1183": {
+  "clube": "Q602515",
+  "estadio": "Q1369203",
+  "nomes": [
+   "Estádio Feliciano Cáceres",
+   "Estadio Feliciano Cáceres",
+   "stade Feliciano Cáceres",
+   "Stadio Feliciano Cáceres",
+   "Estádio Feliciano Caceres",
+   "Estadio Feliciano Caceres"
+  ],
+  "cidade": "Luque",
+  "cap": 27000,
+  "foto": {
+   "arquivo": "e/e8/Estadio_Feliciano_C%C3%A1ceres_Luque.jpg",
+   "ano": 2023,
+   "autor": "Gabrielbernalv",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e542": {
+  "clube": "Q223620",
+  "estadio": "Q1369390",
+  "nomes": [
+   "Estádio de Mendizorroza",
+   "Mendizorrotza Stadium",
+   "stade de Mendizorroza",
+   "stadio Mendizorrotza",
+   "Estadio de Mendizorroza",
+   "Estadio Mendizorrotza",
+   "Estadio de mendizorroza",
+   "Mendizorroza Stadium"
+  ],
+  "cidade": "Vitoria-Gasteiz",
+  "cap": 19840,
+  "foto": {
+   "arquivo": "d/dd/Mendizorrotza_diciembre_2021.jpg",
+   "ano": 2021,
+   "autor": "MarcosMarinM",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e531": {
+  "clube": "Q8687",
+  "estadio": "Q182864",
+  "nomes": [
+   "Estádio de San Mamés (2013)",
+   "San Mamés Stadium",
+   "Estadio de San Mamés",
+   "stadio di San Mamés",
+   "stade San Mamés",
+   "Estadio San Mamés",
+   "San Mamés Barria",
+   "Athletic Stadium",
+   "San Mames Stadium",
+   "Estadio San Mames",
+   "San Mames Barria",
+   "La Catedral"
+  ],
+  "cidade": "Bilbau",
+  "cap": 53289,
+  "foto": {
+   "arquivo": "e/ee/Panorama_im_San_Mam%C3%A9s_Stadion.jpg",
+   "ano": 2018,
+   "autor": "Marco Almbauer",
+   "licenca": "CC0"
+  }
+ },
+ "e530": {
+  "clube": "Q8701",
+  "estadio": "Q1369687",
+  "nomes": [
+   "Estadio Metropolitano",
+   "Metropolitano Stadium",
+   "Stadio Metropolitano",
+   "Wanda Metropolitano",
+   "Cívitas Metropolitano",
+   "Metropolitano de Madrid",
+   "Stadio Cívitas Metropolitano",
+   "Metropolitano di Madrid",
+   "Estadio de Madrid",
+   "Metropolitano of Madrid",
+   "Stade Metropolitano",
+   "Estádio Metropolitano"
+  ],
+  "cidade": "Madrid",
+  "cap": 70813,
+  "foto": {
+   "arquivo": "e/e0/Atleti_vs_Villarreal_-_September_2025.jpg",
+   "ano": 2025,
+   "autor": "Elwin594",
+   "licenca": "CC0"
+  }
+ },
+ "e529": {
+  "clube": "Q7156",
+  "estadio": "Q159848",
+  "nomes": [
+   "Camp Nou",
+   "Estadio del Fútbol Club Barcelona",
+   "L'Estadi",
+   "Estadio del Futbol Club Barcelona",
+   "Estadio Camp Nou",
+   "Spotify Camp Nou",
+   "estádio Camp Nou",
+   "Nou Camp",
+   "Museo del FC Barcelona",
+   "Estadi del Futbol Club Barcelona"
+  ],
+  "cidade": "La Maternitat i Sant Ramon",
+  "cap": 105000,
+  "foto": {
+   "arquivo": "e/ed/Camp_Nou_-_FC_Barcelona_-_Barcelona.jpg",
+   "ano": 2022,
+   "w": 4032,
+   "h": 3024,
+   "autor": "JaflaumS05",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e538": {
+  "clube": "Q8749",
+  "estadio": "Q1326578",
+  "nomes": [
+   "Estádio Balaídos",
+   "Abanca Balaídos Stadium",
+   "stade Balaídos",
+   "Estadio Abanca Balaídos",
+   "stadio Balaídos",
+   "Estadio Balaídos",
+   "Stade du balaidos",
+   "Estadio de Balaídos",
+   "Stade Balaidos",
+   "Estadio Municipal de Balaídos",
+   "Balaidos",
+   "Balaídos",
+   "Estadio de balaidos",
+   "Estadio Balaidos",
+   "Estadio Municipal de Balaidos"
+  ],
+  "cidade": "Vigo",
+  "cap": 24870,
+  "foto": {
+   "arquivo": "4/4b/Partido_Galicia_-_Panam%C3%A1_en_Bala%C3%ADdos_101.jpg",
+   "ano": 2024,
+   "autor": "Estevoaei",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e797": {
+  "clube": "Q10512",
+  "estadio": "Q953600",
+  "nomes": [
+   "Estádio Manuel Martínez Valero",
+   "Estadio Manuel Martínez Valero",
+   "stadio Martínez Valero",
+   "stade Martínez-Valero",
+   "Estadio Manuel Martinez Valero",
+   "Patio del Hércules"
+  ],
+  "cap": 31388,
+  "foto": {
+   "arquivo": "0/05/Vista_interior_del_estadio_Mart%C3%ADnez_Valero.jpg",
+   "ano": 2022,
+   "autor": "Magicloren",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e540": {
+  "clube": "Q8780",
+  "estadio": "Q473223",
+  "nomes": [
+   "Stage Front Stadium",
+   "RCDE Stadium",
+   "Estadio Cornellá-El Prat",
+   "Estadi RCDE",
+   "Estadi Cornellà-El Prat",
+   "Stade du RCD Espanyol Cornellà-El Prat",
+   "Estadio de Cornellá El Prat",
+   "Corneprat",
+   "Estadio de Cornellà-El Prat",
+   "Estadio Cornellá El Prat",
+   "Cornellá-El Prat",
+   "Estadio de Cornellá-El Prat",
+   "Cornella-El Prat",
+   "Estadio Cornella-El Prat",
+   "Estadio de Cornella-El Prat",
+   "Estadio Cornella El Prat",
+   "Estadi Cornella-El Prat",
+   "Estadi Cornellà El Prat",
+   "Estadio de Cornella El Prat",
+   "Estadi Cornella El Prat",
+   "Cornella-El Prat Stadium"
+  ],
+  "cidade": "Cornellà de Llobregat",
+  "cap": 40500,
+  "foto": {
+   "arquivo": "9/9f/Stage_Front_Stadium.jpg",
+   "ano": 2023,
+   "autor": "RCD Espanyol de Barcelona",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e546": {
+  "clube": "Q8806",
+  "estadio": "Q929109",
+  "nomes": [
+   "Coliseum Alfonso Pérez",
+   "Estadio Coliseum",
+   "Coliseum (Getafe)",
+   "Coliseum Alfonso Perez",
+   "Coliseo Alfonso Pérez",
+   "Coliseo Alfonso Perez",
+   "Estadio del Getafe CF",
+   "Estadio del club Getafe",
+   "Coliseum of Getafe",
+   "Coliseum Stadium",
+   "The Coliseum",
+   "Coliseum"
+  ],
+  "cidade": "Getafe",
+  "cap": 16500,
+  "foto": {
+   "arquivo": "b/ba/The_Coliseum_Alfonso_P%C3%A9rez_in_2018.jpg",
+   "ano": 2018,
+   "autor": "Vincenzo.togni",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e547": {
+  "clube": "Q11945",
+  "estadio": "Q2097709",
+  "nomes": [
+   "Estádio Montlivi",
+   "Montilivi Stadium",
+   "Estadio Montilivi",
+   "Estadi Montilivi",
+   "Stade municipal de Montilivi",
+   "Stade de Montilivi"
+  ],
+  "cidade": "Girona",
+  "cap": 14624,
+  "foto": {
+   "arquivo": "6/62/Estadio_montilivi_02-12-2018.jpg",
+   "ano": 2018,
+   "autor": "Jmsolerb",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e539": {
+  "clube": "Q8823",
+  "estadio": "Q1122715",
+  "nomes": [
+   "Estadi Ciutat de València",
+   "stade Ciutat de València",
+   "Estadio Ciudad de Valencia",
+   "stadio Ciutat de València",
+   "Estadio Ciutat de Valencia",
+   "Estadio Ciutat de València",
+   "Nou Estadi",
+   "Estadi Ciutat de Valencia",
+   "Ciudad de Valencia Stadium",
+   "Ciutat de Valencia Stadium",
+   "Stadium of the City of Valencia",
+   "City of Valencia Stadium",
+   "Stade de la Ville de Valence"
+  ],
+  "cidade": "Valência",
+  "cap": 26354,
+  "foto": {
+   "arquivo": "8/8c/Estadi_Ciutat_de_Val%C3%A8ncia_des_de_dins.jpg",
+   "ano": 2024,
+   "autor": "Francesc Fort",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e798": {
+  "clube": "Q8835",
+  "estadio": "Q276163",
+  "nomes": [
+   "Estado Mallorca Son Moix",
+   "Estadi Mallorca Son Moix",
+   "Stade de Son Moix",
+   "Iberostar Estadi",
+   "Son Moix",
+   "Ono Estadi",
+   "stade de Son Moix",
+   "Iberostar Estadio"
+  ],
+  "cidade": "Palma de Maiorca",
+  "cap": 25736,
+  "foto": {
+   "arquivo": "e/ec/Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e727": {
+  "clube": "Q10286",
+  "estadio": "Q735783",
+  "nomes": [
+   "Estádio Reyno de Navarra",
+   "El Sadar Stadium",
+   "stade El Sadar",
+   "Estadio El Sadar",
+   "estadio Reyno de Navarra",
+   "Estádio de El Sadar",
+   "Estádio El Sadar",
+   "Estadio reyno de navarra",
+   "El Sadar",
+   "Estádio Reino de Navarra",
+   "Stade Reyno de Navarra",
+   "Stadio El Reyno de Navarra",
+   "Sadar",
+   "Stadio Reyno de Navarra"
+  ],
+  "cidade": "Pamplona",
+  "cap": 23576,
+  "foto": {
+   "arquivo": "3/33/Sadar_futbol_zelaia.jpg",
+   "ano": 2022,
+   "autor": "Ketxus",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e718": {
+  "clube": "Q271574",
+  "estadio": "Q1369536",
+  "nomes": [
+   "Estádio Carlos Tartiere",
+   "Carlos Tartiere Stadium",
+   "stade Carlos-Tartiere (2000)",
+   "stadio Carlos Tartiere",
+   "Estadio Carlos Tartiere",
+   "Estadio Municipal Carlos Tartiere",
+   "Estádio carlos tartiere",
+   "El Tartiere",
+   "New Tartiere",
+   "Nuevo Tartiere",
+   "Estadio de La Ería"
+  ],
+  "cidade": "Oviedo",
+  "cap": 30500,
+  "foto": {
+   "arquivo": "2/27/Carlos_Tartiere.jpg",
+   "ano": 2018,
+   "autor": "La Voz de Asturias",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e728": {
+  "clube": "Q10300",
+  "estadio": "Q983806",
+  "nomes": [
+   "Vallecas Campo de Futebol",
+   "Campo de Fútbol de Vallecas",
+   "stade de Vallecas",
+   "campo de Fútbol de Vallecas",
+   "Campo de Futbol de Vallecas 603 21 95 11",
+   "Campo de Futbol de Vallecas"
+  ],
+  "cidade": "Madrid",
+  "cap": 14708,
+  "foto": {
+   "arquivo": "e/e0/Estadio_de_Vallecas_18_de_febrero_de_2025.jpg",
+   "ano": 2024,
+   "autor": "4theliberty",
+   "licenca": "CC0"
+  }
+ },
+ "e543": {
+  "clube": "Q8723",
+  "estadio": "Q368737",
+  "nomes": [
+   "Estadio de La Cartuja",
+   "Estadio Olímpico de La Cartuja",
+   "Stade olympique de Séville",
+   "stadio de la Cartuja",
+   "Estádio Olímpico de La Cartuja",
+   "Estadio Olimpico de La Cartuja",
+   "stade de La Cartuja",
+   "Estadio La Cartuja"
+  ],
+  "foto": {
+   "arquivo": "a/ae/Betis_Girona_23_nov_2025_003.jpg",
+   "ano": 2025,
+   "autor": "Anual",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e541": {
+  "clube": "Q8682",
+  "estadio": "Q164027",
+  "nomes": [
+   "Estádio Santiago Bernabéu",
+   "Bernabéu",
+   "Estadio Santiago Bernabéu",
+   "stadio Santiago Bernabéu",
+   "Santiago Bernabéu",
+   "Nuevo Chamartín",
+   "Estadio Bernabeu",
+   "Santiago Bernabeu",
+   "Estadio Bernabéu",
+   "Estadio Santiago Bernabeu",
+   "Bernabeu",
+   "Nuevo Chamartin",
+   "Santiago Bernabéu Stadium",
+   "Estadio santiago bernabéu",
+   "Estádio santiago bernabeu",
+   "Stade Santiago Bernabeu",
+   "Stade Santiago-Bernabéu",
+   "Stade Chamartin",
+   "Stadio Santiago Bernabeu",
+   "Stadio Santiago Bernabéu",
+   "Bernabeu Stadium",
+   "Santiago Bernabeu Stadium",
+   "E.S.B",
+   "Real Madrid Stadium",
+   "The Bernabeu"
+  ],
+  "cidade": "Madrid",
+  "cap": 83186,
+  "foto": {
+   "arquivo": "6/63/Estadio_Santiago_Bernab%C3%A9u_%E2%80%94_Real_Madrid_Juvenil_A_-_Santiago_Wanderers_Sub-20_%28Intercontinental_Sub-20_2026%29_%E2%80%94_R%C3%A9cord_de_asistencia_en_un_partido_de_juveniles.jpg",
+   "ano": 2026,
+   "autor": "Badefa",
+   "licenca": "CC0"
+  }
+ },
+ "e548": {
+  "clube": "Q10315",
+  "estadio": "Q917845",
+  "nomes": [
+   "Estádio Anoeta",
+   "Anoeta Stadium",
+   "stade d'Anoeta",
+   "Estadio Municipal de Anoeta",
+   "stadio di Anoeta",
+   "Estadio Anoeta",
+   "Estadio de Anoeta",
+   "Estadio municipal de Anoeta",
+   "Anoeta estadioa"
+  ],
+  "cidade": "San Sebastián",
+  "cap": 42247,
+  "foto": {
+   "arquivo": "b/b9/Anoeta_estadioa_02%2C_Euskal_Herria%2C_2022-8-12.jpg",
+   "ano": 2022,
+   "autor": "Bhgh543bgf",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e536": {
+  "clube": "Q10329",
+  "estadio": "Q275429",
+  "nomes": [
+   "Estádio Ramón Sánchez Pizjuán",
+   "Ramón Sánchez Pizjuán Stadium",
+   "Stade Ramón Sánchez Pizjuán",
+   "Estadio Ramón Sánchez-Pizjuán",
+   "Stadio Ramón Sánchez-Pizjuán",
+   "Stade Ramon Sanchez Pizjuan",
+   "Stade Sánchez Pizjuán",
+   "Estadio Ramón Sánchez Pizjuán",
+   "Sánchez Pizjuán",
+   "Stade Pizjuan",
+   "Estadio Ramon Sanchez Pizjuan",
+   "Estadio Sanchez Pizjuán",
+   "Estadio Pizjuán",
+   "El Pizjuán",
+   "Stadio Sanchez Pizjuan",
+   "Stadio Pizjuan",
+   "Pizjuan Stadium",
+   "Pizjuan",
+   "Ramon Sanchez Pizjuan Stadium",
+   "Pizjuán Stadium",
+   "Pizjuán"
+  ],
+  "cidade": "Sevilha",
+  "cap": 43751,
+  "foto": {
+   "arquivo": "f/fe/2022-10-25_1_Estadio_Ram%C3%B3n_S%C3%A1nchez_Pizju%C3%A1n_%28Sevilla_FC%29.jpg",
+   "ano": 2022,
+   "autor": "Niels98",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e532": {
+  "clube": "Q10333",
+  "estadio": "Q202762",
+  "nomes": [
+   "Estádio de Mestalla",
+   "Mestalla Stadium",
+   "stade de Mestalla",
+   "Campo de Mestalla",
+   "stadio di Mestalla",
+   "Mestalla",
+   "Estadio Mestalla",
+   "stade Luis Casanova",
+   "Estadio de Mestalla",
+   "Estadio Luis Casanova",
+   "Camp de Mestalla",
+   "Stadio Mestalla",
+   "Stadio Luis Casanova",
+   "Estádio Mestalla",
+   "El Mestalla Stadium"
+  ],
+  "cap": 49430,
+  "foto": {
+   "arquivo": "1/15/Mestalla_Stadium_Valencia_vs_Villarreal_2026.7.jpg",
+   "ano": 2026,
+   "autor": "Byxelized",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e533": {
+  "clube": "Q12297",
+  "estadio": "Q741157",
+  "nomes": [
+   "Estádio de La Cerámica",
+   "Estadio de la Cerámica",
+   "stade de la Cerámica",
+   "Stadio della Ceramica",
+   "Estádio El Madrigal",
+   "Estadio El Madrigal",
+   "El Madrigal",
+   "Camp El Madrigal",
+   "Estadio de la Ceramica",
+   "The Ceramic Stadium",
+   "Ceramic Stadium",
+   "Ceramica Stadium"
+  ],
+  "cidade": "Vila-real",
+  "cap": 24891,
+  "foto": {
+   "arquivo": "1/13/ESTADIO3.jpg",
+   "ano": 2017,
+   "autor": "Frank94Rock",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e722": {
+  "clube": "Q576285",
+  "estadio": "Q1369118",
+  "nomes": [
+   "Estadio Carlos Belmonte",
+   "stadio Carlos Belmonte",
+   "stade Carlos-Belmonte"
+  ],
+  "cidade": "Albacete",
+  "cap": 17524,
+  "foto": {
+   "arquivo": "8/89/Estadio_Carlos_Belmonte_%282019%29.jpg",
+   "ano": 2019,
+   "autor": "D7ckon",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e723": {
+  "clube": "Q10407",
+  "estadio": "Q1130617",
+  "nomes": [
+   "Estádio de los Juegos Mediterráneos",
+   "Estadio de los Juegos Mediterraneos",
+   "stade des Jeux Méditerranéens",
+   "Estadio de los Juegos Mediterráneos",
+   "stadio dei Giochi del Mediterraneo",
+   "Estadio Mediterráneo",
+   "Estadio Mediterraneo",
+   "Estadio Municipal De Los Juegos Mediterráneos",
+   "UD Almería Stadium"
+  ],
+  "cidade": "Almeria",
+  "cap": 22000,
+  "foto": {
+   "arquivo": "7/77/PowerHorseStadium.jpg",
+   "ano": 2023,
+   "autor": "JMAG 08",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e9580": {
+  "clube": "Q852079",
+  "estadio": "Q3321211",
+  "nomes": [
+   "Estadio El Plantío",
+   "Estadio Municipal de El Plantío",
+   "estadio El Plantío",
+   "stade El Plantío",
+   "Estadio Municipal de El Plantio",
+   "Estadio El Plantio"
+  ],
+  "cidade": "Burgos",
+  "cap": 16000,
+  "foto": {
+   "arquivo": "d/d7/1920x1080a_31125023el-plantio-web.jpg",
+   "ano": 2022,
+   "autor": "AGS1980",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e724": {
+  "clube": "Q460448",
+  "estadio": "Q2301915",
+  "nomes": [
+   "Estadio Ramón de Carranza",
+   "Estadio Nuevo Mirandilla",
+   "Stadio Nuovo Mirandilla",
+   "Stade de Ramón de Carranza"
+  ],
+  "cidade": "Cádis",
+  "cap": 26000,
+  "foto": {
+   "arquivo": "0/05/EstadioCarranza1.jpg",
+   "ano": 2006,
+   "autor": "No machine-readable author provided. Jecanre assumed (based on copyright claims)",
+   "licenca": "Public domain"
+  }
+ },
+ "e5254": {
+  "clube": "Q743557",
+  "estadio": "Q264581",
+  "nomes": [
+   "Nou Estadi Castalia",
+   "Estadio Castalia",
+   "stade de Castàlia"
+  ],
+  "cidade": "Castelló de la Plana",
+  "cap": 16000,
+  "foto": {
+   "arquivo": "5/54/CS-NUM.JPG",
+   "ano": 2007,
+   "autor": "Basavisaldo",
+   "licenca": "Public domain"
+  }
+ },
+ "e713": {
+  "clube": "Q10499",
+  "estadio": "Q121879",
+  "nomes": [
+   "Estadio Nuevo Arcángel",
+   "stade Nuevo Arcángel",
+   "stadio Nuevo Arcángel",
+   "Estadio Municipal Nuevo Arcángel",
+   "Estadio Nuevo Arcangel"
+  ],
+  "cidade": "Córdova",
+  "cap": 21822,
+  "foto": {
+   "arquivo": "2/23/ArcangelCordoba2Lega3.jpg",
+   "ano": 2016,
+   "autor": "Miguelazo84",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e544": {
+  "clube": "Q8760",
+  "estadio": "Q22130",
+  "nomes": [
+   "Estádio Municipal de Riazor",
+   "Estadio Municipal de Abanca Riazor",
+   "Estadio de Abanca Riazor",
+   "stade du Riazor",
+   "estadio Riazor",
+   "Estadio de Riazor",
+   "stade de Riazor"
+  ],
+  "cidade": "Corunha",
+  "cap": 32490,
+  "foto": {
+   "arquivo": "d/d5/Estadioriazor2023.jpg",
+   "ano": 2008,
+   "autor": "Lisímaco de Egipto",
+   "licenca": "CC0"
+  }
+ },
+ "e545": {
+  "clube": "Q770740",
+  "estadio": "Q3320428",
+  "nomes": [
+   "Estádio Municipal de Ipurua",
+   "Ipurúa Municipal Stadium",
+   "Estadio Municipal de Ipurúa",
+   "stade municipal d'Ipurúa",
+   "stadio municipale di Ipurúa",
+   "Estadio Municipal de Ipurua",
+   "Ipurua",
+   "Ipurua Futbol Zelaia",
+   "Ipurua Municipal Stadium"
+  ],
+  "cidade": "Eibar",
+  "cap": 8164,
+  "foto": {
+   "arquivo": "e/ec/Eibar1-0Lega20183.jpg",
+   "ano": 2018,
+   "autor": "Miguelazo84",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e9692": {
+  "clube": "Q600232",
+  "estadio": "Q26709118",
+  "nomes": [
+   "Estadio Municipal Nuevo Pepico Amat",
+   "Stade municipal Nuevo Pepico Amat"
+  ],
+  "cidade": "Elda",
+  "cap": null,
+  "foto": {
+   "arquivo": "6/65/Nuevo_Pepico_Amat_Elda.JPG",
+   "ano": 2012,
+   "autor": "FoxR",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e5262": {
+  "clube": "Q611653",
+  "estadio": "Q1369124",
+  "nomes": [
+   "Estadio Cartagonova",
+   "estadio Cartagonova",
+   "Estadio Municipal Cartagonova"
+  ],
+  "cidade": "Cartagena",
+  "cap": 15105,
+  "foto": {
+   "arquivo": "8/8f/Cartagonova_Stadium.jpg",
+   "ano": 2023,
+   "autor": "Alvarocoras10",
+   "licenca": "CC0"
+  }
+ },
+ "e715": {
+  "clube": "Q8812",
+  "estadio": "Q574565",
+  "nomes": [
+   "Estádio Nuevo Los Cármenes",
+   "Estadio Nuevo Los Cármeness",
+   "Nouveau stade de Los Cármenes",
+   "Nuevo Estadio de Los Cármenes",
+   "estadio Nuevo Los Cármenes",
+   "Nuevo Los Cármenes",
+   "Los Carmenes",
+   "Estadio Nuevo Los Cármenes",
+   "Los Cármenes",
+   "Estadio de Los Cármenes",
+   "Nuevo Los Carmenes",
+   "Estadio Nuevo Los Carmenes",
+   "Estadio Municipal Nuevo Los Carmenes",
+   "Estadio Municipal Nuevo Los Cármenes",
+   "Nuevo Estadio de Los Carmenes",
+   "Estadio de Los Carmenes"
+  ],
+  "cidade": "Granada",
+  "cap": 19436,
+  "foto": {
+   "arquivo": "5/5e/Estadio_Nuevo_Los_C%C3%A1rmenes.jpg",
+   "ano": 2019,
+   "autor": "JaviMartinez81",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e726": {
+  "clube": "Q11971",
+  "estadio": "Q1369197",
+  "nomes": [
+   "Estádio El Alcoraz",
+   "Estadio El Alcoraz",
+   "estadio El Alcoraz",
+   "El Alcoraz",
+   "Estadio El Alcoraz (Huesca)",
+   "Alcoraz"
+  ],
+  "cidade": "Huesca",
+  "cap": 9000,
+  "foto": {
+   "arquivo": "9/94/Alcoraz%2C_Uesca.jpg",
+   "ano": 2011,
+   "autor": "Willtron",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e534": {
+  "clube": "Q11979",
+  "estadio": "Q991419",
+  "nomes": [
+   "Estádio Gran Canaria",
+   "Gran Canaria Stadium",
+   "Estadio de Gran Canaria",
+   "estadio de Gran Canaria",
+   "Estadio Gran Canaria"
+  ],
+  "cidade": "Las Palmas de Gran Canaria",
+  "cap": 32392,
+  "foto": {
+   "arquivo": "9/9e/Estadio_Gran_Canaria.jpg",
+   "ano": 2021,
+   "autor": "Merelun",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e537": {
+  "clube": "Q856119",
+  "estadio": "Q1369462",
+  "nomes": [
+   "Estádio Municipal de Butarque",
+   "Estadio Municipal de Butarque",
+   "stadio municipale Butarque",
+   "Estadio Butarque",
+   "Estadio de Butarque",
+   "Estadio municipal de butarque"
+  ],
+  "cidade": "Leganés",
+  "cap": 11454,
+  "foto": {
+   "arquivo": "9/98/CD_Legan%C3%A9s_2-0_Elche_CF_2024.jpg",
+   "ano": 2024,
+   "autor": "Miguelazo84",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e535": {
+  "clube": "Q8857",
+  "estadio": "Q695879",
+  "nomes": [
+   "Estádio La Rosaleda",
+   "La Rosaleda Stadium",
+   "Estadio La Rosaleda",
+   "Stadio La Rosaleda",
+   "stade de La Rosaleda",
+   "La Rosaleda",
+   "Stade La Rosaleda"
+  ],
+  "cap": 30778,
+  "foto": {
+   "arquivo": "a/ad/IMG-20220228-WA0055.jpg",
+   "ano": 2022,
+   "autor": "Meloptido",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e799": {
+  "clube": "Q11997",
+  "estadio": "Q1348065",
+  "nomes": [
+   "Estádio Municipal de Anduva",
+   "Estadio Municipal de Anduva",
+   "Estadio de Anduva",
+   "Estadio Anduva",
+   "Municipal Stadium of Anduva"
+  ],
+  "cidade": "Miranda de Ebro",
+  "cap": 6000,
+  "foto": {
+   "arquivo": "d/df/General_Anduva.jpg",
+   "ano": 2019,
+   "autor": "Asturkian",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e9409": {
+  "clube": "Q843396",
+  "estadio": "Q3327491",
+  "nomes": [
+   "Municipal Stadium of A Malata",
+   "Estadio Municipal de A Malata",
+   "stade de A Malata",
+   "Stadio municipale de A Malata",
+   "Estadio de Fútbol de A Malata",
+   "La Malata",
+   "Estadio del Racing",
+   "Malata",
+   "Estadio del Racing de Ferrol",
+   "Estadio da Malata",
+   "Estadio de A Malata",
+   "A Malata",
+   "Estadio del Ferrol",
+   "A Malata Municipal Stadium"
+  ],
+  "cap": 11669,
+  "foto": {
+   "arquivo": "1/15/AMalata.jpg",
+   "ano": 2023,
+   "autor": "Usuario20023",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e4665": {
+  "clube": "Q12236",
+  "estadio": "Q195391",
+  "nomes": [
+   "Campos de Sport de El Sardinero",
+   "stade El Sardinero",
+   "El Sardinero",
+   "Estadio de El Sardinero",
+   "Estadio del Sardinero",
+   "Campos de Sport del Sardinero",
+   "Stadio El Sardinero",
+   "Estadio El Sardinero"
+  ],
+  "cidade": "Santander",
+  "cap": 23,
+  "foto": {
+   "arquivo": "d/d0/Fachada_oeste_Campos_de_Sport_de_El_Sardinero.jpg",
+   "ano": 2025,
+   "autor": "Emilio Gómez Fernández",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e731": {
+  "clube": "Q12278",
+  "estadio": "Q929315",
+  "nomes": [
+   "El Molinón",
+   "El Molinón-Enrique Castro Quini",
+   "stade El Molinón",
+   "Estadio El Molinón-Enrique Castro Quini",
+   "stadio El Molinón",
+   "Estadio Municipal El Molinón",
+   "Estadio El Molinón",
+   "Estadio El Molinon",
+   "Estadio Municipal El Molinon",
+   "El Molinon",
+   "Stadio Municipale El Molinón"
+  ],
+  "cidade": "Gijón",
+  "cap": 29371,
+  "foto": {
+   "arquivo": "f/f7/Estadio_El_Molin%C3%B3n.jpg",
+   "ano": 2018,
+   "autor": "Diario El Comercio - Gijón",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e719": {
+  "clube": "Q216661",
+  "estadio": "Q255447",
+  "nomes": [
+   "Estádio Heliodoro Rodríguez López",
+   "Estadio Heliodoro Rodríguez López",
+   "stade Heliodoro-Rodríguez-López",
+   "estadio Heliodoro Rodríguez López",
+   "Estadio de Tenerife",
+   "Estadio Heliodoro Rodriguez Lopez"
+  ],
+  "cidade": "Santa Cruz de Tenerife",
+  "cap": 21732,
+  "foto": {
+   "arquivo": "4/47/Estadio_Heliodoro.jpg",
+   "ano": 2018,
+   "autor": "JUAN BLAS tenerife",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e720": {
+  "clube": "Q10319",
+  "estadio": "Q151816",
+  "nomes": [
+   "Estádio José Zorrilla",
+   "Estadio Nuevo José Zorrilla",
+   "stade José-Zorrilla",
+   "Estadio José Zorrilla",
+   "stadio José Zorrilla",
+   "Stade José Zorrilla",
+   "Estadio José Zorrila",
+   "Nuevo Estadio Municipal José Zorrilla",
+   "Estadio Jose Zorrilla",
+   "Nuevo Estadio José Zorrilla",
+   "Nuevo José Zorrilla",
+   "Nuevo Estadio Municipal Jose Zorrilla",
+   "Nuevo Jose Zorrilla",
+   "Nuevo Estadio Jose Zorrilla",
+   "Estadio Nuevo Jose Zorrilla"
+  ],
+  "cidade": "Valladolid",
+  "cap": 27618,
+  "foto": {
+   "arquivo": "2/23/Valladolid-Lugo_02-05-2022.jpg",
+   "ano": 2022,
+   "autor": "Goldorak",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e732": {
+  "clube": "Q10308",
+  "estadio": "Q137918892",
+  "nomes": [
+   "Novo estádio La Romareda",
+   "New Stadium La Romareda",
+   "Nuevo estadio de la Romareda",
+   "Nouveau stade Romareda",
+   "Nuovo stadio La Romareda",
+   "Nueva Romareda",
+   "La Romareda",
+   "Romareda",
+   "estadio de la Romareda",
+   "Ibercaja Romareda",
+   "Romareda Ibercaja",
+   "La Nueva Romareda",
+   "New Romareda",
+   "New Romareda stadium",
+   "Romareda stadium"
+  ],
+  "cidade": "Saragoça",
+  "cap": 43110
+ },
+ "e77": {
+  "clube": "Q845137",
+  "estadio": "Q387213",
+  "nomes": [
+   "Stade Raymond Kopa",
+   "stade Raymond-Kopa",
+   "stadio Raymond Kopa",
+   "Stade Jean-Bouin",
+   "Jean-Bouin Stadium",
+   "stade Jean Bouin",
+   "complexe Sportif Jean Bouin d'Angers",
+   "Stadio Jean Bouin (Angers)",
+   "Stade Raymond-Kopa"
+  ],
+  "cidade": "Angers",
+  "cap": 18000,
+  "foto": {
+   "arquivo": "f/fb/Stade_Jean_Bouin_Angers_2.JPG",
+   "ano": 2009,
+   "autor": "M. Mouchoir",
+   "licenca": "Public domain"
+  }
+ },
+ "e108": {
+  "clube": "Q182876",
+  "estadio": "Q1347183",
+  "nomes": [
+   "Stade de l'Abbé-Deschamps",
+   "Estadio de l'Abbé-Deschamps",
+   "stadio Abbé Deschamps",
+   "Stade l'abbé-deschamps",
+   "Stade de l'Abbé Deschamps",
+   "Stade Abbé Deschamps",
+   "Stade de l'Abbe-Deschamps",
+   "Stade de la Route de Vaux",
+   "Stade Abbé-Deschamps",
+   "Stade de l'Abbe Deschamps",
+   "Estadio de l'Abbé Deschamps",
+   "Estadio de l'Abbe-Deschamps",
+   "Estadio de l'Abbe Deschamps",
+   "Stadio Abbé Deschamps",
+   "Stade Abbé deschamps"
+  ],
+  "cidade": "Auxerre",
+  "cap": 18541,
+  "foto": {
+   "arquivo": "0/06/HonneurTennis_-_Stade_de_l%27Abb%C3%A9-Deschamps.JPG",
+   "ano": 2015,
+   "autor": "Vicente.Mtp",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e111": {
+  "clube": "Q328658",
+  "estadio": "Q219462",
+  "nomes": [
+   "Stade Océane",
+   "stade Océane",
+   "Grand Stade du Havre",
+   "Stade Oceane"
+  ],
+  "cidade": "Le Havre",
+  "cap": 33000,
+  "foto": {
+   "arquivo": "e/e5/Br%C3%A9sil_Ghana_au_Havre.jpg",
+   "ano": 2022,
+   "autor": "AxelCFC",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e116": {
+  "clube": "Q191843",
+  "estadio": "Q854122",
+  "nomes": [
+   "Stade Félix-Bollaert",
+   "Stade Bollaert-Delelis",
+   "stade Bollaert-Delelis",
+   "Stade Félix Bollaert",
+   "stadio Bollaert-Delelis",
+   "Stade félix bollaert",
+   "Estádio Félix Bollaert",
+   "Stade Felix-Bollaert",
+   "Stade Bollaert",
+   "Stade Felix Bollaert",
+   "Stadio Félix-Bollaert",
+   "stadio felix bollaert",
+   "stade felix bollaert"
+  ],
+  "cidade": "Lens",
+  "cap": 38223,
+  "foto": {
+   "arquivo": "6/6d/Stade_Bollaert_Delelis.JPG",
+   "ano": 2015,
+   "autor": "Liondartois",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e79": {
+  "clube": "Q19516",
+  "estadio": "Q1410402",
+  "nomes": [
+   "Stade Pierre-Mauroy",
+   "Pierre Mauroy Stadium",
+   "stade Pierre-Mauroy",
+   "Estadio Pierre Mauroy",
+   "stadio Pierre Mauroy",
+   "Grand Stade Lille Metropole",
+   "Decathlon Arena",
+   "Stade Pierre Mauroy",
+   "Grand Stade Lille Métropole"
+  ],
+  "cidade": "Villeneuve-d'Ascq",
+  "cap": 50000,
+  "foto": {
+   "arquivo": "a/aa/Lille_vs_PSG_2019_-_Stade_Pierre_Mauroy.jpg",
+   "ano": 2019,
+   "autor": "Liondartois",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e97": {
+  "clube": "Q48911",
+  "estadio": "Q39189",
+  "nomes": [
+   "Stade du Yves Allainmat",
+   "Stade du Moustoir",
+   "stade du Moustoir",
+   "Stade du moustoir",
+   "Stade Yves Allainmat",
+   "Stade Yves-Allainmat",
+   "Stade d'Honneur Yves Allainnat"
+  ],
+  "cidade": "Lorient",
+  "cap": 19010,
+  "foto": {
+   "arquivo": "b/b1/Stade_du_Moustoir.jpg",
+   "ano": 2019,
+   "autor": "NORMOTE",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e80": {
+  "clube": "Q704",
+  "estadio": "Q8507",
+  "nomes": [
+   "Parc Olympique Lyonnais",
+   "Parc Olympique lyonnais",
+   "Parco dell’Olympique Lione",
+   "OL Land",
+   "stade des Lumières",
+   "Groupama Stadium",
+   "Parc_Olympique_lyonnais",
+   "stade de Décines",
+   "Stade des Lumières",
+   "Grand Stade de Lyon",
+   "Stade des Lumieres",
+   "Stade de Lyon",
+   "Parc OL"
+  ],
+  "cidade": "Décines-Charpieu",
+  "cap": 59286,
+  "foto": {
+   "arquivo": "2/20/Olympique_lyonnais_-_Stade_rennais%2C_demi-finale_de_Coupe_de_France_2019.jpg",
+   "ano": 2019,
+   "autor": "Sebleouf",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e81": {
+  "clube": "Q132885",
+  "estadio": "Q202150",
+  "nomes": [
+   "Stade Vélodrome",
+   "stade Vélodrome",
+   "stadio Vélodrome",
+   "Orange Vélodrome",
+   "Vélodrome",
+   "Orange Velodrome",
+   "Stade Velodrome",
+   "Velodromo de Marsella",
+   "Velódromo de Marsella",
+   "Velodrome",
+   "Estádio Vélodrome",
+   "Cepac Velodrome"
+  ],
+  "cap": 67394,
+  "foto": {
+   "arquivo": "a/a6/Stade_V%C3%A9lodrome_closeup.jpg",
+   "ano": 2021,
+   "autor": "Bernard Ddd",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e112": {
+  "clube": "Q221525",
+  "estadio": "Q1483409",
+  "nomes": [
+   "Stade Municipal Saint-Symphorien",
+   "Stade Saint-Symphorien",
+   "stade Saint-Symphorien",
+   "stadio Saint Symphorien",
+   "Stade Saint Symphorien"
+  ],
+  "cidade": "Longeville-lès-Metz",
+  "cap": 26671,
+  "foto": {
+   "arquivo": "3/3b/Match_Football_FC_Metz_x_FC_Nantes_-_Stade_Saint_Symphorien_-_Longeville-l%C3%A8s-Metz_%28FR57%29_-_2022-02-27_-_16.jpg",
+   "ano": 2022,
+   "autor": "Chabe01",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e91": {
+  "clube": "Q180305",
+  "estadio": "Q318851",
+  "nomes": [
+   "Stade Louis II",
+   "stade Louis-II",
+   "Estadio Luis II",
+   "Stadio Louis II",
+   "stade louis-II",
+   "Louis II Stadium",
+   "Estádio Louis II"
+  ],
+  "cidade": "Fontvieille",
+  "cap": 18523,
+  "foto": {
+   "arquivo": "3/30/Monaco_Stade_Louis-II_1.jpg",
+   "ano": 2016,
+   "autor": "Валерий Дед",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "e83": {
+  "clube": "Q192071",
+  "estadio": "Q1053455",
+  "nomes": [
+   "Stade de la Beaujoire",
+   "stade de la Beaujoire",
+   "stadio della Beaujoire",
+   "Beaujoire",
+   "La Beaujoire",
+   "Tribune Loire",
+   "stade de la Beaujoire Louis-Fonteneau",
+   "stade de la Beaujoire - Louis Fonteneau",
+   "stade Louis-Fonteneau",
+   "Stadio La Beaujoire",
+   "Stadio Louis Fonteneau",
+   "stadio la beaujoire-fonteneau",
+   "stadio fonteneau",
+   "la beaujoire",
+   "Tribune",
+   "Stade la Beaujoire Louis Fonteneau"
+  ],
+  "cidade": "Nantes",
+  "cap": 35318,
+  "foto": {
+   "arquivo": "4/4d/Match_Football_FC_Nantes_x_RC_Lens_Stade_Beaujoire_-_Nantes_%28FR44%29_-_2022-09-18_-_51.jpg",
+   "ano": 2022,
+   "autor": "Chabe01",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e84": {
+  "clube": "Q185163",
+  "estadio": "Q127372",
+  "nomes": [
+   "Allianz Riviera",
+   "Stade de Nice"
+  ],
+  "cidade": "Nice",
+  "cap": 36178,
+  "foto": {
+   "arquivo": "b/bf/Allianzcoupdenvoi.jpg",
+   "ano": 2013,
+   "autor": "Mirasol",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e114": {
+  "clube": "Q1051013",
+  "estadio": "Q541391",
+  "nomes": [
+   "Stade Sébastien Charléty",
+   "Stade Charléty",
+   "stade Charléty",
+   "stadio Charléty",
+   "Estadio Charléty",
+   "Stadio Charlety",
+   "Stade Sebastien Charlety",
+   "Stade Charlety",
+   "Charléty"
+  ],
+  "cidade": "13.º arrondissement de Paris",
+  "cap": 20000,
+  "foto": {
+   "arquivo": "e/eb/Paris_Stade_S%C3%A9bastien_Charl%C3%A9ty.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e85": {
+  "clube": "Q483020",
+  "estadio": "Q193431",
+  "nomes": [
+   "Parc des Princes",
+   "Parque de los Príncipes",
+   "Parco dei Principi",
+   "Parc-des-Princes",
+   "Boulogne rouge",
+   "Stade du Parc des Princes",
+   "Parque de los Principes",
+   "Parque dos Príncipes",
+   "Parc des princes"
+  ],
+  "cidade": "16.º arrondissement de Paris",
+  "cap": 47930,
+  "foto": {
+   "arquivo": "2/22/Parc_des_Princes_depuis_le_parcage_visiteurs_07.jpg",
+   "ano": 2026,
+   "autor": "Zakarie Faibis",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e94": {
+  "clube": "Q19509",
+  "estadio": "Q1121760",
+  "nomes": [
+   "Stade de la Route de Lorient",
+   "Roazhon Park",
+   "stade de la Route de Lorient",
+   "Stade de la route de Lorient",
+   "Lorient road stadium",
+   "Rouete de Lorient",
+   "Rouete de lorient"
+  ],
+  "cidade": "Rennes",
+  "cap": 31127,
+  "foto": {
+   "arquivo": "d/d0/Le_Roazhon_Park_de_jour_en_2021.jpg",
+   "ano": 2021,
+   "autor": "Futurhit12",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e106": {
+  "clube": "Q218372",
+  "estadio": "Q1432517",
+  "nomes": [
+   "Stade Francis-Le Blé",
+   "stade Francis-Le Blé",
+   "stadio Francis-Le Blé",
+   "Stade Francis-Le Ble",
+   "Stade Francis le Blé"
+  ],
+  "cidade": "Brest",
+  "cap": 15097,
+  "foto": {
+   "arquivo": "f/fe/Vue_panoramique_du_stade_depuis_tribune_Eurodif.jpg",
+   "ano": 2011,
+   "autor": "Romscape",
+   "licenca": "CC0"
+  }
+ },
+ "e95": {
+  "clube": "Q126334",
+  "estadio": "Q374883",
+  "nomes": [
+   "Stade de la Meinau",
+   "stadio della Meinau",
+   "stade de la Meinau",
+   "la Meineau",
+   "Stade de la Meineau"
+  ],
+  "cidade": "Estrasburgo",
+  "cap": 26109,
+  "foto": {
+   "arquivo": "f/f1/Stade_de_la_Meinau_-_Vue_depuis_les_gradins_-_pelouse_%281%29.jpg",
+   "ano": 2018,
+   "autor": "Gzen92",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e96": {
+  "clube": "Q19518",
+  "estadio": "Q738044",
+  "nomes": [
+   "Stadium Municipal de Toulouse",
+   "Stadium Municipal",
+   "Stadium municipal de Toulouse",
+   "Stade de Toulouse",
+   "Stadium",
+   "Stade Municipal de Toulouse",
+   "Stadium de Toulouse",
+   "Stadium municipal",
+   "petit Wembley",
+   "Estadio Municipal",
+   "Stadio Municipale di Tolosa"
+  ],
+  "cidade": "Toulouse",
+  "cap": 33150,
+  "foto": {
+   "arquivo": "e/e9/Stadium-Lory.jpg",
+   "ano": 2020,
+   "autor": "Laurie Laberinto",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e87": {
+  "clube": "Q866884",
+  "estadio": "Q1568249",
+  "nomes": [
+   "Stade de la Licorne",
+   "stade de la Licorne",
+   "Estadio de la Licorne",
+   "stade Crédit Agricole la Licorne",
+   "Stade de la Licorne (Structurant)"
+  ],
+  "cidade": "Amiens",
+  "cap": 12097,
+  "foto": {
+   "arquivo": "2/28/Lens_-_Evian_%2814-02-2015%29_47.jpg",
+   "ano": 2015,
+   "autor": "Supporterhéninois",
+   "licenca": "CC0"
+  }
+ },
+ "e3012": {
+  "clube": "Q1140695",
+  "estadio": "Q428115",
+  "nomes": [
+   "Parc des Sports",
+   "Parc des Sports, Annecy",
+   "parc des Sports",
+   "Parc des Sports d'Annecy"
+  ],
+  "cidade": "Annecy",
+  "cap": 15714,
+  "foto": {
+   "arquivo": "9/9f/Parc_des_Sports_d%27Annecy_Manpower_1.jpg",
+   "ano": 2011,
+   "autor": "Olivier G. pour psgmag.net sur le compte flickr PSGMAG.NET",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e1305": {
+  "clube": "Q208399",
+  "estadio": "Q1434942",
+  "nomes": [
+   "Stade Armand Cesari",
+   "stade Armand-Cesari",
+   "stade Armand Cesari",
+   "Armand Cesari Stadium",
+   "Stade Armand cesari",
+   "estádio Armand Cesari"
+  ],
+  "cidade": "Furiani",
+  "cap": 16000,
+  "foto": {
+   "arquivo": "4/4e/Stade_Armand-Cesari_vu_du_ciel.jpg",
+   "ano": 2013,
+   "autor": "",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1299": {
+  "clube": "Q309400",
+  "estadio": "Q2067371",
+  "nomes": [
+   "Stade de la Libération",
+   "stade de la Libération",
+   "stadio de la Libération",
+   "Stade de la Liberation"
+  ],
+  "cidade": "Bolonha-sobre-o-Mar",
+  "cap": 6600,
+  "foto": {
+   "arquivo": "e/e7/Boulogne-sur-Mer_Stade_de_la_Liberation_%285%29.jpg",
+   "ano": 2009,
+   "autor": "User:Jarlhelm",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e99": {
+  "clube": "Q870182",
+  "estadio": "Q1128263",
+  "nomes": [
+   "Stade Gabriel-Montpied",
+   "Stade Gabriel Montpied",
+   "stade Gabriel-Montpied",
+   "stadio Gabriel Montpied"
+  ],
+  "cidade": "Clermont-Ferrand",
+  "cap": 11980,
+  "foto": {
+   "arquivo": "7/78/Stade_Gabriel-Montpied%2C_tribune_Limagne_2017-06-25.jpg",
+   "ano": 2017,
+   "autor": "Daxipedia",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1304": {
+  "clube": "Q1815297",
+  "estadio": "Q2325881",
+  "nomes": [
+   "Stade Marcel Tribut",
+   "stade Marcel-Tribut",
+   "Stadio Marcel Tribut",
+   "Stade Marcel-Tribut",
+   "Stade Tribut",
+   "Stade marcel-tribut"
+  ],
+  "cidade": "Dunquerque",
+  "cap": 4933,
+  "foto": {
+   "arquivo": "9/91/Tribut123..jpg",
+   "ano": 2022,
+   "autor": "Victor SV 1",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e110": {
+  "clube": "Q501693",
+  "estadio": "Q2001732",
+  "nomes": [
+   "Stade de l'Aube",
+   "stade de l'Aube"
+  ],
+  "cidade": "Troyes",
+  "cap": 20400,
+  "foto": {
+   "arquivo": "b/b6/Stade_de_L%27Aube.jpeg",
+   "ano": 2013,
+   "autor": "User:GodOfKittens",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e101": {
+  "clube": "Q209509",
+  "estadio": "Q2299298",
+  "nomes": [
+   "Stade des Alpes",
+   "stade des Alpes",
+   "Stade d'Agglomération"
+  ],
+  "cidade": "Grenoble",
+  "cap": 20068,
+  "foto": {
+   "arquivo": "3/39/Grenoble-Clermont.jpg",
+   "ano": 2008,
+   "autor": "Milky",
+   "licenca": "FAL"
+  }
+ },
+ "e90": {
+  "clube": "Q459148",
+  "estadio": "Q1817621",
+  "nomes": [
+   "Stade du Roudourou",
+   "Stade de Roudourou",
+   "stade de Roudourou",
+   "Stadio di Roudourou",
+   "Stade Municipal de Roudourou",
+   "stade du Roudourou"
+  ],
+  "cidade": "Guingamp",
+  "cap": 18250,
+  "foto": {
+   "arquivo": "2/20/Roudourou-ensemble.JPG",
+   "ano": 2015,
+   "autor": "Presko",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e433": {
+  "clube": "Q760736",
+  "estadio": "Q1128228",
+  "nomes": [
+   "Stade Francis-Le-Basser",
+   "Stade Francis Le Basser",
+   "stade Francis-Le-Basser",
+   "Stadio Francis Le Basser",
+   "Stade Francis-Le Basser",
+   "Parc Municipal des Sports - Stade Francis le Basser"
+  ],
+  "cidade": "Laval",
+  "cap": 11107,
+  "foto": {
+   "arquivo": "9/91/STADE_FRANCIS_LE_BASSER.jpg",
+   "ano": 2022,
+   "autor": "Pierrotd49",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1298": {
+  "clube": "Q210864",
+  "estadio": "Q1862372",
+  "nomes": [
+   "MMArena",
+   "stade Marie-Marvingt",
+   "stadio Marie Marvingt",
+   "estadio Marie Marvingt",
+   "Complexe sportif d'Antarès",
+   "Stade MMA",
+   "Stade Mma Arena",
+   "Stade Le Mans"
+  ],
+  "cidade": "Le Mans",
+  "cap": 25000,
+  "foto": {
+   "arquivo": "3/3d/Le_mans_fc_laval.jpg",
+   "ano": 2011,
+   "autor": "Broken72",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e82": {
+  "clube": "Q19513",
+  "estadio": "Q815833",
+  "nomes": [
+   "Stade de la Mosson",
+   "stadio della Mosson",
+   "stade de la Mosson",
+   "Stadio de la Mosson",
+   "Stadio La Mosson",
+   "la Mosson",
+   "Stade de la Mosson — Mondial98",
+   "Complexe Sportif du Stade de la Mosson"
+  ],
+  "cidade": "Montpellier",
+  "cap": 32900,
+  "foto": {
+   "arquivo": "e/eb/Australie-Fidji.4.JPG",
+   "ano": 2007,
+   "autor": "Ben.83",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e102": {
+  "clube": "Q19523",
+  "estadio": "Q1341607",
+  "nomes": [
+   "Stade Marcel Picot",
+   "stade Marcel-Picot",
+   "stadio Marcel Picot",
+   "Parc des Sports du Pont d'Essey",
+   "Stade du Parc des Sports du Pont d'Essey",
+   "Stade du Parc des Sports du Pont d’Essey",
+   "Parc des Sports du Pont d’Essey"
+  ],
+  "cidade": "Tomblaine",
+  "cap": 20087,
+  "foto": {
+   "arquivo": "d/d9/Stade_Marcel_Picot1.jpg",
+   "ano": 2019,
+   "autor": "Ketounette",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1297": {
+  "clube": "Q288419",
+  "estadio": "Q63975205",
+  "nomes": [
+   "Nouste Camp",
+   "Stade Nouste Camp"
+  ],
+  "cidade": "Bizanos",
+  "cap": null,
+  "foto": {
+   "arquivo": "8/81/Nouste_Camp_-_23-09-2023.jpg",
+   "ano": 2023,
+   "autor": "Gi113n",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e104": {
+  "clube": "Q522283",
+  "estadio": "Q1320249",
+  "nomes": [
+   "Stade Bauer",
+   "Stade de Paris",
+   "stade Bauer",
+   "Stadio Bauer",
+   "Stade de paris"
+  ],
+  "cidade": "Saint-Ouen-sur-Seine",
+  "cap": 8000,
+  "foto": {
+   "arquivo": "7/74/Match_Football_Red_Star_FC_x_FBBP01_-_Stade_Bauer_-_Saint-Ouen-sur-Seine_%28FR93%29_-_2022-10-12_-_1.jpg",
+   "ano": 2022,
+   "autor": "Chabe01",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e93": {
+  "clube": "Q208228",
+  "estadio": "Q530735",
+  "nomes": [
+   "Stade Auguste-Delaune",
+   "Stade Auguste Delaune",
+   "stade Auguste-Delaune",
+   "Stadio Auguste Delaune",
+   "Stadium Auguste Delaune",
+   "Stade Auguste Delaune de Reims"
+  ],
+  "cidade": "Reims",
+  "cap": 21684,
+  "foto": {
+   "arquivo": "0/0b/Stade_Auguste_Delaune_-_Reims_%28FR51%29_-_2024-01-28_-_6.jpg",
+   "ano": 2024,
+   "autor": "Chabe01",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1301": {
+  "clube": "Q292231",
+  "estadio": "Q2325894",
+  "nomes": [
+   "Stade Paul-Lignon",
+   "stade Paul-Lignon",
+   "stade Paul Lignon",
+   "complexe sportif de Paul Lignon"
+  ],
+  "cidade": "Rodez",
+  "cap": 6761,
+  "foto": {
+   "arquivo": "7/7e/Rodez_AF_v_FC_Nantes_B%2C_31_March_2007.jpg",
+   "ano": 2007,
+   "autor": "Sanguinez",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e1063": {
+  "clube": "Q19521",
+  "estadio": "Q861000",
+  "nomes": [
+   "Stade Geoffroy-Guichard",
+   "stade Geoffroy-Guichard",
+   "stadio Geoffroy Guichard",
+   "Geoffroy-Guichard",
+   "Stade Geoffroy Guichard",
+   "Le Chaudron",
+   "Le Chaudron vert",
+   "Stadio Geoffroy-Guichard",
+   "Le chaudron vert"
+  ],
+  "cidade": "Saint-Étienne",
+  "cap": 41965,
+  "foto": {
+   "arquivo": "9/91/Match_ASSE_x_OL_-_Stade_Geoffroy-Guichard_-_6_octobre_2019_-_St_%C3%89tienne_Loire_5.jpg",
+   "ano": 2019,
+   "autor": "Chabe01",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e42": {
+  "clube": "Q9617",
+  "estadio": "Q163995",
+  "nomes": [
+   "Emirates Stadium",
+   "Emirates St.",
+   "Estádio Emirados",
+   "Estádio Emirates",
+   "Ashburton Grove",
+   "The Emirates Stadium",
+   "L'Emirates",
+   "Arsenal Stadium",
+   "The Emirates"
+  ],
+  "cidade": "Islington",
+  "cap": 60338,
+  "foto": {
+   "arquivo": "2/29/London_Emirates_Stadium_arsenal.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e66": {
+  "clube": "Q18711",
+  "estadio": "Q175339",
+  "nomes": [
+   "Villa Park",
+   "Aston Lower Grounds"
+  ],
+  "cidade": "Birmingham",
+  "cap": 42640,
+  "foto": {
+   "arquivo": "f/fe/Birmingham_aston_villa_park_stadium.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e35": {
+  "clube": "Q19568",
+  "estadio": "Q619094",
+  "nomes": [
+   "Dean Court",
+   "Fitness First Stadium",
+   "Vitality Stadium"
+  ],
+  "cidade": "Bournemouth",
+  "cap": 12000,
+  "foto": {
+   "arquivo": "b/b9/Deancourt_14092013_vblackpool.jpg",
+   "ano": 2013,
+   "autor": "Matthew Jackson",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e55": {
+  "clube": "Q19571",
+  "estadio": "Q4961609",
+  "nomes": [
+   "Brentford Community Stadium",
+   "Gtech Community Stadium"
+  ],
+  "foto": {
+   "arquivo": "f/ff/Brentford_Community_Stadium_2020.jpg",
+   "ano": 2020,
+   "autor": "AndyScott",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e51": {
+  "clube": "Q19453",
+  "estadio": "Q619409",
+  "nomes": [
+   "Falmer Stadium",
+   "Brighton Community Stadium",
+   "AMEX Arena",
+   "American Express Community Stadium",
+   "Amex Stadium"
+  ],
+  "cap": 31800,
+  "foto": {
+   "arquivo": "b/bb/Falmer_Stadium_-_night.jpg",
+   "ano": 2011,
+   "autor": "Dominic Alves from Brighton, England",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e44": {
+  "clube": "Q19458",
+  "estadio": "Q683112",
+  "nomes": [
+   "Turf Moor"
+  ],
+  "cidade": "Burnley",
+  "cap": 22546,
+  "foto": {
+   "arquivo": "f/f0/Turf_Moor_-_Harry_Potts_Way_%28east%29.jpg",
+   "ano": 2021,
+   "autor": "Trappedinburnley",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e49": {
+  "clube": "Q9616",
+  "estadio": "Q171458",
+  "nomes": [
+   "Stamford Bridge",
+   "The Bridge"
+  ],
+  "cap": 41875,
+  "foto": {
+   "arquivo": "8/8f/London_Stamford_Bridge.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e52": {
+  "clube": "Q19467",
+  "estadio": "Q1066373",
+  "nomes": [
+   "Selhurst Park"
+  ],
+  "cap": 26255,
+  "foto": {
+   "arquivo": "4/47/London_Selhurst_Park_crystal_palace_stadium_aerialview.JPG",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e45": {
+  "clube": "Q5794",
+  "estadio": "Q29347805",
+  "nomes": [
+   "Everton Stadium",
+   "Hill Dickinson Stadium"
+  ],
+  "cidade": "Liverpool",
+  "cap": 52769,
+  "foto": {
+   "arquivo": "0/01/Hilldickinsonstadium.jpg",
+   "ano": 2025,
+   "autor": "Everton FC",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e36": {
+  "clube": "Q18708",
+  "estadio": "Q318043",
+  "nomes": [
+   "Craven Cottage"
+  ],
+  "cap": 25700,
+  "foto": {
+   "arquivo": "4/4b/Craven_Cottage_%28Fulham%29.jpg",
+   "ano": 2026,
+   "autor": "Quintin Soloviev",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e63": {
+  "clube": "Q1128631",
+  "estadio": "Q619505",
+  "nomes": [
+   "Elland Road",
+   "Elland Road Stadium"
+  ],
+  "cap": 37792,
+  "foto": {
+   "arquivo": "7/7d/Elland_Road_2023_cropped.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler , cropped by Blackcat",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e40": {
+  "clube": "Q1130849",
+  "estadio": "Q45671",
+  "nomes": [
+   "Anfield",
+   "Stade Anfield",
+   "Anfield Road",
+   "Estádio Anfield",
+   "Anfield Stadium",
+   "The Anfield",
+   "Liverpool Stadium"
+  ],
+  "cidade": "Anfield",
+  "cap": 61276,
+  "foto": {
+   "arquivo": "1/1e/Anfield_stadium_in_May_2024.jpg",
+   "ano": 2024,
+   "autor": "FYI2023",
+   "licenca": "CC0"
+  }
+ },
+ "e50": {
+  "clube": "Q50602",
+  "estadio": "Q48159",
+  "nomes": [
+   "City of Manchester Stadium",
+   "Etihad Stadium",
+   "Estadio Ciudad de Mánchester",
+   "Estadio Ciudad de Manchester",
+   "Manchester Stadium",
+   "Eithad Stadium",
+   "COMS",
+   "Eastlands",
+   "Estádio City of Manchester",
+   "Docklands Stadium"
+  ],
+  "cap": 52900,
+  "foto": {
+   "arquivo": "2/27/City_of_Manchester_Stadium_2023_cropped.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler , cropped by Blackcat",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e33": {
+  "clube": "Q18656",
+  "estadio": "Q83457",
+  "nomes": [
+   "Estádio Old Trafford",
+   "Old Trafford",
+   "Estadio de Old Trafford",
+   "Teatro de los Suenos",
+   "Teatro de los Sueños",
+   "Estadio Sir Alexander Chapman Ferguson",
+   "El Teatro de los Sueños",
+   "El Teatro de los Suenos",
+   "Old trafford",
+   "Theatre of Dreams",
+   "Old Trafford Stadium",
+   "Manchester United Stadium"
+  ],
+  "cidade": "Inglaterra",
+  "cap": 75731,
+  "foto": {
+   "arquivo": "e/ed/Manchester_United_Old_Trafford.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e34": {
+  "clube": "Q18716",
+  "estadio": "Q191774",
+  "nomes": [
+   "St. James' Park",
+   "St James’ Park",
+   "St James' Park",
+   "St. James Park",
+   "St James Park",
+   "st james park"
+  ],
+  "cidade": "Newcastle upon Tyne",
+  "cap": 52305,
+  "foto": {
+   "arquivo": "a/a2/Newcastle_st-james-park_stadium.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e65": {
+  "clube": "Q19490",
+  "estadio": "Q593446",
+  "nomes": [
+   "City Ground",
+   "The City Ground"
+  ],
+  "cidade": "Rushcliffe",
+  "cap": 30404,
+  "foto": {
+   "arquivo": "a/ae/CityGroundFromAboveTrentBridgeCricketGround.jpg",
+   "ano": 2024,
+   "autor": "Stadisimo",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e746": {
+  "clube": "Q18739",
+  "estadio": "Q31969",
+  "nomes": [
+   "Stadium of Light"
+  ],
+  "cidade": "Sunderland",
+  "cap": 48339,
+  "foto": {
+   "arquivo": "b/b1/Sunderland_stadium_of_light.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e47": {
+  "clube": "Q18741",
+  "estadio": "Q55074091",
+  "nomes": [
+   "Tottenham Hotspur Stadium",
+   "New White Hart Lane",
+   "Tottenham Stadium"
+  ],
+  "cidade": "Tottenham",
+  "cap": 62850,
+  "foto": {
+   "arquivo": "b/be/London_Tottenham_Hotspur_Stadium.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e48": {
+  "clube": "Q18747",
+  "estadio": "Q172190",
+  "nomes": [
+   "Estádio Olímpico de Londres",
+   "London Stadium",
+   "stade de Londres",
+   "Estadio Olímpico de Londres",
+   "stade olympique de Londres",
+   "London Olympic Stadium",
+   "London Olympic Centre",
+   "Estadio Olimpico de Londres",
+   "Olympic Stadium",
+   "Stadio Olimpico di Londra",
+   "Stadio Olimpico",
+   "Olympic Stadium in London",
+   "Olympic Stadium London"
+  ],
+  "cap": 62500,
+  "foto": {
+   "arquivo": "3/34/London_Olympic_Stadium_West_Ham.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e39": {
+  "clube": "Q19500",
+  "estadio": "Q380823",
+  "nomes": [
+   "Molineux Stadium",
+   "Estadio Molineux",
+   "Molineux Football Stadium",
+   "Molineux Soccer Stadium"
+  ],
+  "cidade": "Wolverhampton",
+  "cap": 30852,
+  "foto": {
+   "arquivo": "3/35/MolineuxStadium2022.jpg",
+   "ano": 2022,
+   "autor": "Bex Walton",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e67": {
+  "clube": "Q19446",
+  "estadio": "Q245085",
+  "nomes": [
+   "Ewood Park"
+  ],
+  "cidade": "Blackburn",
+  "cap": 31367,
+  "foto": {
+   "arquivo": "c/cc/Ewood_Park_2011.jpg",
+   "ano": 2011,
+   "autor": "Ronnie Macdonald from Chelmsford, United Kingdom",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e56": {
+  "clube": "Q19456",
+  "estadio": "Q726370",
+  "nomes": [
+   "Ashton Gate Stadium",
+   "Ashton Gate stadium",
+   "Ashton Gate"
+  ],
+  "cap": 27000,
+  "foto": {
+   "arquivo": "7/7d/Ashton_Gate_-_Lansdown_Stand.jpg",
+   "ano": 2018,
+   "autor": "Bailey8891",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e43": {
+  "clube": "Q18662",
+  "estadio": "Q867902",
+  "nomes": [
+   "Cardiff City Stadium",
+   "Stadiwm Dinas Caerdydd",
+   "Estádio Cardiff City"
+  ],
+  "cap": 33260,
+  "foto": {
+   "arquivo": "6/60/Ninian_Stand%2C_Cardiff_City_Stadium_-_Cardiff_City_v_West_Brom%2C_September_28%2C_2021.jpg",
+   "ano": 2021,
+   "autor": "Daniel",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e1346": {
+  "clube": "Q19580",
+  "estadio": "Q842077",
+  "nomes": [
+   "Ricoh Arena",
+   "Coventry Building Society Arena",
+   "City of Coventry Stadium",
+   "Estadio Ciudad de Coventry"
+  ],
+  "cidade": "Coventry",
+  "cap": 32609,
+  "foto": {
+   "arquivo": "c/ce/Coventry_Building_Society_Arena_november_2025.jpg",
+   "ano": 2025,
+   "autor": "Asj1977",
+   "licenca": "CC0"
+  }
+ },
+ "e69": {
+  "clube": "Q19470",
+  "estadio": "Q201612",
+  "nomes": [
+   "Pride Park Stadium",
+   "iPro Stadium"
+  ],
+  "cidade": "Derby",
+  "cap": 33597,
+  "foto": {
+   "arquivo": "3/3d/Derby_pride_park_stadium_derby_county.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e64": {
+  "clube": "Q19477",
+  "estadio": "Q630160",
+  "nomes": [
+   "KCOM Stadium",
+   "MKM Stadium",
+   "KC Stadium",
+   "Kingston Communications Stadium",
+   "Hull City Stadium"
+  ],
+  "cidade": "Kingston upon Hull",
+  "cap": 25400,
+  "foto": {
+   "arquivo": "d/d5/KCOM_Stadium.jpg",
+   "ano": 2018,
+   "autor": "Kai Connell",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e57": {
+  "clube": "Q9653",
+  "estadio": "Q619558",
+  "nomes": [
+   "Portman Road",
+   "Ivy Lane"
+  ],
+  "cidade": "Ipswich",
+  "cap": 30311,
+  "foto": {
+   "arquivo": "2/27/Portman_Road_aerial_%28cropped%29.jpg",
+   "ano": 2015,
+   "autor": "John Fielding from Norwich, UK",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e46": {
+  "clube": "Q19481",
+  "estadio": "Q620031",
+  "nomes": [
+   "Leicester City Stadium",
+   "The Walkers Stadium",
+   "Walkers Stadium",
+   "King Power Stadium",
+   "Filbert Way",
+   "Freeman's Wharf",
+   "Stadion King Power",
+   "estadio del leicester city"
+  ],
+  "cap": 32261,
+  "foto": {
+   "arquivo": "0/00/Leicester_city_king_power_stadium.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e1359": {
+  "clube": "Q18520",
+  "estadio": "Q1613767",
+  "nomes": [
+   "Kenilworth Road",
+   "Kenilworth Road Stadium"
+  ],
+  "cidade": "Luton",
+  "cap": 10356,
+  "foto": {
+   "arquivo": "e/e2/Luton_Town_FC_-_geograph.org.uk_-_1407783.jpg",
+   "ano": 2009,
+   "autor": "Barry Ephgrave",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e70": {
+  "clube": "Q18661",
+  "estadio": "Q822886",
+  "nomes": [
+   "Riverside Stadium",
+   "Estadio de Riverside"
+  ],
+  "cidade": "Middlesbrough",
+  "cap": 34742,
+  "foto": {
+   "arquivo": "8/8c/Middlesbrough_riverside_stadium.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e58": {
+  "clube": "Q19487",
+  "estadio": "Q908481",
+  "nomes": [
+   "The Den",
+   "New Den Stadium",
+   "The New Den"
+  ],
+  "cap": 20146,
+  "foto": {
+   "arquivo": "5/52/The_New_Den_-_geograph.org.uk_-_1143517.jpg",
+   "ano": 2009,
+   "autor": "Richard Croft",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e71": {
+  "clube": "Q18721",
+  "estadio": "Q123017",
+  "nomes": [
+   "Carrow Road"
+  ],
+  "cidade": "Norwich",
+  "cap": 27244,
+  "foto": {
+   "arquivo": "8/8f/2015-05-16_-11_-_Carrow_Road%2C_Norwich.JPG",
+   "ano": 2015,
+   "autor": "ZakNelson1995",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1338": {
+  "clube": "Q48946",
+  "estadio": "Q1672134",
+  "nomes": [
+   "Kassam Stadium"
+  ],
+  "cidade": "Oxford",
+  "cap": 12500,
+  "foto": {
+   "arquivo": "d/d4/The_Kassam_Stadium_-_geograph.org.uk_-_6961557.jpg",
+   "ano": 2021,
+   "autor": "Steve Daniels",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1357": {
+  "clube": "Q48947",
+  "estadio": "Q619350",
+  "nomes": [
+   "Home Park",
+   "Home Park Stadium",
+   "Home Park, Plymouth"
+  ],
+  "cidade": "Plymouth",
+  "cap": 17900,
+  "foto": {
+   "arquivo": "9/92/Home_Park_%2821385%29.jpg",
+   "ano": 2025,
+   "autor": "Lee Vilenski",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1355": {
+  "clube": "Q19604",
+  "estadio": "Q619531",
+  "nomes": [
+   "Fratton Park"
+  ],
+  "cidade": "Portsmouth",
+  "cap": 21100,
+  "foto": {
+   "arquivo": "5/5d/Fratton_Park.jpg",
+   "ano": 2021,
+   "autor": "TimSC",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e59": {
+  "clube": "Q19612",
+  "estadio": "Q1141958",
+  "nomes": [
+   "Deepdale",
+   "Deepdale Stadium"
+  ],
+  "cidade": "Preston",
+  "cap": 24500,
+  "foto": {
+   "arquivo": "2/23/Deepdalecomplete.jpg",
+   "ano": 2008,
+   "autor": "Hudson6dogs",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e72": {
+  "clube": "Q18723",
+  "estadio": "Q31670",
+  "nomes": [
+   "Loftus Road",
+   "Kiyan Prince Foundation Stadium",
+   "Estadio Loftus Road",
+   "Loftus Road Stadium",
+   "Queens Park Rangers Stadium",
+   "Loftus Road London"
+  ],
+  "cidade": "Londres",
+  "cap": 18439,
+  "foto": {
+   "arquivo": "6/62/Loftus_Road_Stadium_25_April_2025.jpg",
+   "ano": 2025,
+   "autor": "Ecco4k",
+   "licenca": "CC0"
+  }
+ },
+ "e62": {
+  "clube": "Q19607",
+  "estadio": "Q897533",
+  "nomes": [
+   "Bramall Lane"
+  ],
+  "cap": 32702,
+  "foto": {
+   "arquivo": "b/b0/Sheffield_united_bramall_lane_stadium.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e74": {
+  "clube": "Q19498",
+  "estadio": "Q642557",
+  "nomes": [
+   "Estádio Hillsborough",
+   "Hillsborough Stadium",
+   "Hillsborough",
+   "Estadio Hillsborough",
+   "Stadio di Hillsborough"
+  ],
+  "cap": 39732,
+  "foto": {
+   "arquivo": "b/b7/Sheffield_wednesday_hillsborough_stadium.jpg",
+   "ano": 2023,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e41": {
+  "clube": "Q18732",
+  "estadio": "Q567339",
+  "nomes": [
+   "St Mary's Stadium",
+   "St. Mary's Stadium",
+   "'''St Mary's Stadium'''"
+  ],
+  "cidade": "Southampton",
+  "cap": 32589,
+  "foto": {
+   "arquivo": "b/b2/St_Mary%27s_Stadium_%28cropped%29.jpg",
+   "ano": 2018,
+   "autor": "User890899",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e75": {
+  "clube": "Q18736",
+  "estadio": "Q500922",
+  "nomes": [
+   "Britannia Stadium",
+   "stadio Bet365",
+   "The Britannia Stadium",
+   "Stoke Stadium",
+   "Estadio Britannia",
+   "bet365 Stadium",
+   "Bet365 Stadium"
+  ],
+  "cap": 27740,
+  "foto": {
+   "arquivo": "3/3b/Aerial_view_of_Bet_365_Stadium.jpg",
+   "ano": 2025,
+   "autor": "Gkbediako",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e76": {
+  "clube": "Q18659",
+  "estadio": "Q580480",
+  "nomes": [
+   "Liberty Stadium",
+   "Stadiwm Liberty",
+   "Obafemi Awolowo Stadium"
+  ],
+  "cidade": "País de Gales",
+  "cap": 20750,
+  "foto": {
+   "arquivo": "6/68/New_Morfa_Stadium_-_geograph.org.uk_-_32243.jpg",
+   "ano": 2005,
+   "autor": "Nigel Davies",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e38": {
+  "clube": "Q2714",
+  "estadio": "Q10626",
+  "nomes": [
+   "Vicarage Road",
+   "The Vic",
+   "Vicarage Road Stadium"
+  ],
+  "cidade": "Watford",
+  "cap": 22000,
+  "foto": {
+   "arquivo": "1/16/Vicarage_Road_2015.jpg",
+   "ano": 2015,
+   "autor": "Jbb503",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e60": {
+  "clube": "Q18744",
+  "estadio": "Q31678",
+  "nomes": [
+   "The Hawthorns"
+  ],
+  "cidade": "West Bromwich",
+  "cap": 26445,
+  "foto": {
+   "arquivo": "f/fc/West_brom_stadium.JPG",
+   "ano": 2008,
+   "autor": "Mattd1991",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e489": {
+  "clube": "Q1543",
+  "estadio": "Q133566",
+  "nomes": [
+   "Estádio Giuseppe Meazza",
+   "Giuseppe Meazza Stadium",
+   "Estadio Giuseppe Meazza",
+   "stade Giuseppe-Meazza",
+   "stadio Giuseppe Meazza",
+   "Stadio San Siro",
+   "San Siro",
+   "Stadio Giuseppe Meazza",
+   "Estadio de San Siro",
+   "Estadio San Siro",
+   "Giuseppe Meazza",
+   "Estádio San Siro",
+   "Stade San Siro",
+   "Stade Meazza",
+   "stade San Siro",
+   "stadio San Siro",
+   "la Scala del calcio",
+   "San Siro Stadium",
+   "Meazza Stadium",
+   "G. Meazza Stadium"
+  ],
+  "cidade": "Milão",
+  "cap": 75817,
+  "foto": {
+   "arquivo": "1/17/Stadio_Meazza_2021_3.jpg",
+   "ano": 2021,
+   "autor": "Prelvini",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e497": {
+  "clube": "Q2739",
+  "estadio": "Q159884",
+  "nomes": [
+   "Estádio Olímpico de Roma",
+   "Stadio Olimpico",
+   "Estadio Olímpico de Roma",
+   "stade olympique de Rome",
+   "Olimpico de Roma",
+   "Olímpico de Roma",
+   "Estadio Olimpico de Roma",
+   "Stadio Olimpico di Roma",
+   "Stadio olimpico di Roma",
+   "Olimpico",
+   "Olympic Stadium of Rome",
+   "Olimpico Stadium",
+   "The Olimpico"
+  ],
+  "cidade": "Roma",
+  "cap": 70634,
+  "foto": {
+   "arquivo": "5/5f/Stadio_Olimpico_2024.jpg",
+   "ano": 2024,
+   "autor": "Messapi , cropped by Blackcat",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e499": {
+  "clube": "Q1886",
+  "estadio": "Q780526",
+  "nomes": [
+   "Estádio Atleti Azzurri d'Italia",
+   "Stadio Atleti Azzurri d'Italia",
+   "stadio di Bergamo",
+   "Atleti Azzurri d'Italia",
+   "Stade Atleti Azzurri d'Italia",
+   "Atleti azzurri d'italia",
+   "Gewiss Stadium",
+   "Stadio Comunale",
+   "Stadio Mario Brumana",
+   "New Balance Arena"
+  ],
+  "cidade": "Bérgamo",
+  "cap": 24950,
+  "foto": {
+   "arquivo": "a/af/Gewiss_Stadium_dall%27alto.jpg",
+   "ano": 2021,
+   "autor": "Saggittarius A",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e500": {
+  "clube": "Q1893",
+  "estadio": "Q757182",
+  "nomes": [
+   "Estádio Renato Dall'Ara",
+   "Stadio Renato Dall'Ara",
+   "stade Renato-Dall'Ara",
+   "Estadio Renato Dall'Ara",
+   "stadio Renato Dall'Ara",
+   "Stadio Littoriale",
+   "Stadio Renato Dall’Ara",
+   "Stade Renato Dall'Ara",
+   "Stadio Dall'Ara",
+   "Stadio del Littoriale",
+   "Stadio Comunale"
+  ],
+  "cidade": "Bolonha",
+  "cap": 36462,
+  "foto": {
+   "arquivo": "e/e5/Stadio_Dall%27Ara_01-02-2020.jpg",
+   "ano": 2020,
+   "autor": "Beric Dondarrion",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e490": {
+  "clube": "Q1900",
+  "estadio": "Q30880646",
+  "nomes": [
+   "Unipol Domus",
+   "Sardegna Arena"
+  ],
+  "cidade": "Cagliari",
+  "cap": 16416,
+  "foto": {
+   "arquivo": "9/9f/Unipol_Domus_from_Distinti_2026.jpg",
+   "ano": 2026,
+   "autor": "Sandrino 14",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e895": {
+  "clube": "Q1120838",
+  "estadio": "Q115372",
+  "nomes": [
+   "Estádio Giuseppe Sinigaglia",
+   "Stadio Giuseppe Sinigaglia",
+   "stadio Giuseppe Sinigaglia",
+   "stade Giuseppe Sinigaglia",
+   "Estadio Giuseppe Sinigaglia",
+   "stadio Sinigaglia"
+  ],
+  "cidade": "Como",
+  "cap": 13602,
+  "foto": {
+   "arquivo": "c/cd/Stadio_Sinigaglia_Como_16-07-2025.jpg",
+   "ano": 2025,
+   "autor": "Vale93b",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e520": {
+  "clube": "Q759482",
+  "estadio": "Q245799",
+  "nomes": [
+   "Stadio Giovanni Zini",
+   "stadio Giovanni Zini",
+   "stade Giovanni-Zini",
+   "Estadio Giovanni Zini"
+  ],
+  "cidade": "Cremona",
+  "cap": 15191,
+  "foto": {
+   "arquivo": "d/d2/Panorama_Stadio_Zini_Cremona_9_feb_2025_01.jpg",
+   "ano": 2025,
+   "autor": "Vale93b",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e502": {
+  "clube": "Q2052",
+  "estadio": "Q270474",
+  "nomes": [
+   "Estádio Artemio Franchi",
+   "Stadio Artemio Franchi",
+   "Stade Artemio-Franchi",
+   "Estadio Artemio Franchi",
+   "stadio Artemio Franchi",
+   "Stade Artemio Franchi de Florence",
+   "Stade Artemio-Franchi de Florence",
+   "Stadio Comunale di Firenze",
+   "Stade Artemio Franchi",
+   "Stade Giovanni Berta",
+   "Stadio Giovanni Berta",
+   "Stadio Giovanni Francesco Berta",
+   "Stadio Comunale Artemio Franchi",
+   "Stadio Franchi di Firenze",
+   "Stadio Comunale Artemio Franchi di Firenze",
+   "Stadio Artemio Franchi Florence",
+   "Artemio Franchi Stadium",
+   "Franchi Stadium of Florence"
+  ],
+  "cidade": "Florença",
+  "cap": 43325,
+  "foto": {
+   "arquivo": "a/a4/Firenze%2C_stadio_artemio_franchi%2C_campo_da_gioco%2C_10%2C0.jpg",
+   "ano": 2019,
+   "autor": "Sailko",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "e495": {
+  "clube": "Q2074",
+  "estadio": "Q271568",
+  "nomes": [
+   "Estádio Luigi Ferraris",
+   "Stadio Luigi Ferraris",
+   "stade Luigi-Ferraris",
+   "Estadio Luigi Ferraris",
+   "stadio Luigi Ferraris",
+   "Stadio Marassi",
+   "Stade Marassi",
+   "Stadio comunale Luigi Ferraris",
+   "Stade Luigi Ferraris",
+   "Stadio Ferraris",
+   "Stadio di Marassi",
+   "Stadio Comunale Luigi Ferraris",
+   "Marassi",
+   "Estádio marassi",
+   "Stade Luigi-Ferraris"
+  ],
+  "cidade": "Génova",
+  "cap": 33205,
+  "foto": {
+   "arquivo": "2/2e/Stadio_Luigi_Ferraris_villa_Piantelli.jpg",
+   "ano": 2025,
+   "autor": "Agnus-ge61",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e504": {
+  "clube": "Q8639",
+  "estadio": "Q737093",
+  "nomes": [
+   "Estádio Marcantonio Bentegodi",
+   "Stadio Marcantonio Bentegodi",
+   "Estadio Marcantonio Bentegodi",
+   "stadio Marcantonio Bentegodi",
+   "stade Marcantonio-Bentegodi",
+   "Stade Marcantonio Bentegodi",
+   "Stade Marcantonio Bentegodii",
+   "Stade Marc'Antonio Bentegodi",
+   "Stade Marc'Antonio-Bentegodi",
+   "Stadio Marc'Antonio Bentegodi",
+   "Stade M. Bentegodi",
+   "Estadio Bentegodi",
+   "Estadio M. Bentegodi",
+   "Stadio Bentegodi",
+   "Il Bentegodi",
+   "Stadio M. Bentegodi",
+   "Marcantonio Bentegodi Stadium",
+   "Bentegodi Stadium",
+   "M. Bentegodi Stadium"
+  ],
+  "cidade": "Verona",
+  "cap": 31045,
+  "foto": {
+   "arquivo": "e/e5/Italy_-_Verona_-_Stadio_Marcantonio_Bentegodi.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e505": {
+  "clube": "Q631",
+  "estadio": "Q133566",
+  "nomes": [
+   "Estádio Giuseppe Meazza",
+   "Giuseppe Meazza Stadium",
+   "Estadio Giuseppe Meazza",
+   "stade Giuseppe-Meazza",
+   "stadio Giuseppe Meazza",
+   "Stadio San Siro",
+   "San Siro",
+   "Stadio Giuseppe Meazza",
+   "Estadio de San Siro",
+   "Estadio San Siro",
+   "Giuseppe Meazza",
+   "Estádio San Siro",
+   "Stade San Siro",
+   "Stade Meazza",
+   "stade San Siro",
+   "stadio San Siro",
+   "la Scala del calcio",
+   "San Siro Stadium",
+   "Meazza Stadium",
+   "G. Meazza Stadium"
+  ],
+  "cidade": "Milão",
+  "cap": 75817,
+  "foto": {
+   "arquivo": "1/17/Stadio_Meazza_2021_3.jpg",
+   "ano": 2021,
+   "autor": "Prelvini",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e496": {
+  "clube": "Q1422",
+  "estadio": "Q62149",
+  "nomes": [
+   "Juventus Stadium",
+   "J-Stadium",
+   "Allianz Stadium",
+   "Stadium",
+   "Allianz Stadium Turin",
+   "Estadio de la Juventus"
+  ],
+  "cidade": "Turim",
+  "cap": 41700,
+  "foto": {
+   "arquivo": "f/f2/2021%E2%80%9322_UEFA_Women%27s_Champions_League_Final_in_Turin%2C_Italy_1.jpg",
+   "ano": 2022,
+   "autor": "Sebleouf",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e487": {
+  "clube": "Q2609",
+  "estadio": "Q159884",
+  "nomes": [
+   "Estádio Olímpico de Roma",
+   "Stadio Olimpico",
+   "Estadio Olímpico de Roma",
+   "stade olympique de Rome",
+   "Olimpico de Roma",
+   "Olímpico de Roma",
+   "Estadio Olimpico de Roma",
+   "Stadio Olimpico di Roma",
+   "Stadio olimpico di Roma",
+   "Olimpico",
+   "Olympic Stadium of Rome",
+   "Olimpico Stadium",
+   "The Olimpico"
+  ],
+  "cidade": "Roma",
+  "cap": 70634,
+  "foto": {
+   "arquivo": "5/5f/Stadio_Olimpico_2024.jpg",
+   "ano": 2024,
+   "autor": "Messapi , cropped by Blackcat",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e867": {
+  "clube": "Q13391",
+  "estadio": "Q684727",
+  "nomes": [
+   "Estádio Via del Mare",
+   "Stadio Via del Mare",
+   "stade Via del Mare",
+   "stadio Via del Mare",
+   "stadio Ettore Giardiniero",
+   "stadio Ettore Giardiniero-Via del mare",
+   "Stadio Ettore Giardiniero",
+   "stade Ettore Giardiniero"
+  ],
+  "cidade": "Lecce",
+  "cap": 31461,
+  "foto": {
+   "arquivo": "d/d7/Stadio_Via_del_Mare_-_Lecce.jpg",
+   "ano": 2023,
+   "autor": "ParisTaras",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e492": {
+  "clube": "Q2641",
+  "estadio": "Q82709",
+  "nomes": [
+   "Estádio Diego Armando Maradona",
+   "Stadio Diego Armando Maradona",
+   "Stade Diego Armando Maradona",
+   "Estadio Diego Armando Maradona",
+   "Stade Maradona",
+   "Stadio del Sole",
+   "Stadio Diego Maradona",
+   "Estadio Maradona",
+   "Stadio Maradona",
+   "Stadio San Paolo",
+   "il Maradona",
+   "stadio Diego Armando Maradona",
+   "Diego Armando Maradona Stadium",
+   "Maradona Stadium"
+  ],
+  "cidade": "Nápoles",
+  "cap": 54726,
+  "foto": {
+   "arquivo": "7/71/Stadio_Maradona_Serie_A.jpg",
+   "ano": 2019,
+   "autor": "Gaetano Capaldo",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e523": {
+  "clube": "Q2693",
+  "estadio": "Q610546",
+  "nomes": [
+   "Estádio Ennio Tardini",
+   "Stadio Ennio Tardini",
+   "Estadio Ennio Tardini",
+   "stade Ennio-Tardini",
+   "stadio Ennio Tardini"
+  ],
+  "cidade": "Parma",
+  "cap": 22352,
+  "foto": {
+   "arquivo": "0/00/Stadio_Ennio_Tardini_2026.jpg",
+   "ano": 2026,
+   "autor": "Brodolò1",
+   "licenca": "CC0"
+  }
+ },
+ "e801": {
+  "clube": "Q289613",
+  "estadio": "Q115970",
+  "nomes": [
+   "Arena Garibaldi – Stadio Romeo Anconetani",
+   "stadio Arena Garibaldi-Romeo Anconetani",
+   "Stadio Arena Garibaldi-Romeo Anconetani",
+   "Estadio Arena Garibaldi - Romeo Anconetani",
+   "Stadio Romeo Anconetani",
+   "Stadio Arena Garibaldi",
+   "Arena Garibaldi"
+  ],
+  "cidade": "Pisa",
+  "cap": 10442,
+  "foto": {
+   "arquivo": "3/32/Italy_-_Pisa_-_Stadium.jpg",
+   "ano": 2022,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e488": {
+  "clube": "Q8603",
+  "estadio": "Q1887221",
+  "nomes": [
+   "Mapei Stadium – Città del Tricolore",
+   "Mapei Stadium - Città del Tricolore",
+   "MAPEI Stadium - Città del Tricolore",
+   "Stadio Giglio",
+   "Mapei Stadium",
+   "Stadio Città del Tricolore",
+   "Stadio Citta del Tricolore",
+   "MAPEI Stadium - Citta del Tricolore"
+  ],
+  "cidade": "Reggio Emilia",
+  "cap": 21525,
+  "foto": {
+   "arquivo": "a/a3/Das_Mapei_Stadium_von_Reggio_nell%60Emilia_%282026%29.jpg",
+   "ano": 2026,
+   "autor": "Vincenzo.togni",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e503": {
+  "clube": "Q2768",
+  "estadio": "Q214629",
+  "nomes": [
+   "Estádio Olímpico de Turim",
+   "Stadio Olimpico Grande Torino",
+   "stade olympique de Turin",
+   "Estadio Olímpico de Turín",
+   "Stadio Olimpico di Torino",
+   "Stade Olympique Grande Torino",
+   "Stadio Olympique de Torino",
+   "Estadio Benito Mussolini",
+   "Estadio Comunale de Turín",
+   "Estadio Olimpico de Turín",
+   "Stadio Comunale Vittorio Pozzo",
+   "Stadio Comunale di Torino",
+   "Stadio Municipale Benito Mussolini",
+   "Stadio olimpico di torino",
+   "Stadio comunale di torino",
+   "Comunale Vittorio Pozzo Stadium",
+   "Olympic Stadium Grande Torino",
+   "Grande Torino Stadium",
+   "Grande Torino Olympic Stadium"
+  ],
+  "cidade": "Turim",
+  "cap": 28177,
+  "foto": {
+   "arquivo": "4/42/Stadio_Olimpico_Torino_2017_cropped.jpg",
+   "ano": 2017,
+   "autor": "Original photo by Asgaw , cropped by Blackcat",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e494": {
+  "clube": "Q2798",
+  "estadio": "Q640031",
+  "nomes": [
+   "Estádio Friuli",
+   "Stadio Friuli",
+   "stade Friuli",
+   "Estadio Friuli",
+   "stadio Friuli",
+   "Dacia Arena",
+   "Stadio dei Rizzi",
+   "Friuli Stadium"
+  ],
+  "cidade": "Udine",
+  "cap": 25312,
+  "foto": {
+   "arquivo": "6/69/DaciArena.jpg",
+   "ano": 2016,
+   "autor": "Matteo.favi",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e528": {
+  "clube": "Q298217",
+  "estadio": "Q2298028",
+  "nomes": [
+   "Estádio Paternio",
+   "Stadio Partenio-Adriano Lombardi",
+   "stade Partenio",
+   "stadio Partenio-Adriano Lombardi",
+   "Stadio Partenio",
+   "Stadio Partenio di Avellino",
+   "Stadio Adriano Lombardi"
+  ],
+  "cidade": "Avellino",
+  "cap": 10125,
+  "foto": {
+   "arquivo": "6/64/StadioPartenioLombardi.JPG",
+   "ano": 2014,
+   "autor": "Fire90",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "e508": {
+  "clube": "Q6641",
+  "estadio": "Q328698",
+  "nomes": [
+   "Estádio San Nicola",
+   "Stadio San Nicola",
+   "stade San Nicola",
+   "Estadio San Nicola",
+   "stadio San Nicola",
+   "Stadio San Nicola di Bari",
+   "Stadio san nicola"
+  ],
+  "cidade": "Bari",
+  "cap": 58270,
+  "foto": {
+   "arquivo": "1/14/Stadiosannicola2023.jpg",
+   "ano": 2023,
+   "autor": "Cianciola Fabio",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1581": {
+  "clube": "Q650365",
+  "estadio": "Q125290",
+  "nomes": [
+   "Stadio dei Marmi",
+   "stadio dei Marmi",
+   "stade des Marbres",
+   "Estadio dei Marmi",
+   "stadio Pietro Mennea",
+   "stadio Mennea",
+   "stadio dei Marmi “Pietro Mennea”"
+  ],
+  "foto": {
+   "arquivo": "c/c3/Stadio_dei_Marmi_%28cropped%29.jpg",
+   "ano": 2024,
+   "autor": "Original: Messapi / Derivative work: Danyele",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e1687": {
+  "clube": "Q501372",
+  "estadio": "Q1059142",
+  "nomes": [
+   "Stadio Nicola Ceravolo",
+   "stadio Nicola Ceravolo",
+   "stade Nicola-Ceravolo",
+   "Estadio Nicola Ceravolo",
+   "stadio comunale di Catanzaro"
+  ],
+  "cidade": "Catanzaro",
+  "cap": 14650,
+  "foto": {
+   "arquivo": "7/7e/Stadionceravolo.jpg",
+   "ano": 2012,
+   "autor": "Emanuele1982 at Italian Wikipedia",
+   "licenca": "Public domain"
+  }
+ },
+ "e509": {
+  "clube": "Q16848949",
+  "estadio": "Q94625",
+  "nomes": [
+   "Stadio Dino Manuzzi",
+   "stade Dino-Manuzzi",
+   "La Fiorita",
+   "Orogel Stadium-Dino Manuzzi",
+   "Orogel Stadium",
+   "Dino Manuzzi Stadium"
+  ],
+  "cidade": "Cesena",
+  "cap": 23860,
+  "foto": {
+   "arquivo": "b/b7/Orogel_Stadium.jpg",
+   "ano": 2019,
+   "autor": "Matmurat01",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e511": {
+  "clube": "Q6703",
+  "estadio": "Q94633",
+  "nomes": [
+   "Estádio Carlo Castellani",
+   "Stadio Carlo Castellani",
+   "stade Carlo-Castellani",
+   "Estadio Carlo Castellani",
+   "Stadio Castellani",
+   "Il Castellani",
+   "Carlo Castellani Stadium",
+   "Castellani Stadium"
+  ],
+  "cidade": "Empoli",
+  "cap": 19847,
+  "foto": {
+   "arquivo": "a/a3/Stadio_carlo_castellani_empoli.jpg",
+   "ano": 2016,
+   "autor": "Luca Aless",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e512": {
+  "clube": "Q845043",
+  "estadio": "Q29655396",
+  "nomes": [
+   "Estádio Benito Stirpe",
+   "Benito Stirpe Stadium",
+   "Stadio Benito Stirpe",
+   "stade Benito-Stirpe",
+   "Estadio Benito Stirpe",
+   "Stadio Stirpe",
+   "Stadio di Frosinone",
+   "Stirpe Stadium"
+  ],
+  "cidade": "Frosinone",
+  "cap": 16227,
+  "foto": {
+   "arquivo": "a/ad/Benito_Stirpe_panoramica_Frosinone_Foggia.JPG",
+   "ano": 2018,
+   "autor": "Simone Perciballi",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e863": {
+  "clube": "Q6748",
+  "estadio": "Q276784",
+  "nomes": [
+   "Stadio Romeo Menti",
+   "stade Romeo-Menti",
+   "stadio Romeo Menti",
+   "Estadio Romeo Menti (Castellammare di Stabia)"
+  ],
+  "cidade": "Castellammare di Stabia",
+  "cap": 13000,
+  "foto": {
+   "arquivo": "a/a9/Romeo_Menti_Stabia.jpg",
+   "ano": 2006,
+   "autor": "S. S. Juve Stabia",
+   "licenca": "Attribution"
+  }
+ },
+ "e1693": {
+  "clube": "Q430993",
+  "estadio": "Q245720",
+  "nomes": [
+   "Stadio Danilo Martelli",
+   "stadio Danilo Martelli",
+   "Estadio Danilo Martelli"
+  ],
+  "cidade": "Mântua",
+  "cap": 7367,
+  "foto": {
+   "arquivo": "4/40/Stadio_Danilo_Martelli_Mantova_2025_01.jpg",
+   "ano": 2025,
+   "autor": "Vale93b",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e899": {
+  "clube": "Q8408",
+  "estadio": "Q94646",
+  "nomes": [
+   "Estádio Alberto Braglia",
+   "Stadio Alberto Braglia",
+   "stade Alberto-Braglia",
+   "stadio Alberto Braglia",
+   "Stadio Comunale Braglia",
+   "Stadio braglia"
+  ],
+  "cidade": "Módena",
+  "cap": 21151,
+  "foto": {
+   "arquivo": "0/0a/Panoramica_stadio_Braglia_Modena_2025.jpg",
+   "ano": 2025,
+   "autor": "Vale93b",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1579": {
+  "clube": "Q289482",
+  "estadio": "Q1851616",
+  "nomes": [
+   "Stadio Brianteo",
+   "stadio Brianteo",
+   "U-Power Stadium"
+  ],
+  "cidade": "Monza",
+  "cap": 17102,
+  "foto": {
+   "arquivo": "8/81/Stadio_Brianteo_2024_%28cropped%29.jpg",
+   "ano": 2024,
+   "autor": "Simonemb",
+   "licenca": "CC0"
+  }
+ },
+ "e870": {
+  "clube": "Q8428",
+  "estadio": "Q115585",
+  "nomes": [
+   "Estádio Euganeo",
+   "Stadio Euganeo",
+   "Estadio Euganeo",
+   "stadio Euganeo",
+   "Stade Euganeo"
+  ],
+  "cidade": "Pádua",
+  "cap": 32420,
+  "foto": {
+   "arquivo": "2/2a/Stadio_Euganeo_Tribuna_Est.jpg",
+   "ano": 2013,
+   "autor": "Wikimg",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e522": {
+  "clube": "Q2674",
+  "estadio": "Q28500",
+  "nomes": [
+   "Estádio Renzo Barbera",
+   "Stadio Renzo Barbera",
+   "stade Renzo-Barbera",
+   "Estadio Renzo Barbera",
+   "stadio Renzo Barbera",
+   "Stadio La Favorita",
+   "Estádio La Favorita",
+   "Stade Renzo Barbera",
+   "Stade La Favorita",
+   "Stadio Della Favorita",
+   "Estadio La Favorita",
+   "Stadio Renzo Barbera di Palermo",
+   "Stadio della Favorita",
+   "Stadio La Favorita di Palermo"
+  ],
+  "cidade": "Palermo",
+  "cap": 36365,
+  "foto": {
+   "arquivo": "a/a8/Palermo_FC_v_US_Cremonese%2C_26_December_2023_01.jpg",
+   "ano": 2023,
+   "autor": "SonoGrazy",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e525": {
+  "clube": "Q2710",
+  "estadio": "Q1509993",
+  "nomes": [
+   "Estadio Adriático",
+   "Stadio Adriatico",
+   "stade Adriatico",
+   "stadio Adriatico-Giovanni Cornacchia",
+   "Stade Adriatique",
+   "Estadio Adriatico"
+  ],
+  "cidade": "Pescara",
+  "cap": 20515,
+  "foto": {
+   "arquivo": "2/24/Pescara_-_Stadio_Adriatico_01.JPG",
+   "ano": 2015,
+   "autor": "Luca Aless",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e880": {
+  "clube": "Q289707",
+  "estadio": "Q1887221",
+  "nomes": [
+   "Mapei Stadium – Città del Tricolore",
+   "Mapei Stadium - Città del Tricolore",
+   "MAPEI Stadium - Città del Tricolore",
+   "Stadio Giglio",
+   "Mapei Stadium",
+   "Stadio Città del Tricolore",
+   "Stadio Citta del Tricolore",
+   "MAPEI Stadium - Citta del Tricolore"
+  ],
+  "cidade": "Reggio Emilia",
+  "cap": 21525,
+  "foto": {
+   "arquivo": "a/a3/Das_Mapei_Stadium_von_Reggio_nell%60Emilia_%282026%29.jpg",
+   "ano": 2026,
+   "autor": "Vincenzo.togni",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e498": {
+  "clube": "Q1457",
+  "estadio": "Q271568",
+  "nomes": [
+   "Estádio Luigi Ferraris",
+   "Stadio Luigi Ferraris",
+   "stade Luigi-Ferraris",
+   "Estadio Luigi Ferraris",
+   "stadio Luigi Ferraris",
+   "Stadio Marassi",
+   "Stade Marassi",
+   "Stadio comunale Luigi Ferraris",
+   "Stade Luigi Ferraris",
+   "Stadio Ferraris",
+   "Stadio di Marassi",
+   "Stadio Comunale Luigi Ferraris",
+   "Marassi",
+   "Estádio marassi",
+   "Stade Luigi-Ferraris"
+  ],
+  "cidade": "Génova",
+  "cap": 33205,
+  "foto": {
+   "arquivo": "2/2e/Stadio_Luigi_Ferraris_villa_Piantelli.jpg",
+   "ano": 2025,
+   "autor": "Agnus-ge61",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e515": {
+  "clube": "Q8615",
+  "estadio": "Q115586",
+  "nomes": [
+   "Estádio Alberto Picco",
+   "Stadio Alberto Picco",
+   "stade Alberto-Picco",
+   "stadio Alberto Picco",
+   "Estadio Alberto Picco",
+   "Stadio Picco"
+  ],
+  "cidade": "La Spezia",
+  "cap": 12037,
+  "foto": {
+   "arquivo": "6/64/Stadio_Alberto_Picco.jpg",
+   "ano": 2025,
+   "autor": "Liguria12",
+   "licenca": "CC0"
+  }
+ },
+ "e1578": {
+  "clube": "Q1387710",
+  "estadio": "Q1261440",
+  "nomes": [
+   "Stadio Druso",
+   "stadio Druso",
+   "Estadio Druso",
+   "Drusus-stadion",
+   "Drususstadion",
+   "Drusus Stadion"
+  ],
+  "cidade": "Bolzano",
+  "cap": 5500,
+  "foto": {
+   "arquivo": "c/ca/Tribuna_Zanvettor_nuova_-_Stadio_Druso_2_%28cropped%29.jpg",
+   "ano": 2022,
+   "autor": "Boboseiptu",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e517": {
+  "clube": "Q501245",
+  "estadio": "Q588926",
+  "nomes": [
+   "Estádio Pierluigi Penzo",
+   "Stadio Pierluigi Penzo",
+   "stade Pier-Luigi-Penzo",
+   "stadio Pier Luigi Penzo"
+  ],
+  "cidade": "Veneza",
+  "cap": 10500,
+  "foto": {
+   "arquivo": "b/bb/Stadio_Pierluigi_Penzo.jpg",
+   "ano": 2025,
+   "autor": "kallerna",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e527": {
+  "clube": "Q2276413",
+  "estadio": "Q3967768",
+  "nomes": [
+   "Stadio Comunale (Chiavari)",
+   "Stadio comunale (Chiavari)",
+   "Stade communal de Chiavari",
+   "stadio comunale di Chiavari",
+   "Municipal stadium of Chiavari"
+  ],
+  "cidade": "Chiavari",
+  "cap": 5587,
+  "foto": {
+   "arquivo": "9/91/Stadio_Enrico_Sannazzari_%28Chiavari%2C_Italy%29.jpg",
+   "ano": 2026,
+   "autor": "Quintin Soloviev",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e4724": {
+  "clube": "Q1386850",
+  "estadio": "Q136001729",
+  "nomes": [
+   "Complexo Desportivo do FC Alverca",
+   "Complexo Desportivo FC Alverca"
+  ]
+ },
+ "e240": {
+  "clube": "Q1386869",
+  "estadio": "Q1370706",
+  "nomes": [
+   "Estádio Municipal de Arouca",
+   "stadio comunale di Arouca",
+   "Estadio Municipal de Arouca"
+  ],
+  "cidade": "Arouca",
+  "cap": 5600,
+  "foto": {
+   "arquivo": "e/e7/Est%C3%A1dio_Municipal_de_Arouca.jpg",
+   "ano": 2016,
+   "autor": "JP Ribeiro",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e21595": {
+  "clube": "Q120775987",
+  "estadio": "Q968244",
+  "nomes": [
+   "Estádio do CD das Aves",
+   "estádio do Clube Desportivo das Aves",
+   "Estádio do Clube Desportivo das Aves",
+   "Estadio do CD das Aves"
+  ],
+  "foto": {
+   "arquivo": "7/72/Est%C3%A1dio_do_CD_Aves.jpg",
+   "ano": 2018,
+   "autor": "JP Ribeiro",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e211": {
+  "clube": "Q131499",
+  "estadio": "Q7875112",
+  "nomes": [
+   "Estádio da Luz",
+   "estádio da Luz",
+   "Estadio da Luz",
+   "Estádio do Sport Lisboa e Benfica",
+   "Stadium of Light",
+   "Stadium of Sport Lisboa e Benfica",
+   "Benfica Stadium",
+   "S.L. Benfica Stadium",
+   "stade de la Luz",
+   "Complexo desportivo do Sport Lisboa e Benfica"
+  ],
+  "cidade": "São Domingos de Benfica",
+  "cap": 68100,
+  "foto": {
+   "arquivo": "a/ab/Estadio_Benfica_April_2013-1.jpg",
+   "ano": 2013,
+   "autor": "Alvesgaspar",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e4716": {
+  "clube": "Q1046440",
+  "estadio": "Q1327324",
+  "nomes": [
+   "Estádio Nacional do Jamor",
+   "Estádio Nacional",
+   "Estadio Nacional de Portugal",
+   "stadio nazionale di Jamor",
+   "stade national du Jamor",
+   "Complexo Desportivo do Jamor",
+   "stadio nazionale di Lisbona",
+   "Jamor Sports Complex"
+  ],
+  "foto": {
+   "arquivo": "7/72/StadionJamor.JPG",
+   "ano": 2006,
+   "autor": "Koshelyev",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e230": {
+  "clube": "Q634829",
+  "estadio": "Q1370647",
+  "nomes": [
+   "Estádio António Coimbra da Mota",
+   "estádio António Coimbra da Mota",
+   "Estadio Antonio Coimbra da Mota"
+  ],
+  "cidade": "Cascais e Estoril",
+  "cap": 5094,
+  "foto": {
+   "arquivo": "3/3e/20011019_CD_Estoril_Praia_%282%29.JPG",
+   "ano": 2001,
+   "autor": "Northside",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e242": {
+  "clube": "Q1387105",
+  "estadio": "Q1293399",
+  "nomes": [
+   "Estádio Municipal 22 de Junho",
+   "Estadio Municipal 22 de Junio"
+  ],
+  "cidade": "Vila Nova de Famalicão",
+  "cap": 5186,
+  "foto": {
+   "arquivo": "9/9e/Blick_von_der_Gegentrib%C3%BCne_-_Est%C3%A1dio_Municipal_22_de_Junho.jpg",
+   "ano": 2017,
+   "autor": "Bohemio09",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e212": {
+  "clube": "Q128446",
+  "estadio": "Q271454",
+  "nomes": [
+   "Estádio do Dragão",
+   "stade du Dragon",
+   "estádio do Dragão",
+   "Do Dragão",
+   "Stade do Dragão",
+   "Estadio do Dragao",
+   "Stade du Dragão",
+   "Stade \"do Dragão\"",
+   "Do Dragao",
+   "Estádio do Dragao",
+   "Estadio do Dragāo",
+   "Estadio do Dragão",
+   "Estádio do Futebol Clube do Porto",
+   "Estádio do FC Porto",
+   "Estádio do Porto"
+  ],
+  "cidade": "Campanhã",
+  "cap": 50033,
+  "foto": {
+   "arquivo": "b/b8/Porto_Est%C3%A1dio_do_Drag%C3%A3o_2.jpg",
+   "ano": 2016,
+   "autor": "Валерий Дед",
+   "licenca": "CC BY 3.0"
+  }
+ },
+ "e762": {
+  "clube": "Q926438",
+  "estadio": "Q1167583",
+  "nomes": [
+   "Estádio Cidade de Barcelos",
+   "estádio Cidade de Barcelos",
+   "Estadio Cidade de Barcelos",
+   "Estadio do Gil Vicente"
+  ],
+  "cidade": "Vila Boa",
+  "cap": 12046,
+  "foto": {
+   "arquivo": "b/ba/Est%C3%A1dio_Cidade_de_Barcelos.jpg",
+   "ano": 2015,
+   "autor": "JP Ribeiro",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e215": {
+  "clube": "Q1346314",
+  "estadio": "Q256588",
+  "nomes": [
+   "Estádio Comendador Joaquim de Almeida Freitas",
+   "Parque de Jogos Comendador Joaquim de Almeida Freitas",
+   "Parque Joaquim de Almeida Freitas"
+  ],
+  "cidade": "Moreira de Cónegos",
+  "cap": 6150,
+  "foto": {
+   "arquivo": "9/90/Est%C3%A1dio_do_Moreirense.jpg",
+   "ano": 2018,
+   "autor": "JP Ribeiro",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e225": {
+  "clube": "Q216459",
+  "estadio": "Q1370765",
+  "nomes": [
+   "Estádio da Madeira",
+   "stade de Madère",
+   "estádio da Madeira",
+   "Estadio da Madeira",
+   "Estádio da Choupana",
+   "Estádio da Cabana",
+   "Estádio Engº Rui Alves"
+  ],
+  "cidade": "Madeira",
+  "cap": 5200,
+  "foto": {
+   "arquivo": "2/28/Est%C3%A1dio_Eng._Rui_Alves_1.jpg",
+   "ano": 2007,
+   "autor": "Mghamburg",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e226": {
+  "clube": "Q622432",
+  "estadio": "Q550041",
+  "nomes": [
+   "Estádio do Rio Ave FC",
+   "estádio do Rio Ave FC",
+   "Estádio dos Arcos"
+  ],
+  "cidade": "Vila do Conde",
+  "cap": 5300
+ },
+ "e227": {
+  "clube": "Q740637",
+  "estadio": "Q3514858",
+  "nomes": [
+   "Estádio de São Miguel",
+   "Estadio de Sao Miguel",
+   "Estádio de Sao Miguel",
+   "Estadio de São Miguel",
+   "Estádio do Santa Clara"
+  ],
+  "cidade": "Ponta Delgada",
+  "cap": 12500,
+  "foto": {
+   "arquivo": "8/88/Est%C3%A1dio_de_S%C3%A3o_Miguel_%2862276%29.jpg",
+   "ano": 2025,
+   "autor": "Rasibo",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e217": {
+  "clube": "Q75684",
+  "estadio": "Q849239",
+  "nomes": [
+   "Estádio Municipal de Braga",
+   "stade municipal de Braga",
+   "Estadio Municipal de Braga",
+   "stadio comunale di Braga",
+   "Estádio do S.C. Braga",
+   "Estádio de Braga",
+   "Estádio do Braga"
+  ],
+  "cidade": "Real, Dume e Semelhe",
+  "cap": 30286,
+  "foto": {
+   "arquivo": "7/77/Eduardo_Souto_de_Moura_-_Braga_Stadium_02_%286010593292%29.jpg",
+   "ano": 2007,
+   "autor": "準建築人手札網站 Forgemind ArchiMedia from Taichung, Taiwan, Taiwan",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e228": {
+  "clube": "Q75729",
+  "estadio": "Q287359",
+  "nomes": [
+   "Estádio José Alvalade",
+   "Estádio José Alvalade XXI",
+   "Estadio José Alvalade",
+   "stadio José Alvalade",
+   "Estadio Jose Alvalade",
+   "Alvalade XXI",
+   "Estádio Alvalade XXI",
+   "Estádio do Sporting Clube de Portugal",
+   "jose alvalade"
+  ],
+  "cidade": "Lumiar",
+  "cap": 52095,
+  "foto": {
+   "arquivo": "4/42/Est%C3%A1dio_Jos%C3%A9_Alvalade_antes_do_jogo_Sporting_-_Arouca.jpg",
+   "ano": 2025,
+   "autor": "Megutim",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e218": {
+  "clube": "Q1023227",
+  "estadio": "Q16632396",
+  "nomes": [
+   "Estádio João Cardoso",
+   "estádio João Cardoso",
+   "Estadio João Cardoso"
+  ],
+  "cidade": "Tondela",
+  "cap": 5000,
+  "foto": {
+   "arquivo": "9/91/Est%C3%A1dio_Jo%C3%A3o_Cardoso.jpg",
+   "ano": 2016,
+   "autor": "JP Ribeiro",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e224": {
+  "clube": "Q223450",
+  "estadio": "Q1057274",
+  "nomes": [
+   "Estádio D. Afonso Henriques",
+   "stadio Afonso Henriques",
+   "Stade D. Afonso Henriques",
+   "Estádio D. Afonso-Henriques",
+   "Estadio D. Afonso Henriques",
+   "Estadio Dom Alfonso Henriques",
+   "D. Afonso Henriques Stadium",
+   "estádio d. afonso henriques",
+   "Estádio Municipal de Guimarães",
+   "Estádio Dom Afonso Henriques"
+  ],
+  "cidade": "Guimarães",
+  "cap": 30029,
+  "foto": {
+   "arquivo": "1/12/The_Est%C3%A1dio_D._Alfonso_Henriques_%282018%29.jpg",
+   "ano": 2018,
+   "autor": "Vincenzo.togni",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e238": {
+  "clube": "Q2410944",
+  "estadio": "Q1369675",
+  "nomes": [
+   "Estádio do Fontelo",
+   "Estadio do Fontelo"
+  ],
+  "cidade": "Viseu",
+  "cap": 6912,
+  "foto": {
+   "arquivo": "7/7b/Est%C3%A1dio_Municipal_do_Fontelo%2C_Viseu.jpg",
+   "ano": 2025,
+   "autor": "OlussMémèle",
+   "licenca": "CC0"
+  }
+ },
+ "e229": {
+  "clube": "Q7387221",
+  "estadio": "Q5510501",
+  "nomes": [
+   "Futebol Campus",
+   "Caixa Futebol Campus",
+   "Centro de Estágio do Seixal",
+   "Centro de Estagio do Seixal",
+   "Sport Lisboa e Benfica Futebol Campus"
+  ],
+  "foto": {
+   "arquivo": "b/b7/Futebol_Campus_model_at_Est%C3%A1dio_da_Luz.JPG",
+   "ano": 2015,
+   "autor": "Threeohsix",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e223": {
+  "clube": "Q543467",
+  "estadio": "Q5402128",
+  "nomes": [
+   "Estádio Municipal Eng. Manuel Branco Teixeira",
+   "Estádio Municipal de Chaves",
+   "estádio Municipal de Chaves",
+   "Estadio Municipal de Chaves"
+  ],
+  "cidade": "Chaves",
+  "cap": 8400,
+  "foto": {
+   "arquivo": "f/ff/SD_Chaves_-_Rio_Ave_02.jpg",
+   "ano": 2022,
+   "autor": "Estevoaei",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e231": {
+  "clube": "Q744353",
+  "estadio": "Q2586520",
+  "nomes": [
+   "Estádio de São Luís",
+   "Estadio de São Luís",
+   "Stadio di São Luís",
+   "Estádio São Luís",
+   "Estádio de S. Luís",
+   "Estádio S.Luís"
+  ],
+  "foto": {
+   "arquivo": "0/0f/The_Est%C3%A1dio_do_S%C3%A3o_Luis_during_a_Primeira_Liga_match_between_SC_Farense_and_AVS_Futebol.jpg",
+   "ano": 2025,
+   "autor": "Vincenzo.togni",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e243": {
+  "clube": "Q5423714",
+  "estadio": "Q15110461",
+  "nomes": [
+   "Estádio Municipal Jorge Sampaio"
+  ],
+  "cidade": "Pedroso",
+  "cap": 8500
+ },
+ "e213": {
+  "clube": "Q671042",
+  "estadio": "Q1370693",
+  "nomes": [
+   "Estádio Marcolino de Castro",
+   "estádio Marcolino de Castro",
+   "Estadio Marcolino de Castro"
+  ],
+  "cidade": "Santa Maria da Feira",
+  "cap": 5401,
+  "foto": {
+   "arquivo": "d/db/Est%C3%A1dio_Marcolino_de_Castro.jpg",
+   "ano": 2016,
+   "autor": "JP Ribeiro",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e4744": {
+  "clube": "Q17505449",
+  "estadio": "Q10276896",
+  "nomes": [
+   "Estádio Dr. Machado de Matos"
+  ],
+  "cap": 7540
+ },
+ "e244": {
+  "clube": "Q623730",
+  "estadio": "Q1370792",
+  "nomes": [
+   "Estádio do Mar",
+   "Estadio do Mar"
+  ],
+  "cidade": "Matosinhos e Leça da Palmeira",
+  "cap": 6000,
+  "foto": {
+   "arquivo": "a/a4/Est%C3%A1dio_do_Mar_00006.jpg",
+   "ano": 2008,
+   "autor": "",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e214": {
+  "clube": "Q216503",
+  "estadio": "Q1272724",
+  "nomes": [
+   "Estádio do Marítimo",
+   "estádio dos Barreiros",
+   "Estadio dos Barreiros",
+   "O Caldeirão",
+   "Estádio do Professor Marcelo Caetano",
+   "Campo dos Barreiros",
+   "Estádio dos Barreiros",
+   "Barreiros"
+  ],
+  "cidade": "Madeira",
+  "cap": 10600,
+  "foto": {
+   "arquivo": "b/bf/Est%C3%A1diodosBarreirosCentral.jpg",
+   "ano": 2016,
+   "autor": "Pedro Miguel Monteiro",
+   "licenca": "Public domain"
+  }
+ },
+ "e233": {
+  "clube": "Q2061414",
+  "estadio": "Q5401985",
+  "nomes": [
+   "Estádio Carlos Osório",
+   "estádio Carlos Osório",
+   "Estadio Carlos Osorio"
+  ],
+  "cidade": "Oliveira de Azeméis",
+  "cap": 1750,
+  "foto": {
+   "arquivo": "8/80/Estadiocarlososorio.jpg",
+   "ano": 2011,
+   "autor": "HBrunoK",
+   "licenca": "Public domain"
+  }
+ },
+ "e234": {
+  "clube": "Q371136",
+  "estadio": "Q1370763",
+  "nomes": [
+   "Estádio Capital do Móvel",
+   "Stade Capital do Móvel",
+   "estádio da Mata Real",
+   "Estadio Capital do Móvel",
+   "Stade de Mata Real",
+   "Estádio do FC Paços de Ferreira",
+   "Estadio da Mata Real"
+  ],
+  "cidade": "Paços de Ferreira",
+  "cap": 9076,
+  "foto": {
+   "arquivo": "c/c5/Mata_Real.jpg",
+   "ano": 2014,
+   "autor": "JP Ribeiro",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e235": {
+  "clube": "Q1387471",
+  "estadio": "Q3514967",
+  "nomes": [
+   "Estádio Municipal 25 de Abril"
+  ],
+  "cidade": "Penafiel",
+  "cap": 5230,
+  "foto": {
+   "arquivo": "f/fb/FC_Penafiel_Est%C3%A1dio_25_Abril.jpg",
+   "ano": 2014,
+   "autor": "Rui F.",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e216": {
+  "clube": "Q621120",
+  "estadio": "Q1308776",
+  "nomes": [
+   "Estádio Municipal de Portimão",
+   "Estádio do Portimonense",
+   "estádio Municipal de Portimão"
+  ],
+  "cidade": "Portimão",
+  "cap": 4961,
+  "foto": {
+   "arquivo": "0/0d/Est%C3%A1dio_Municipal_de_Portim%C3%A3o_%282%29.jpg",
+   "ano": 2013,
+   "autor": "JR1998",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e761": {
+  "clube": "Q3494112",
+  "estadio": "Q287359",
+  "nomes": [
+   "Estádio José Alvalade",
+   "Estádio José Alvalade XXI",
+   "Estadio José Alvalade",
+   "stadio José Alvalade",
+   "Estadio Jose Alvalade",
+   "Alvalade XXI",
+   "Estádio Alvalade XXI",
+   "Estádio do Sporting Clube de Portugal",
+   "jose alvalade"
+  ],
+  "cidade": "Lumiar",
+  "cap": 52095,
+  "foto": {
+   "arquivo": "4/42/Est%C3%A1dio_Jos%C3%A9_Alvalade_antes_do_jogo_Sporting_-_Arouca.jpg",
+   "ano": 2025,
+   "autor": "Megutim",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e4799": {
+  "clube": "Q1853273",
+  "estadio": "Q5028447",
+  "nomes": [
+   "Estádio Manuel Marques",
+   "Estádio manuel marques",
+   "Estadio Manuel Marques"
+  ],
+  "cap": 2431,
+  "foto": {
+   "arquivo": "b/b1/Est%C3%A1dio_Manuel_Marques_-_Torres_Vedras_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_%2854952121496%29.jpg",
+   "ano": 2025,
+   "autor": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e4662": {
+  "clube": "Q211401",
+  "estadio": "Q1056864",
+  "nomes": [
+   "Estádio Dr. Magalhães Pessoa",
+   "Stadio Dr. Magalhães Pessoa",
+   "stade Dr. Magalhães Pessoa",
+   "Estádio municipal de leiria",
+   "Estádio Municipal de Leiria",
+   "Estádio Dr. Magalhaes Pessoa",
+   "Stade municipal de Leiria",
+   "Estadio Dr. Magalhaes Pessoa",
+   "Estadio Dr. Magalhães Pessoa",
+   "Estadio Dr Magalhaes Pessoa",
+   "Stadio Magalhaes Pessoa",
+   "Stadio Magalhães Pessoa",
+   "Estadio Magalhâes Pessoa",
+   "Estadio Magalhaes Pessoa",
+   "Estadio Municipal de Leiria",
+   "Magalhães Pessoa Stadium"
+  ],
+  "cidade": "Leiria",
+  "cap": 23888,
+  "foto": {
+   "arquivo": "1/19/Est%C3%A1dio_Municipal_de_Leiria.jpg",
+   "ano": 2021,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e810": {
+  "clube": "Q1387855",
+  "estadio": "Q3514314",
+  "nomes": [
+   "Estádio do Futebol Clube de Vizela",
+   "Estádio do FC Vizela",
+   "Estadio do Futebol Clube de Vizela"
+  ],
+  "cidade": "Vizela",
+  "cap": 6000,
+  "foto": {
+   "arquivo": "2/2a/Est%C3%A1dio_do_Futebol_Clube_de_Vizela.jpg",
+   "ano": 2023,
+   "autor": "JP Ribeiro",
+   "licenca": "CC BY-SA 4.0"
+  }
+ }
+}

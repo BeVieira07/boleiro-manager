@@ -11,12 +11,20 @@ import { clamp, hashStr, money, mulberry32 } from './utils.mjs';
 // torcedores num jogo comum: ~3 mil na força 55 (Série D), ~18 mil na 72, ~70 mil na 85 (topo da Europa)
 const torcidaDe = c => 3000 * Math.exp(0.105 * ((c?.strength ?? 60) - 55));
 export const fotoEstadio = id => (id ? `https://media.api-sports.io/football/venues/${id}.png` : null);
+// #563: foto do Wikimedia Commons, só com caminho no formato do Commons (a/ab/Arquivo.jpg); miniatura de 960 px nas grandes
+const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/';
+export function fotoCommons([caminho, credito, miniatura] = []) {
+  if (!/^[0-9a-f]\/[0-9a-f]{2}\/[^/"'<>\s?#]+$/.test(caminho || '')) return null;
+  const arquivo = caminho.split('/')[2];
+  return { foto: COMMONS + (miniatura ? `thumb/${caminho}/960px-${arquivo}` : caminho), credito, pagina: `https://commons.wikimedia.org/wiki/File:${arquivo}` };
+}
 
-/** {nome, cidade, cap, foto} do clube. Sem dado (10 clubes de fora), um estádio de reserva pelo tamanho do clube. */
+/** {nome, cidade, cap, foto, credito, pagina} do clube (credito e pagina só na foto do Commons). Sem dado, um estádio de reserva
+ *  pelo tamanho do clube. */
 export function estadioDe(c) {
   const e = ESTADIOS[c?.id];
-  if (e) return { nome: e[0], cidade: e[1], cap: e[2], foto: fotoEstadio(e[3]) };
-  return { nome: `Estádio do ${c?.name ?? 'clube'}`, cidade: '', cap: Math.round(clamp(torcidaDe(c) * 1.6, 3000, 50000) / 500) * 500, foto: null };
+  if (e) { const cm = fotoCommons(e[4]); return { nome: e[0], cidade: e[1], cap: e[2], foto: cm?.foto ?? fotoEstadio(e[3]), credito: cm?.credito ?? null, pagina: cm?.pagina ?? null } }
+  return { nome: `Estádio do ${c?.name ?? 'clube'}`, cidade: '', cap: Math.round(clamp(torcidaDe(c) * 1.6, 3000, 50000) / 500) * 500, foto: null, credito: null, pagina: null };
 }
 
 /* ---------- #552: preço do ingresso e reformas ----------
