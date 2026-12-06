@@ -23,7 +23,7 @@ export function resumoSave(s){
   const ts=s.managers?Object.values(s.managers):[],t=ts.find(x=>x.id===s.atual);
   const c=s.clubs.find(x=>x.id===(t?t.clubId:s.userClubId))||{};
   const posicao=s===S&&s.round&&c.id?table(divOf(c)).findIndex(x=>x.id===c.id)+1:0;
-  return {id:s.saveId,clube:c.name||'?',tecnicos:ts.length>1?ts.map(x=>x.nome):null,clubId:c.id,div:c.division||null,season:s.season,round:Math.min(s.round+1,(s.fixtures||[]).length),jogadas:s.round,total:(s.fixtures||[]).length,posicao,data:new Date().toISOString()};
+  return {id:s.saveId,nomeCarreira:s.nomeCarreira,clube:c.name||'?',tecnicos:ts.length>1?ts.map(x=>x.nome):null,clubId:c.id,div:c.division||null,season:s.season,round:Math.min(s.round+1,(s.fixtures||[]).length),jogadas:s.round,total:(s.fixtures||[]).length,posicao,data:new Date().toISOString()};
 }
 // Na rodada com Copa pendente, o save deve reabrir com a escalação de antes das trocas ao vivo.
 function estadoAoSalvar(){
@@ -129,10 +129,10 @@ export function vMenu(){
   const clubeAtual = cur && clube(cur.clubId,cur.clube);
   const destaque = cur ? `<div class="continuar">
     <button type="button" class="menu-acao continuar-btn" data-acao="abrirMaisNovo|${esc(cur.id)}">Continuar</button>
-    <div class="continuar-clube">${clubeAtual ? crest(clubeAtual, 'm') : ''}<div><b>${esc(cur.clube)}</b>${serie(cur)}
+    <div class="continuar-clube">${clubeAtual ? crest(clubeAtual, 'm') : ''}<div><b>${esc(cur.nomeCarreira || cur.clube)}</b>${cur.nomeCarreira ? ` · ${esc(cur.clube)}` : ''}${serie(cur)}
     <span class="muted">Rodada ${cur.round} de ${cur.total}${cur.posicao ? ` · ${cur.posicao}º lugar` : ''} · ${quando(dataSave(cur))}</span>${nuvem(cur,cur.soNaNuvem)}</div></div></div>` : '';
   const linha=x=>{const c=clube(x.clubId,x.clube);
-    return `<li class="save-linha"><div class="save-clube">${c?crest(c,'m'):''}<div><b>${esc(x.clube)}</b>${serie(x)}${x.tecnicos?`<br><span class="muted">${x.tecnicos.map(esc).join(', ')}</span>`:''}<br>${nuvem(x,x.soNaNuvem)}</div></div>
+    return `<li class="save-linha"><div class="save-clube">${c?crest(c,'m'):''}<div><b>${esc(x.nomeCarreira || x.clube)}</b>${x.nomeCarreira ? ` · ${esc(x.clube)}` : ''}${serie(x)}${x.tecnicos?`<br><span class="muted">${x.tecnicos.map(esc).join(', ')}</span>`:''}<br>${nuvem(x,x.soNaNuvem)}</div></div>
     <dl class="save-dados"><div><dt>Temporada</dt><dd>${x.season}</dd></div><div><dt>Rodada</dt><dd>${x.round} / ${x.total}</dd></div><div><dt>Último acesso</dt><dd>${quando(x.data)}</dd></div></dl>
     <div class="save-acoes"><button class="btn" data-acao="abrirMaisNovo|${esc(x.id)}">Abrir</button><button class="btn fantasma icone-so perigo-texto" data-acao="excluirSave|${esc(x.id)}" aria-label="Excluir o jogo salvo do ${esc(x.clube)}" title="Excluir">${icone('lixo',{tam:18})}</button></div></li>`};
   return `<div class="inicio">

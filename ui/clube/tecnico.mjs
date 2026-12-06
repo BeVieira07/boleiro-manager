@@ -2,6 +2,7 @@ import { faixaReputacao } from '../../core/carreira.mjs';
 import { DIVS, clubById, tec } from '../../core/estado.mjs';
 import { esc } from '../../core/utils.mjs';
 import { barra } from '../componentes.mjs';
+import { retratoTreinador } from '../visual-treinador.mjs';
 import { icone } from '../icones.mjs';
 import { crest } from '../partida/partida.mjs';
 
@@ -56,7 +57,7 @@ function temporada(t) {
 export function vTecnico() {
   const t = tec(), { rotulo, nivel } = faixaReputacao(t);
   const { titulos = [], passagens = [], temporadas = [], revelacoes = [] } = t.carreira ?? {};
-  return `<section class="card"><div class="card-topo"><h2 class="t3">${esc(t.nome)}</h2>
+  return `<section class="card"><div class="card-topo">${retratoTreinador(t.visual)}<h2 class="t3">${esc(t.nome)}</h2>
     ${t.demitido ? '<button type="button" class="btn sec" data-acao="go|carreira">Ver propostas de clubes</button>' : ''}</div>
     <p>Reputação <strong>${rotulo}</strong></p>${barra(nivel * 20)}
   </section>
