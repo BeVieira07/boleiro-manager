@@ -31,6 +31,7 @@ export function newGame(clubId, perfil){
   if (perfil) {
     jogo.nomeCarreira = perfil.carreira;
     jogo.managers.local.visual = perfil.visual;
+    jogo.managers.local.nacionalidade = perfil.nacionalidade;
   }
   save();go('clube');
 }
