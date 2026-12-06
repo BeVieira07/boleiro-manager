@@ -102,7 +102,7 @@ test('importação europeia para na margem diária, retoma do cache e classifica
   assert.equal(atacante.number, null);
   assert.equal(atacante.vm, undefined);
   // Pablo Mateo está noutro clube no dataset (transferido depois): casa pelo nome e pela idade no dataset inteiro
-  assert.deepEqual(promovido.players.map(p => [p.pd, p.vm]), [['GOL', undefined], ['MEI', 2], ['LD', 12]]);
+  assert.deepEqual(promovido.players.map(p => [p.pd, p.vm]), [['GOL', undefined], ['VOL', 2], ['LD', 12]]);
   assert.ok(avisos.some(msg => msg.includes('p9203') && msg.includes('brasileirao-2024')));
   for (const arq of ['eu-920.png', 'eu-930.png']) assert.deepEqual(readFileSync(join(raiz, 'img', 'escudos', arq)), png);
 

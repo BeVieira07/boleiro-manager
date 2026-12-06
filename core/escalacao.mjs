@@ -126,11 +126,12 @@ export function cancelarDesfalque(g,e){
     if(i>=0)t.news.splice(i,1);
   }
 }
-// vagas detalhadas de cada formação, em ordem: goleiro, defesa, meio, ataque (mesmas contagens de FORMS)
+// vagas detalhadas de cada formação, em ordem: goleiro, defesa, meio, ataque (mesmas contagens de FORMS). Meio e ataque da
+// esquerda para a direita do campo; a defesa é desenhada ao contrário (LE à esquerda). #538: meio só VOL/MC/MEI, ataque só PE/ATA/PD.
 export const SLOTS={
- '4-4-2':'GOL LD ZAG ZAG LE MEI MEI MEI MEI ATA ATA','4-3-3':'GOL LD ZAG ZAG LE MEI MEI MEI ATA ATA ATA',
- '3-5-2':'GOL ZAG ZAG ZAG MEI MEI MEI MEI MEI ATA ATA','4-5-1':'GOL LD ZAG ZAG LE MEI MEI MEI MEI MEI ATA',
- '5-3-2':'GOL LD ZAG ZAG ZAG LE MEI MEI MEI ATA ATA','3-4-3':'GOL ZAG ZAG ZAG MEI MEI MEI MEI ATA ATA ATA'
+ '4-4-2':'GOL LD ZAG ZAG LE MC VOL VOL MEI ATA ATA','4-3-3':'GOL LD ZAG ZAG LE MC VOL MEI PE ATA PD',
+ '3-5-2':'GOL ZAG ZAG ZAG MEI VOL MC VOL MEI ATA ATA','4-5-1':'GOL LD ZAG ZAG LE MEI VOL MC VOL MEI ATA',
+ '5-3-2':'GOL LD ZAG ZAG ZAG LE MC VOL MEI ATA ATA','3-4-3':'GOL ZAG ZAG ZAG MC VOL VOL MEI PE ATA PD'
 };
 for(const k in SLOTS)SLOTS[k]=SLOTS[k].split(' ');
 export const slotsDe=f=>SLOTS[f]||SLOTS['4-4-2'];
@@ -153,9 +154,10 @@ export function autoSlotXI(club,f){
   const out=[];
   for(const s of slots){
     // #336: primeiro quem é da posição; de fora só se não houver ninguém dela (ex.: craque de atacante não vira lateral)
-    const daPosicao=jog.some(p=>posDSigla(p)===s);
+    // #538: no meio (VOL, MC, MEI) e no ataque (PE, ATA, PD) vale o setor: decide o overall já com a pequena penalidade da vizinha
+    const fam=x=>'MA'.includes(POSD[x].grupo)?POSD[x].grupo:x,daVaga=p=>fam(posDSigla(p))===fam(s),daPosicao=jog.some(daVaga);
     let best=-1,bv=-1;
-    jog.forEach((p,k)=>{if(daPosicao&&posDSigla(p)!==s||s!=='GOL'&&p.pos==='G')return;const v=ovrNaPosicao(p,s)*fatorEnergia(p);if(v>bv){bv=v;best=k}});
+    jog.forEach((p,k)=>{if(daPosicao&&!daVaga(p)||s!=='GOL'&&p.pos==='G')return;const v=ovrNaPosicao(p,s)*fatorEnergia(p);if(v>bv){bv=v;best=k}});
     if(best>=0)out.push(jog.splice(best,1)[0].id);
   }
   return out;

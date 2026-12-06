@@ -86,7 +86,7 @@ test('promoções usam a menor camisa livre da posição e, sem ela, a menor liv
   })()`);
   for (const id of base) assert.equal(j.run(`promoverDaBase('${id}').ok`), true);
   const numeros = j.run('userClub().players.map(p => Number(p.number))');
-  assert.deepEqual(numeros, [1, 2, 12, 3, 13, 5]);
+  assert.deepEqual(numeros, [1, 2, 12, 3, 13, 10]); // #538: a camisa do meia é a 10
   assert.equal(new Set(numeros).size, numeros.length);
 });
 

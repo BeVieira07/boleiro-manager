@@ -232,7 +232,7 @@ test('na pausa, o movimento usa a vaga da formação exibida e o goleiro só pod
   j.acao('avExpVaga|10');
   const esperado = j.run('ui.vivo.expulsao.elenco.xi.slice()');
   assert.equal(esperado[10], jogador);
-  assert.match(caixa.innerHTML, /foi para a vaga de ATA\./);
+  assert.match(caixa.innerHTML, new RegExp(`foi para a vaga de ${j.run(`slotsDe('${form}')[10]`)}\\.`)); // #538: a vaga 10 da formação escolhida
   j.acao('avExpConfirmar');
   assert.deepEqual(j.run("ui.vivo.g.ev.filter(e => e.m === 64).map(e => e.t)"), ['formacao', 'posicao']);
   j.acao('avPausar');
@@ -444,7 +444,8 @@ test('substituição: no máximo 5, só disponíveis, goleiro só por goleiro, e
 
 test('formação ao vivo remonta os mesmos 11 nas vagas novas e vale do minuto seguinte', () => {
   const j = novo(); comRelogioManual(j);
-  const r = j.run(`(()=>{const uc=userClub(),antes=[...getXI(uc)].sort().join(),f=uc.formation==='3-5-2'?'4-3-3':'3-5-2';
+  const r = j.run(`(()=>{const uc=userClub(),f=uc.formation==='3-5-2'?'4-3-3':'3-5-2';
+    const antes=elencoParaTrocas(ui.vivo.g,30).xi.filter(Boolean).sort().join(); // os 11 em campo no minuto 30 (já com trocas por lesão)
     const res=mudarFormacaoAoVivo(ui.vivo.g,30,f);
     return {res,f,igual:uc.formation===f,mesmos:[...getXI(uc)].sort().join()===antes,evento:ui.vivo.g.ev.some(e=>e.t==='formacao'&&e.m===30),
       repetir:mudarFormacaoAoVivo(ui.vivo.g,31,f).erro,ruim:mudarFormacaoAoVivo(ui.vivo.g,31,'9-9-9').erro}})()`);

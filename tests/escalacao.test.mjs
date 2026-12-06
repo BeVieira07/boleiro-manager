@@ -91,8 +91,10 @@ test('"Escalar melhores" põe cada jogador na posição real, mesmo com reservas
     return { slots, pos: uc.lineup.map(id => posDSigla(P[id])), craque: uc.lineup.indexOf(craque.id) };
   })()`);
   assert.equal(r.pos.length, 11);
-  assert.deepEqual(r.pos, r.slots, 'cada vaga com um jogador da mesma posição');
-  assert.equal(r.slots[r.craque], 'ATA', 'o craque joga no ataque');
+  // #538: no gol e na defesa, a mesma posição; no meio (VOL, MC, MEI) e no ataque (PE, ATA, PD), o mesmo setor
+  const setor = k => ({ VOL: 'M', MC: 'M', MEI: 'M', PE: 'A', ATA: 'A', PD: 'A' })[k] || k;
+  assert.deepEqual(r.pos.map(setor), r.slots.map(setor), 'cada vaga com um jogador da mesma posição');
+  assert.equal(setor(r.slots[r.craque]), 'A', 'o craque joga no ataque');
 });
 
 test('sem ninguém disponível da posição, a vaga ainda é preenchida por quem perde menos (#336)', () => {

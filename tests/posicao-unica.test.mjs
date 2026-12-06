@@ -21,7 +21,7 @@ test('fora da posição principal só há penalidade pela tabela de afinidade: n
     for(const pd of POSD_ORDEM)for(const slot of POSD_ORDEM){const x=penalidadePosicao({id:'t',name:'T',pos:POSD[pd].grupo,pd,ovr:70},slot);tipos.add(x.tipo);if(pd!==slot)pens.push(x.pen)}
     return {tipos:[...tipos].sort(),min:Math.min(...pens),secundaria:typeof PEN_SECUNDARIA,sorteia:typeof sorteiaSecundarias}})()`);
   assert.deepEqual(r.tipos, ['fora', 'principal']);
-  assert.ok(r.min >= 0.08, `lateral jogando de lateral do outro lado já perde ${r.min}`);
+  assert.ok(r.min >= 0.03, `a posição vizinha (volante de meio-campo, ponta do outro lado) já perde ${r.min}`); // #538
   assert.equal(r.secundaria, 'undefined');
   assert.equal(r.sorteia, 'undefined');
   assert.equal(j.run(`penalidadePosicao({id:'t',name:'T',pos:'D',pd:'LD',ps:['LE'],ovr:70},'LE').tipo`), 'fora', 'um ps antigo esquecido no save não vale mais');

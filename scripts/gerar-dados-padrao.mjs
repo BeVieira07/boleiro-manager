@@ -158,7 +158,10 @@ if (existsSync(mp)) {
       let r = c.players.filter(p => norm(p.name) === norm(nome));
       if (!r.length) r = c.players.filter(p => toks.every(t => norm(p.name).split(' ').includes(t)));
       if (r.length !== 1 || !GRUPO[pd] || sec.length) { /* só a posição principal (#181) */ console.log(`Posição manual: "${nome}" (${clube}) ${r.length !== 1 ? (r.length ? 'ambíguo' : 'não encontrado') : 'posição inválida (' + v + ')'}.`); continue; }
-      const p = r[0]; if (!p.real) reais++; p.pd = pd; p.pos = GRUPO[pd]; delete p.ps; p.real = 1; manualPos++;
+      const p = r[0];
+      // #538: a lista à mão é de quando o jogo tinha só MEI e ATA; no mesmo grupo, a posição real do Transfermarkt é mais precisa
+      if (p.real && (pd === 'MEI' || pd === 'ATA') && GRUPO[p.pd] === GRUPO[pd]) continue;
+      if (!p.real) reais++; p.pd = pd; p.pos = GRUPO[pd]; delete p.ps; p.real = 1; manualPos++;
       const l = pendentes[c.name]; if (l) { const k = l.findIndex(x => norm(x).startsWith(norm(p.name))); if (k >= 0) l.splice(k, 1) }
     }
   }
@@ -168,10 +171,7 @@ for (const k of Object.keys(pendentes)) if (!pendentes[k].length) delete pendent
 writeFileSync('data/posicoes-pendentes.json', JSON.stringify(pendentes, null, 1));
 console.log(`Pendentes (posição inferida, a conferir): ${Object.values(pendentes).reduce((s, v) => s + v.length, 0)} jogadores, lista em data/posicoes-pendentes.json.`);
 // Quem sobrou recebe a posição inferida, com a mesma lógica do jogo (core/posicoes.mjs).
-const { atribuirPosicoes, simplificarPosicoes } = await import('../core/posicoes.mjs');
-// as posições reais do Transfermarkt (VOL, MC, PE, PD) viram as 6 do jogo ANTES de atribuirPosicoes (#97): sem isso, ela não reconhecia
-// a posição, a jogava fora e sorteava outra, com uma secundária inventada (o volante Pulgar "jogava de atacante")
-for (const c of clubs) simplificarPosicoes(c.players);
+const { atribuirPosicoes } = await import('../core/posicoes.mjs'); // #538: as posições reais (VOL, MC, MEI, PE, ATA, PD) ficam como vieram
 for (const c of clubs) atribuirPosicoes(c.players);
 for (const c of clubs) for (const p of c.players) delete p.real;
 console.log(`Posições: ${clubs.reduce((s, c) => s + c.players.filter(p => p.pd).length, 0)}/${ids.size} jogadores com posição detalhada.`);
