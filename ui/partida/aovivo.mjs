@@ -24,6 +24,7 @@ import { save, ui } from '../estado.mjs';
 import { mostrarJanelaExpulsao, novaPausa, novoAvisoExpulsao, ocultarJanelaExpulsao, resumoExpulsao, validarRascunhoExpulsao } from './expulsao.mjs';
 import { icone } from '../icones.mjs';
 import { htmlMapa, limparMapa, pintarMapa } from './mapa.mjs';
+import { linhaPublico } from '../clube/estadio.mjs';
 import { DURACAO, EVENTO, crest, itemEvento, marcador, minTela, textoEvento } from './partida.mjs';
 import { DURACAO_COBRANCA, htmlCobranca } from './penalti-animacao.mjs';
 import { pararSons, prepararSons, tocar, volumeSom } from './som.mjs';
@@ -501,6 +502,7 @@ function htmlCab(v) {
   const H = clubById(v.g.h), A = clubById(v.g.a), p = placarNoMinuto(v.g, minTela(v)), { marcas } = lances(v);
   const lado = (c, cls) => `<div class="placar-time ${cls}">${crest(c, 'g')}<b>${esc(c.name)}</b></div>`;
   return `<div class="cab-jogo"><div class="cab-topo"><span class="sobretitulo">${esc(competicao(v))}</span><span class="relogio" id="lclk" aria-live="off">${relogio(v)}</span></div>
+    ${linhaPublico(v.g, 'publico-jogo cab-publico')}
     <div class="placar">${lado(H, 'casa')}<div class="placar-centro"><div class="placar-num" id="lsc" aria-live="polite">${p.h} x ${p.a}</div></div>${lado(A, 'fora')}</div>
     ${agregadoDoJogo(v.g) ? `<p class="muted" id="av-agregado">${esc(textoAgregado(v))}</p>` : ''}
     <div class="vivo-cobranca" id="av-cobranca" role="status" aria-live="polite" aria-atomic="true">${htmlCobrancaAtual(v)}</div>

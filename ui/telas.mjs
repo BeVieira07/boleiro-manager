@@ -33,6 +33,7 @@ import { mostrarConvites } from './clube/convites.mjs';
 import { vLanding } from './inicio/landing.mjs';
 import { vTecnico } from './clube/tecnico.mjs';
 import { gravarRota } from './rotas.mjs';
+import { linhaPublico } from './clube/estadio.mjs';
 
 /* ================= telas ================= */
 // #65: ao trocar de tela, o foco vai para o conteúdo (teclado e leitor de tela começam pelo título)
@@ -142,7 +143,8 @@ export function vRodada(){
   if(!ui.lastRound)return vClube();
   const me=tec().clubId,d=curDiv(),pre=ui.lastRound.pre!=null; // pre: data do estadual na pré-temporada (#132)
   const fase=fasePlayoff(ui.lastRound.round-1);
-  return `${pre?`<p class="muted">Data ${ui.lastRound.pre+1} da pré-temporada encerrada.</p>${jogosEstadual(ui.lastRound.pre)}`:`<p class="muted">${fase?`Resultados · ${fase}`:`Rodada ${ui.lastRound.round} encerrada.`}</p>${fase?'':divTabs()}${listaJogos(fase?ui.lastRound.games:ui.lastRound.games.filter(g=>inDiv(g,d)),me)}${jogosCopa(ui.lastRound.round-1)}${jogosContinentais(ui.lastRound.round-1)}`}
+  const meu=ui.lastRound.games?.find(g=>g.h===me||g.a===me);
+  return `${linhaPublico(meu)}${pre?`<p class="muted">Data ${ui.lastRound.pre+1} da pré-temporada encerrada.</p>${jogosEstadual(ui.lastRound.pre)}`:`<p class="muted">${fase?`Resultados · ${fase}`:`Rodada ${ui.lastRound.round} encerrada.`}</p>${fase?'':divTabs()}${listaJogos(fase?ui.lastRound.games:ui.lastRound.games.filter(g=>inDiv(g,d)),me)}${jogosCopa(ui.lastRound.round-1)}${jogosContinentais(ui.lastRound.round-1)}`}
   <div class="row" style="margin-top:var(--e4)">${S.round<S.fixtures.length?botaoRodada('btn big',`${icone('play',{tam:16})}Jogar ${rotuloRodada()}`):''}<button class="btn sec" data-acao="go|tabela">Ver classificação</button><button class="btn sec" data-acao="go|clube">Painel do clube</button></div>`;
 }
 

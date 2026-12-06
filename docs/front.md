@@ -1,6 +1,6 @@
 # Front do Boleiro Manager
 
-Visual baseado na maquete do front (tema escuro). Tudo fica em `css/style.css` (tokens e componentes), `css/escalacao.css` (campo da escalação) e `css/tema.css` (acento nas cores do clube, #541). Não há build: as telas são HTML montado em `ui/*.mjs`.
+Visual baseado na maquete do front (tema escuro). Tudo fica em `css/style.css` (tokens e componentes), `css/escalacao.css` (campo da escalação) e `css/tema.css` (acento nas cores do clube, #541) e `css/estadio.css` (estádio e público, #550). Não há build: as telas são HTML montado em `ui/*.mjs`.
 
 ## Tokens (`:root` em `css/style.css`)
 
@@ -46,6 +46,7 @@ Os nomes antigos (`--panel`, `--accent`, `--danger`…) apontam para os novos e 
 | `.busca` | campo de busca com ícone. |
 | `.crest` | escudo redondo (`.m` 40 px, `.g` 68 px). `crest(c)` em `ui/partida/partida.mjs` troca pela sigla colorida se a imagem falhar. |
 | `.foto-jog` | foto do jogador (#542): a foto real (`p.photo`, só do servidor de imagens da API-Football) por cima de uma camisa em SVG na cor do clube com o número; sem foto ou se ela falhar, fica a camisa. Decorativa (`aria-hidden`), sempre com o nome ao lado. JS: `fotoJogador(p, clube)` e `camisaSvg(cor, numero)` em `ui/clube/foto.mjs`. |
+| `.estadio-card` | cartão do estádio no Painel (#550): foto da API-Football por cima de um desenho do estádio nas cores do clube (`.estadio-svg`; sem foto ou se ela falhar, fica o desenho), nome, cidade, capacidade e público em casa. `.publico-jogo`: "Estádio · público" no ao vivo e nos resultados. JS: `cartaoEstadio`, `fotoEstadioHtml` e `linhaPublico` em `ui/clube/estadio.mjs`. |
 | `.setores` | força por setor (ATA, MEI, DEF) e condição em números grandes com barra (#542). JS: `setoresHtml(power(uc), xi)` em `ui/clube/escalacao.mjs`. |
 
 ## Ícones

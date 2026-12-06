@@ -26,6 +26,7 @@ Manager de futebol estilo Brasfoot, em JS puro, sem build. Brasileirão Séries 
 | Notas reais para calibrar o overall | `data/notas-2024.json` |
 | Overalls escolhidos à mão (`ovrM`, valem mais que tudo) | `data/overalls-manual.json` |
 | Escudos | `img/escudos/<id>.png` |
+| Estádio de cada clube (nome, cidade, capacidade, foto; #550) | `core/dados-estadios.mjs` (gerado por `npm run estadios`; `-- --baixar` pede à API as ligas que faltam, 1 pedido por liga; nome popular e correções à mão em `data/estadios-manual.json`). O público de cada jogo sai de `publicoDoJogo` em `core/estadio.mjs` (sorteio próprio, nunca o `rnd()`) e fica em `g.pub` |
 | Cor de cada clube estrangeiro (tirada do escudo, #541) | `data/cores-escudos.json` (`node scripts/cores-escudos.mjs`; correções à mão em `data/cores-manual.json`) |
 | Origem de cada escudo (para conferir) | `data/escudos-fontes.json` |
 | Título do artigo da Wikipédia de cada clube | `data/escudos-wikipedia.json` |

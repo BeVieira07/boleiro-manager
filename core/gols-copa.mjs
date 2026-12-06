@@ -5,6 +5,7 @@ import { escalacaoNoMinuto } from './lances.mjs';
 import { chancesDoJogo, pickScorer, power } from './motor.mjs';
 import { disputarPenaltis, textoPenalti, timeNaDisputa } from './penaltis.mjs';
 import { golsSegmento, taticaDe } from './taticas.mjs';
+import { publicoDoJogo } from './estadio.mjs';
 import { poisson } from './utils.mjs';
 
 const NEUTRA = { estilo: 'equilibrado', modo: 'equilibrado' };
@@ -33,7 +34,7 @@ export function jogarPartidaCopa(tor, H, A, { neutro = false, continental = fals
   const mandantes = ph.xi.length ? ph.xi : H.players, visitantes = pa.xi.length ? pa.xi : A.players;
   const hg = mandantes.length ? poisson(total.h) : 0, ag = visitantes.length ? poisson(total.a) : 0;
   const autores = { h: sortearAutores(tor, H, mandantes, hg), a: sortearAutores(tor, A, visitantes, ag) };
-  const g = { h: H.id, a: A.id, hg, ag, autores };
+  const g = { h: H.id, a: A.id, hg, ag, autores, pub: publicoDoJogo({ h: H.id, a: A.id, continental, final: neutro }, H, A) };
   atualizarForma([g], id => (id === H.id ? ph : pa).xi.map(p => p.id));
   return g;
 }
