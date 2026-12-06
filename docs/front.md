@@ -1,6 +1,6 @@
 # Front do Boleiro Manager
 
-Visual baseado na maquete do front (tema escuro verde). Tudo fica em `css/style.css` (tokens e componentes) e `css/escalacao.css` (campo da escalação). Não há build: as telas são HTML montado em `ui/*.mjs`.
+Visual baseado na maquete do front (tema escuro). Tudo fica em `css/style.css` (tokens e componentes), `css/escalacao.css` (campo da escalação) e `css/tema.css` (acento nas cores do clube, #541). Não há build: as telas são HTML montado em `ui/*.mjs`.
 
 ## Tokens (`:root` em `css/style.css`)
 
@@ -9,7 +9,8 @@ Visual baseado na maquete do front (tema escuro verde). Tudo fica em `css/style.
 | Fundos | `--bg`, `--lateral`, `--painel`, `--painel2`, `--painel3` | página, menu lateral, cartões, campos e linhas internas, cabeçalho de tabela |
 | Linhas | `--linha`, `--linha2` | bordas de cartão e divisórias de tabela |
 | Texto | `--texto`, `--texto2`, `--muted` | principal, secundário, apoio |
-| Acento | `--verde` (+ `--verde-esc`, `--verde-claro`, `--tinta-verde`) | ação principal, item ativo, valores bons |
+| Clube (#541) | `--acento`, `--acento-texto`, `--acento-claro`, `--acento-esc`, `--acento-fundo` (em `css/tema.css`) | ação principal (`.btn`, Jogar rodada), item ativo do menu e das abas, chip marcado, o seu clube e o seu jogo nas listas, faixa e fundo do topo. No jogo, `aplicarTema` (`ui/tema.mjs`) troca pelos tokens da cor do clube do técnico; fora dele, o verde do Boleiro |
+| Bom | `--verde` (+ `--verde-esc`, `--verde-claro`, `--tinta-verde`) | vitória, ok, overall alto, valores positivos (não muda com o clube) |
 | Destaque | `--ouro` (+ `-esc`, `-borda`, `-claro`) | títulos de seção, seleção, avisos |
 | Perigo | `--perigo` (texto) e `--perigo-forte` (fundo de botão), `-esc`, `-borda`, `-claro` | erros, rebaixamento, lesão |
 | Informação | `--info` | zona de classificação, notas |
@@ -21,6 +22,8 @@ Visual baseado na maquete do front (tema escuro verde). Tudo fica em `css/style.
 | Foco | `--foco` | anel de foco dourado (`:focus-visible`) |
 
 Os nomes antigos (`--panel`, `--accent`, `--danger`…) apontam para os novos e servem só para estilos antigos ainda inline.
+
+**Tema do clube (#541):** `temaDoClube(cor)` calcula os tokens de acento: clube preto, branco ou cinza usa prata; cor escura é clareada (pela luminosidade, mantendo o tom) até aparecer no fundo; o texto do botão é branco ou quase preto, o que passar 4,5:1. `tests/tema.test.mjs` confere todos os clubes do Brasil, das copas e da Europa. A cor vem de `c.color`; nos estrangeiros, do escudo (`node scripts/cores-escudos.mjs` grava `data/cores-escudos.json`, com correções à mão em `data/cores-manual.json`, e `npm run dados:padrao` aplica). Botão de perda (`.btn.perigo`) é de contorno, para não confundir com o botão principal num clube vermelho. Os fundos (`--bg`, `--painel`…) são neutros; se mudarem, atualize `FUNDOS` em `ui/tema.mjs`.
 
 **Contraste:** todo par de texto e fundo usado passa 4,5:1. O teste `tests/contraste.test.mjs` lê os tokens deste arquivo e confere a lista de pares; ao criar um par novo, acrescente-o lá. Cores que precisam ser distinguidas (vitória, empate e derrota; ok e erro) diferem também na luminosidade, não só no tom, e têm texto ou ícone junto.
 

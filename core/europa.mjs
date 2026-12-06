@@ -28,7 +28,7 @@ export const clubeEuropeu = id => (REG.para === S && REG.clubes[id]) || null;
 // caixa para comprar do técnico: um quarto do valor do elenco (clube grande tem caixa de clube grande)
 const caixaInicial = c => Math.round(c.players.reduce((s, p) => s + p.value, 0) * 2.5) / 10;
 const jogador = ([id, name, age, pd, ovr, number, vm]) => ({ id, name, age, pos: POSD[pd].grupo, pd, ovr, number, ...(vm != null && { vm }) });
-const montarClube = (b, players) => ({ ...b, color: '#2b3a55', players });
+const montarClube = (b, players) => ({ ...b, color: b.color || '#2b3a55', players }); // #541: a cor vem do escudo
 
 export function dadosParaCarreira(dados, pais) {
   if (!Object.hasOwn(CAMPEONATOS, pais)) throw new Error('País indisponível para iniciar uma carreira.');

@@ -1,0 +1,6 @@
+{
+ "_ajuda": "#541: cor do clube escolhida à mão quando o escudo engana (dourado de coroa, borda ou mascote). '#222' = clube preto e branco (o jogo usa prata). Vale mais que o escudo. Depois: node scripts/cores-escudos.mjs e npm run dados:padrao",
+ "e529": "#a50044", "e541": "#222", "e211": "#e30613", "e533": "#ffe667", "e532": "#222", "e530": "#cb3524",
+ "e34": "#222", "e91": "#e2001a", "e84": "#d40c1f", "e494": "#222", "e215": "#007a3d", "e217": "#e30613",
+ "e797": "#05642c", "e718": "#0d3a8a", "e728": "#e2231a", "e543": "#0bb363", "e225": "#222", "e226": "#007a3d"
+}

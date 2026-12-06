@@ -106,6 +106,9 @@ let locais = 0;
 for (const c of clubs) if (existsSync(`img/escudos/${c.id}.png`)) { c.logo = `img/escudos/${c.id}.png`; locais++; }
 console.log(`Escudos: ${locais}/${clubs.length} usando arquivo local.`);
 
+// #541: cor do clube tirada do escudo (node scripts/cores-escudos.mjs), para os estrangeiros das copas e os europeus
+const CORES = existsSync('data/cores-escudos.json') ? ler('data/cores-escudos.json') : {};
+
 /* ================= 4. posições detalhadas reais ================= */
 // Ordem: 1. data/posicoes-manual.json (à mão)  2. data/posicoes-<ano>.json (npm run posicoes: Transfermarkt)  3. inferência (core/posicoes.mjs), só para quem sobrar.
 const hashStr = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 };
@@ -207,7 +210,7 @@ if (arqCont) {
     const ovr = new Map(ordem.map(({ p }, i) => [p.id, Math.max(45, forca - 16, Math.min(88, Math.round(topo - 0.5 * i)))]));
     return { forca, ovr: p => EA[p.id] ?? dest[p.name] ?? ovr.get(p.id) }; // #441: o overall da EA vale mais que tudo
   };
-  const clubesCont = cont.clubs.map(c => { const n = notas(c); return { id: c.id, name: c.name, short: sigla(c.name), color: '#335', logo: existsSync(`img/escudos/${c.id}.png`) ? `img/escudos/${c.id}.png` : c.logo,
+  const clubesCont = cont.clubs.map(c => { const n = notas(c); return { id: c.id, name: c.name, short: sigla(c.name), color: CORES[c.id] || '#335', logo: existsSync(`img/escudos/${c.id}.png`) ? `img/escudos/${c.id}.png` : c.logo,
     strength: n.forca, torneio: c.torneio, players: c.players.map(p => ({ id: p.id, name: p.name, age: p.age, pos: p.pos, ovr: n.ovr(p), number: p.number ?? null })) } });
   // #441: com overall da EA no elenco, a força do clube sai dos 11 melhores, como no Brasil
   const { forcaDoElenco: forcaCont } = await import("../core/dados.mjs");
@@ -228,7 +231,7 @@ if (existsSync('data/europa-2025.json')) {
   const { forcaDoElenco } = await import('../core/dados.mjs');
   const clubs = eu.clubs.map(c => {
     const ps = c.players.filter(p => !jaNoJogo.has(p.id) || !++fora).map(p => ({ ...p, ovr: EA[p.id] ?? p.ovr })); // #441: overall da EA quando houver
-    return { id: c.id, name: c.name, short: c.short, liga: c.liga, pais: c.pais, logo: c.logo, strength: forcaDoElenco({ ...c, players: ps }),
+    return { id: c.id, name: c.name, short: c.short, liga: c.liga, pais: c.pais, logo: c.logo, ...(CORES[c.id] && { color: CORES[c.id] }), strength: forcaDoElenco({ ...c, players: ps }),
       players: ps.map(p => [p.id, p.name, p.age > 0 && p.age < 50 ? p.age : 24, p.pd, p.ovr, p.number ?? null, p.vm ?? null]) };
   }); // idade: 4 vieram com o ano (2025)
   const dados = { temporada: eu.temporada, ligas: eu.ligas, clubs };

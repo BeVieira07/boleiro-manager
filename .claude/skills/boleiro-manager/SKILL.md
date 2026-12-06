@@ -26,6 +26,7 @@ Manager de futebol estilo Brasfoot, em JS puro, sem build. Brasileirão Séries 
 | Notas reais para calibrar o overall | `data/notas-2024.json` |
 | Overalls escolhidos à mão (`ovrM`, valem mais que tudo) | `data/overalls-manual.json` |
 | Escudos | `img/escudos/<id>.png` |
+| Cor de cada clube estrangeiro (tirada do escudo, #541) | `data/cores-escudos.json` (`node scripts/cores-escudos.mjs`; correções à mão em `data/cores-manual.json`) |
 | Origem de cada escudo (para conferir) | `data/escudos-fontes.json` |
 | Título do artigo da Wikipédia de cada clube | `data/escudos-wikipedia.json` |
 | Clubes estrangeiros da Libertadores e da Sul-Americana (só da IA, #133 e #134) | `data/continentais-2024.json` (`npm run continentais`: fase de grupos de 2024, a temporada mais nova do plano gratuito) |

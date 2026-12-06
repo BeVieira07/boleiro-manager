@@ -19,6 +19,7 @@ import { vBase } from './clube/base.mjs';
 import { vElenco } from './clube/elenco.mjs';
 import { vEscalacao } from './clube/escalacao.mjs';
 import { save, ui } from './estado.mjs';
+import { aplicarTema } from './tema.mjs';
 import { vInicio } from './inicio/escolha.mjs';
 import { icone } from './icones.mjs';
 import { TITULOS, barraAcoes, lateral } from './layout.mjs';
@@ -78,6 +79,7 @@ export function render(){
   const areaFocada=areas.indexOf(at);
   const selecao=typeof at?.selectionStart==='number'?[at.selectionStart,at.selectionEnd]:null;
   document.body.classList.toggle('em-jogo',!!S);
+  aplicarTema(S?userClub():null); // #541: as cores do clube do técnico da vez
   document.getElementById('lateral').innerHTML=lateral();
   const V={menu:vMenu,landing:vLanding,inicio:vInicio,clube:vClube,elenco:vElenco,escalacao:vEscalacao,base:vBase,competicoes:vCompeticoes,jogos:vJogos,mercado:vMercado,financas:vFin,tecnico:vTecnico,rodada:vRodada,aovivo:vAoVivo,ligas:vLigas,lobby:vLobby,liga:vLigaJogo,config:vConfig,carreira:vCarreira};
   const topo=S?barraAcoes(TITULOS[ui.view]):['menu','inicio','landing'].includes(ui.view)?'':`<div class="topo-simples"><button class="btn fantasma" data-acao="go|menu">${icone('voltar')}Tela inicial</button></div>`;
