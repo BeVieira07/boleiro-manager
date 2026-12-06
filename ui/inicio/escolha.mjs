@@ -161,7 +161,7 @@ export function configurarCarreira(id) {
   if (ui.novos.length || !clubesPreparados(escolha.pais).some(c => c.id === id)) return;
   escolha.id = id;
   escolha.etapa = 'perfil';
-  escolha.perfil ??= { carreira: '', nome: '', visual: 'curto' };
+  escolha.perfil ??= { carreira: '', nome: '', visual: 'curto', nacionalidade: 'Brasileira' };
   go('inicio');
 }
 
@@ -169,13 +169,13 @@ export function editarPerfilCarreira(campo, valor) {
   const { perfil, etapa } = ui.escolhaClube;
   if (etapa !== 'perfil') return;
   if (campo === 'visual' && Object.hasOwn(VISUAIS_TREINADOR, valor)) perfil.visual = valor;
-  if (campo === 'nome' || campo === 'carreira') perfil[campo] = valor.slice(0, 60);
+  if (['nome', 'carreira', 'nacionalidade'].includes(campo)) perfil[campo] = valor.slice(0, 60);
 }
 
 export function reverContrato() {
   const escolha = ui.escolhaClube;
   if (escolha.etapa !== 'perfil') return;
-  for (const campo of ['carreira', 'nome']) {
+  for (const campo of ['carreira', 'nome', 'nacionalidade']) {
     escolha.perfil[campo] = escolha.perfil[campo].trim();
     if (!escolha.perfil[campo]) {
       const input = document.getElementById('perfil-' + campo);
@@ -212,13 +212,15 @@ function perfilCarreira(c, clubes) {
     <div class="escolha-corpo carreira-entrada"><section class="card">
       <div class="escolha-nome">${crest(c, 'g')}<div><p class="muted">${esc(c.name)}</p><h1>${contrato ? 'Contrato de treinador' : 'Perfil do treinador'}</h1></div></div>
       ${contrato ? `<p>Na carreira <b>${esc(perfil.carreira)}</b>, <b>${esc(perfil.nome)}</b> assume o comando do <b>${esc(c.name)}</b>.</p>
+        <p>Nacionalidade: ${esc(perfil.nacionalidade)}</p>
         <p>Objetivo da diretoria: ${esc(expectativa(c, clubes))} e fechar a temporada com caixa positivo.</p>
         <div class="carreira-assinatura">${retratoTreinador(perfil.visual)}<div><small>Assinatura do treinador</small><strong>${esc(perfil.nome)}</strong></div></div>
         <button type="button" class="btn" data-acao="assinarCarreira">Assinar e começar temporada</button>` :
         `${campo('carreira', 'Nome da carreira')}
-        <fieldset><legend>Visual do treinador</legend><div class="carreira-visuais">${Object.entries(VISUAIS_TREINADOR).map(([id, nome]) =>
-          `<label><input type="radio" name="visual" value="${id}" data-mudar="editarPerfilCarreira|visual"${perfil.visual === id ? ' checked' : ''}>${retratoTreinador(id)}${nome}</label>`).join('')}</div></fieldset>
+        <fieldset><legend>Visual do treinador</legend><div class="carreira-visuais">${Object.keys(VISUAIS_TREINADOR).map(id =>
+          `<label><input class="sr" type="radio" name="visual" value="${id}" data-mudar="editarPerfilCarreira|visual"${perfil.visual === id ? ' checked' : ''}>${retratoTreinador(id)}<span class="visual-selecionado" aria-hidden="true">${icone('ok', { tam: 14 })}</span></label>`).join('')}</div></fieldset>
         ${campo('nome', 'Nome do treinador')}
+        ${campo('nacionalidade', 'Nacionalidade')}
         <button type="button" class="btn" data-acao="reverContrato">Revisar contrato</button>`}
     </section></div></div>`;
 }

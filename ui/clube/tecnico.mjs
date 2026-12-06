@@ -59,6 +59,7 @@ export function vTecnico() {
   const { titulos = [], passagens = [], temporadas = [], revelacoes = [] } = t.carreira ?? {};
   return `<section class="card"><div class="card-topo">${retratoTreinador(t.visual)}<h2 class="t3">${esc(t.nome)}</h2>
     ${t.demitido ? '<button type="button" class="btn sec" data-acao="go|carreira">Ver propostas de clubes</button>' : ''}</div>
+    ${t.nacionalidade ? `<p>Nacionalidade: ${esc(t.nacionalidade)}</p>` : ''}
     <p>Reputação <strong>${rotulo}</strong></p>${barra(nivel * 20)}
   </section>
   ${salaDeTrofeus(titulos)}
