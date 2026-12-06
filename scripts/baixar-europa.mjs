@@ -27,7 +27,10 @@ const LIGAS = {
   FR1: { api: 61, nome: 'Ligue 1', pais: 'França', clubes: 18, centro: 68 },
   FR2: { api: 62, nome: 'Ligue 2', pais: 'França', clubes: 18, centro: 64, ajusteValor: -0.5 },
   PO1: { api: 94, nome: 'Liga Portugal', pais: 'Portugal', clubes: 18, centro: 66, ajusteValor: -0.5 },
-  PO2: { api: 95, nome: 'Liga Portugal 2', pais: 'Portugal', clubes: 18, centro: 60 }
+  PO2: { api: 95, nome: 'Liga Portugal 2', pais: 'Portugal', clubes: 18, centro: 60 },
+  // #577: só jogam a copa nacional (não estão em CAMPEONATOS: fora da escolha de clube e da aba Mundo)
+  GB3: { api: 41, nome: 'League One', pais: 'Inglaterra', clubes: 24, centro: 63 },
+  GB4: { api: 42, nome: 'League Two', pais: 'Inglaterra', clubes: 24, centro: 59 }
 };
 // Calendários oficiais de 2025/26 e ids da API-Football. Extras vieram da terceira divisão.
 const COMPOSICOES = {
@@ -58,8 +61,31 @@ const COMPOSICOES = {
     fonte: 'https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_Portugal_2',
     ids: [213, 214, 216, 223, 229, 231, 233, 234, 235, 238, 243, 244, 810, 4662, 4744, 4799],
     extras: [761, 6358] // Sporting CP B e Lusitânia Lourosa, da Liga 3
+  },
+  // #577: a Championship de 2025/26 (antes, a lista de 2024/25): subiram Birmingham, Wrexham e Charlton; caíram Luton, Plymouth e Cardiff
+  GB2: {
+    fonte: 'https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_Championship',
+    ids: [38, 41, 46, 56, 57, 58, 59, 60, 62, 64, 67, 69, 70, 71, 72, 74, 75, 76, 1338, 1346, 1355],
+    extras: [54, 1335, 1837] // Birmingham, Charlton e Wrexham, da League One
+  },
+  // #577: subiram da League Two Doncaster, Port Vale, Bradford e AFC Wimbledon; caíram da Championship Luton, Plymouth e Cardiff
+  GB3: {
+    fonte: 'https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_League_One',
+    ids: [37, 43, 53, 61, 68, 73, 747, 748, 1333, 1337, 1343, 1350, 1351, 1354, 1356, 1357, 1358, 1359, 1364, 1368, 1373, 1374, 1379, 4686]
+  },
+  // caíram da League One Crawley, Bristol Rovers, Cambridge e Shrewsbury; subiram da National League Barnet e Oldham
+  GB4: {
+    fonte: 'https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_League_Two',
+    ids: [1334, 1336, 1342, 1345, 1347, 1348, 1352, 1353, 1360, 1361, 1362, 1363, 1365, 1367, 1370, 1372, 1376, 1381, 1819, 1832, 1842, 1844],
+    extras: [1349, 1369] // Oldham e Barnet, da National League
   }
 };
+// Listas da API (2024/25) em que se procuram os clubes de uma composição: 1ª e 2ª divisão juntas; da 3ª para baixo, a de cima, a própria e a de baixo (#577)
+function listasDe(liga) {
+  if (!COMPOSICOES[liga]) return [liga];
+  const pais = liga.slice(0, 2), n = Number(liga.slice(2));
+  return (n <= 2 ? [1, 2] : [n - 1, n, n + 1]).map(d => pais + d).filter(id => LIGAS[id]);
+}
 const FONTES = {
   clubes: `API-Football /teams, temporada ${TEMPORADA_API}`,
   elencos: 'API-Football /players/squads, elencos da data da consulta',
@@ -152,8 +178,7 @@ async function coletar(raw, ligas, { baixar, chave, esperar, informar, hoje, sal
     return api(path);
   }
 
-  const listas = [...new Set(ligas.flatMap(liga => COMPOSICOES[liga]
-    ? [`${liga.slice(0, 2)}1`, `${liga.slice(0, 2)}2`] : [liga]))];
+  const listas = [...new Set(ligas.flatMap(listasDe))];
   for (const liga of listas) {
     if (raw.times[liga] || pedidos >= orcamento) continue;
     informar(`Consultando clubes de ${liga} (${TEMPORADA_API})…`);
@@ -166,7 +191,9 @@ async function coletar(raw, ligas, { baixar, chave, esperar, informar, hoje, sal
     salvarRaw();
   }
 
-  const times = listarTimes(raw, ligas.filter(liga => !COMPOSICOES[liga]));
+  // #577: quem está numa composição pedida não entra de novo pela estimativa (Leicester na lista da Premier League de 2024/25)
+  const compostos = new Set(ligas.filter(id => COMPOSICOES[id]).flatMap(id => [...COMPOSICOES[id].ids, ...(COMPOSICOES[id].extras || [])]));
+  const times = listarTimes(raw, ligas.filter(liga => !COMPOSICOES[liga])).filter(({ team }) => !compostos.has(team.id));
   const timesBase = new Map(listarTimes(raw, listas).map(({ team }) => [team.id, team]));
   raw.timesExtras ??= {};
   const timesExtras = new Map(Object.values(raw.timesExtras).map(team => [team.id, team]));
@@ -174,7 +201,7 @@ async function coletar(raw, ligas, { baixar, chave, esperar, informar, hoje, sal
   let faltamClubes = 0;
   for (const liga of ligas.filter(id => COMPOSICOES[id])) {
     const { ids, extras = [] } = COMPOSICOES[liga];
-    const temListas = [`${liga.slice(0, 2)}1`, `${liga.slice(0, 2)}2`].every(id => raw.times[id]);
+    const temListas = listasDe(liga).every(id => raw.times[id]);
     const clubes = ids.map(id => timesBase.get(id)).filter(Boolean);
     if (temListas && clubes.length !== ids.length) {
       throw new Error(`Clubes de ${liga} ausentes nas listas da API: ${ids.filter(id => !timesBase.has(id)).join(', ')}.`);

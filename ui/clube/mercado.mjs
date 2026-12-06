@@ -1,4 +1,5 @@
 import { ELENCO_MIN, elencoMax, jogadorDaOferta } from '../../core/base.mjs';
+import { regraLiga } from '../../core/campeonatos.mjs';
 import { loanOf, wageBill } from '../../core/emprestimos.mjs';
 import { DIVS, P, S, clubById, divOf, divisions, ehHumano, jogaNoBrasil, tec, userClub } from '../../core/estado.mjs';
 import { clubeDe, competicaoDe, ehEstrangeiro, todosEstrangeiros } from '../../core/estrangeiros.mjs';
@@ -41,7 +42,9 @@ const PAISES = () => [['', 'Todos os países'], ...(jogaNoBrasil() ? [['br', 'Br
   ...(todosEstrangeiros().length ? [['ext', 'Libertadores e Sul-Americana']] : []),
   ...[...new Set([...(jogaNoBrasil() ? [] : [S.pais]), ...ligasEuropa().map(l => l.pais)])].map(p => [p, p])];
 const doPais = (c, pais) => !pais || (pais === 'br' ? !c.pais && !ehEstrangeiro(c) : pais === 'ext' ? !!c.torneio : c.pais === pais);
-const ligasDoPais = pais => !pais || pais === 'br' || pais === S.pais ? divisions().map(d => [d, DIVS[d]]) : ligasEuropa().filter(l => l.pais === pais).map(l => [l.id, l.nome]);
+const ligasEuropaDe = (pais, soCopa) => ligasEuropa().filter(l => l.pais === pais && (!soCopa || !regraLiga(l.id))).map(l => [l.id, l.nome]);
+// no país do jogo, as divisões e as ligas só de copa (#577: League One e League Two na carreira inglesa)
+const ligasDoPais = pais => !pais || pais === 'br' ? divisions().map(d => [d, DIVS[d]]) : pais === S.pais ? [...divisions().map(d => [d, DIVS[d]]), ...ligasEuropaDe(pais, true)] : ligasEuropaDe(pais);
 // país, liga, clube e valor máximo (antes de aba, posição e busca)
 const listaMercado = ({ ignorarClube = false, observados = null } = {}) => {
   const uc = userClub(), f = ui.mf, C = clubesPor();
