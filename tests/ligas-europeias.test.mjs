@@ -23,7 +23,7 @@ test('Inglaterra: temporada completa, artilharia, três acessos e três rebaixam
   assert.deepEqual(j.run('divisions()'), ['GB1', 'GB2']);
   assert.equal(j.run('S.clubs.length'), 44);
   assert.ok(j.run("S.clubs.every(c => c.pais === 'Inglaterra' && !ehEstrangeiro(c) && !clubeEuropeu(c.id))"));
-  assert.ok(j.run("clubesEuropa().length > 0 && clubesEuropa().every(c => c.pais !== 'Inglaterra')"));
+  assert.ok(j.run("clubesEuropa().length > 0 && clubesEuropa().every(c => c.pais !== 'Inglaterra' || !regraLiga(c.liga))"), 'do país, no mercado, só os clubes das ligas só de copa (#577)');
   assert.ok(j.run("DADOS_EUROPA.clubs.filter(c => c.pais === 'Inglaterra').every(c => c.players.every(([id,,,,ovr]) => P[id].ovr === ovr))"));
   assert.deepEqual(problemasNasTelas(j), []);
   j.run("go('competicoes')");
@@ -156,7 +156,7 @@ const CAMPEONATOS_TESTE = { Inglaterra: ['GB1', 'GB2'], Espanha: ['ES1', 'ES2'],
 
 for (const [pais, div, clubeId, nome, jogosRegulares, alvoMediano, semente = 449] of [
   ['Inglaterra', 'GB1', 'e52', 'Crystal Palace', 38, 11],
-  ['Inglaterra', 'GB2', 'e76', 'Swansea', 46, 13, 450], // #538: semente própria (os elencos mudaram com as posições reais)
+  ['Inglaterra', 'GB2', 'e76', 'Swansea', 46, 15, 451], // #538: semente própria (os elencos mudaram com as posições reais); #577: Championship de 2025/26, meta até 15º (6 de 9 sementes cumprem)
   ['Espanha', 'ES1', 'e728', 'Rayo Vallecano', 38, 9, 453], // #553 e #562: semente própria; o Rayo fica no limite da meta (4 de 12 sementes depois da #562)
   ['Espanha', 'ES2', 'e545', 'Eibar', 42, 10, 455], // semente própria: a meta do meio da tabela depende do sorteio (#436)
   ['Itália', 'IT1', 'e487', 'Lazio', 38, 9],

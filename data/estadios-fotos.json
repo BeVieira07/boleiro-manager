@@ -5115,6 +5115,29 @@
    "licenca": "CC BY 2.0"
   }
  },
+ "e54": {
+  "clube": "Q19444",
+  "estadio": "Q819179",
+  "nomes": [
+   "St Andrew's Stadium",
+   "St Andrew's",
+   "St. Andrews Stadium",
+   "St. Andrew's Stadium",
+   "St Andrews Stadium",
+   "Saint Andrews",
+   "St. Andrews stadium"
+  ],
+  "cidade": "Birmingham",
+  "cap": 30016,
+  "foto": {
+   "arquivo": "6/6f/TiltonRoadEnd01.JPG",
+   "ano": 2005,
+   "w": 2560,
+   "h": 1920,
+   "autor": "Bruker:TuborgLight",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
  "e67": {
   "clube": "Q19446",
   "estadio": "Q245085",
@@ -5150,21 +5173,19 @@
    "licenca": "CC BY-SA 4.0"
   }
  },
- "e43": {
-  "clube": "Q18662",
-  "estadio": "Q867902",
+ "e1335": {
+  "clube": "Q19462",
+  "estadio": "Q958319",
   "nomes": [
-   "Cardiff City Stadium",
-   "Stadiwm Dinas Caerdydd",
-   "Estádio Cardiff City"
+   "The Valley"
   ],
-  "cap": 33260,
+  "cap": 27111,
   "foto": {
-   "arquivo": "6/60/Ninian_Stand%2C_Cardiff_City_Stadium_-_Cardiff_City_v_West_Brom%2C_September_28%2C_2021.jpg",
-   "ano": 2021,
-   "w": 4032,
-   "h": 3024,
-   "autor": "Daniel",
+   "arquivo": "8/84/Charlton_Athletic_football_ground.jpg",
+   "ano": 2008,
+   "w": 2048,
+   "h": 1536,
+   "autor": "Mark Fosh",
    "licenca": "CC BY 2.0"
   }
  },
@@ -5268,24 +5289,6 @@
    "licenca": "CC BY-SA 3.0 de"
   }
  },
- "e1359": {
-  "clube": "Q18520",
-  "estadio": "Q1613767",
-  "nomes": [
-   "Kenilworth Road",
-   "Kenilworth Road Stadium"
-  ],
-  "cidade": "Luton",
-  "cap": 10356,
-  "foto": {
-   "arquivo": "6/62/Kenilworth_Road.jpg",
-   "ano": 2007,
-   "w": 1280,
-   "h": 800,
-   "autor": "",
-   "licenca": "Public domain"
-  }
- },
  "e70": {
   "clube": "Q18661",
   "estadio": "Q822886",
@@ -5354,25 +5357,6 @@
    "h": 3075,
    "autor": "Steve Daniels",
    "licenca": "CC BY-SA 2.0"
-  }
- },
- "e1357": {
-  "clube": "Q48947",
-  "estadio": "Q619350",
-  "nomes": [
-   "Home Park",
-   "Home Park Stadium",
-   "Home Park, Plymouth"
-  ],
-  "cidade": "Plymouth",
-  "cap": 17900,
-  "foto": {
-   "arquivo": "9/92/Home_Park_%2821385%29.jpg",
-   "ano": 2025,
-   "w": 4000,
-   "h": 3000,
-   "autor": "Lee Vilenski",
-   "licenca": "CC BY-SA 4.0"
   }
  },
  "e1355": {
@@ -5562,6 +5546,855 @@
    "h": 1200,
    "autor": "Mattd1991",
    "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e1837": {
+  "clube": "Q18529",
+  "estadio": "Q1202579",
+  "nomes": [
+   "Racecourse Ground",
+   "The Racecourse Ground",
+   "Y Cae Ras",
+   "Racecourse",
+   "Racecourse Stadium",
+   "Wrexham Racecourse",
+   "Glyndŵr University Racecourse Stadium"
+  ],
+  "cap": 13341,
+  "foto": {
+   "arquivo": "d/d1/Racecourse_Ground%2C_Wrexham_%2849329447362%29.jpg",
+   "ano": 2020,
+   "w": 4032,
+   "h": 2268,
+   "autor": "John Lord from Edinburgh, Scotland",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e1333": {
+  "clube": "Q48851",
+  "estadio": "Q48699006",
+  "nomes": [
+   "Plough Lane",
+   "The Cherry Red Records Stadium",
+   "Cherry Red Records Stadium"
+  ],
+  "cidade": "Merton",
+  "cap": null,
+  "foto": {
+   "arquivo": "d/da/Plough_Lane%2C_18_May_2021.jpg",
+   "ano": 2021,
+   "w": 3705,
+   "h": 2779,
+   "autor": "Johnlp",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e747": {
+  "clube": "Q19442",
+  "estadio": "Q1138270",
+  "nomes": [
+   "Oakwell Stadium",
+   "Oakwell"
+  ],
+  "cidade": "Barnsley",
+  "cap": 23009,
+  "foto": {
+   "arquivo": "8/8c/Oakwell_Stadium-1.Cropped.jpg",
+   "ano": 2021,
+   "w": 1871,
+   "h": 1038,
+   "autor": "HK7000",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1356": {
+  "clube": "Q19449",
+  "estadio": "Q870859",
+  "nomes": [
+   "Bloomfield Road",
+   "Bloomfield Road Stadium"
+  ],
+  "cidade": "Blackpool",
+  "cap": 17338,
+  "foto": {
+   "arquivo": "6/60/The_Armfield_South_Stand_at_Bloomfield_Road_-_geograph.org.uk_-_6245667.jpg",
+   "ano": 2019,
+   "w": 4500,
+   "h": 2870,
+   "autor": "Steve Daniels",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e68": {
+  "clube": "Q19451",
+  "estadio": "Q242772",
+  "nomes": [
+   "Reebok Stadium",
+   "Toughsheet Community Stadium",
+   "Estadio Reebok",
+   "Estádio Reebook",
+   "Macron Stadium",
+   "Bolton Stadium",
+   "University of Bolton Stadium",
+   "Reebook Stadium"
+  ],
+  "cap": 28723,
+  "foto": {
+   "arquivo": "f/f1/Bolton_macron_wanderers_stadium.jpg",
+   "ano": 2023,
+   "w": 3099,
+   "h": 2321,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e1343": {
+  "clube": "Q48879",
+  "estadio": "Q969279",
+  "nomes": [
+   "Valley Parade",
+   "Coral Windows Stadium",
+   "Utilita Energy Stadium",
+   "Estadio Coral Windows",
+   "Estadio Utilita Energy"
+  ],
+  "cap": 25136,
+  "foto": {
+   "arquivo": "7/7c/Valley_Parade%2C_Bradford.jpg",
+   "ano": 2008,
+   "w": 1024,
+   "h": 768,
+   "autor": "David Ingham",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e748": {
+  "clube": "Q48929",
+  "estadio": "Q619136",
+  "nomes": [
+   "Pirelli Stadium"
+  ],
+  "cidade": "Burton upon Trent",
+  "cap": 6912,
+  "foto": {
+   "arquivo": "1/1b/Pirelli_Stadium_2015.jpg",
+   "ano": 2015,
+   "w": 916,
+   "h": 1632,
+   "autor": "The Almightey Drill",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e43": {
+  "clube": "Q18662",
+  "estadio": "Q867902",
+  "nomes": [
+   "Cardiff City Stadium",
+   "Stadiwm Dinas Caerdydd",
+   "Estádio Cardiff City"
+  ],
+  "cap": 33260,
+  "foto": {
+   "arquivo": "6/60/Ninian_Stand%2C_Cardiff_City_Stadium_-_Cardiff_City_v_West_Brom%2C_September_28%2C_2021.jpg",
+   "ano": 2021,
+   "w": 4032,
+   "h": 3024,
+   "autor": "Daniel",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e1354": {
+  "clube": "Q19589",
+  "estadio": "Q1336402",
+  "nomes": [
+   "Keepmoat Stadium",
+   "Eco-Power Stadium"
+  ],
+  "cidade": "Doncaster",
+  "cap": 15231,
+  "foto": {
+   "arquivo": "d/d7/Doncaster_%2C_Keepmoat_Stadium_-_geograph.org.uk_-_6632949.jpg",
+   "ano": 2020,
+   "w": 6000,
+   "h": 4000,
+   "autor": "Lewis Clarke",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1364": {
+  "clube": "Q48939",
+  "estadio": "Q1856701",
+  "nomes": [
+   "Saint James Park",
+   "St James Park"
+  ],
+  "cap": 8541,
+  "foto": {
+   "arquivo": "e/ea/SJP20131005.jpg",
+   "ano": 2013,
+   "w": 3264,
+   "h": 2448,
+   "autor": "Alonstoter",
+   "licenca": "CC0"
+  }
+ },
+ "e37": {
+  "clube": "Q19473",
+  "estadio": "Q619407",
+  "nomes": [
+   "Kirklees Stadium",
+   "Galpharm Stadium",
+   "McAlpine Stadium",
+   "John Smith's Stadium",
+   "Accu Stadium",
+   "Alfred McAlpine Stadium"
+  ],
+  "cap": 24500,
+  "foto": {
+   "arquivo": "0/01/Huddersfield_the-john-smiths-stadium.jpg",
+   "ano": 2023,
+   "w": 4914,
+   "h": 3680,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e1373": {
+  "clube": "Q19595",
+  "estadio": "Q917727",
+  "nomes": [
+   "Brisbane Road"
+  ],
+  "cap": 9271,
+  "foto": {
+   "arquivo": "8/80/Brisbane_Road.jpg",
+   "ano": 2010,
+   "w": 4288,
+   "h": 2848,
+   "autor": "Chris Eason from London",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e1379": {
+  "clube": "Q18519",
+  "estadio": "Q619105",
+  "nomes": [
+   "Sincil Bank"
+  ],
+  "cidade": "Lincoln",
+  "cap": 10120,
+  "foto": {
+   "arquivo": "3/3d/Lincoln_v_Boston_002.jpg",
+   "ano": 2006,
+   "w": 1632,
+   "h": 1224,
+   "autor": "Differentgravy at English Wikipedia",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e1359": {
+  "clube": "Q18520",
+  "estadio": "Q1613767",
+  "nomes": [
+   "Kenilworth Road",
+   "Kenilworth Road Stadium"
+  ],
+  "cidade": "Luton",
+  "cap": 10356,
+  "foto": {
+   "arquivo": "6/62/Kenilworth_Road.jpg",
+   "ano": 2007,
+   "w": 1280,
+   "h": 800,
+   "autor": "",
+   "licenca": "Public domain"
+  }
+ },
+ "e1374": {
+  "clube": "Q18522",
+  "estadio": "Q619071",
+  "nomes": [
+   "Field Mill",
+   "One Call Stadium"
+  ],
+  "cidade": "Mansfield",
+  "cap": 10000,
+  "foto": {
+   "arquivo": "0/04/One_Call_Stadium.jpg",
+   "ano": 2014,
+   "w": 3260,
+   "h": 1888,
+   "autor": "Rileyandco",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1337": {
+  "clube": "Q48945",
+  "estadio": "Q619615",
+  "nomes": [
+   "Sixfields Stadium",
+   "PTS Academy Stadium"
+  ],
+  "cidade": "Northampton",
+  "cap": 7653,
+  "foto": {
+   "arquivo": "3/39/Sixfieldsstadium.JPG",
+   "ano": 2006,
+   "w": 1600,
+   "h": 1200,
+   "autor": "Dwadfish at English Wikipedia",
+   "licenca": "Public domain"
+  }
+ },
+ "e1350": {
+  "clube": "Q19495",
+  "estadio": "Q1141371",
+  "nomes": [
+   "Colchester Community Stadium",
+   "Weston Homes Community Stadium",
+   "JobServe Community Stadium"
+  ],
+  "foto": {
+   "arquivo": "a/a4/Western_Homes_Community_Stadium_-_geograph.org.uk_-_4568006.jpg",
+   "ano": 2015,
+   "w": 2977,
+   "h": 2117,
+   "autor": "Geographer",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1357": {
+  "clube": "Q48947",
+  "estadio": "Q619350",
+  "nomes": [
+   "Home Park",
+   "Home Park Stadium",
+   "Home Park, Plymouth"
+  ],
+  "cidade": "Plymouth",
+  "cap": 17900,
+  "foto": {
+   "arquivo": "9/92/Home_Park_%2821385%29.jpg",
+   "ano": 2025,
+   "w": 4000,
+   "h": 3000,
+   "autor": "Lee Vilenski",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1351": {
+  "clube": "Q48948",
+  "estadio": "Q1724993",
+  "nomes": [
+   "Vale Park",
+   "Vale Park Stadium"
+  ],
+  "cidade": "Burslem",
+  "cap": 19052,
+  "foto": {
+   "arquivo": "d/d4/Vale_Park.jpg",
+   "ano": 2006,
+   "w": 1278,
+   "h": 732,
+   "autor": "User:Oldelpaso",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e53": {
+  "clube": "Q18729",
+  "estadio": "Q31656",
+  "nomes": [
+   "Madejski Stadium",
+   "Madjeski Stadium",
+   "The Madstad",
+   "Select Car Leasing Stadium"
+  ],
+  "cidade": "Reading",
+  "cap": 24161,
+  "foto": {
+   "arquivo": "7/70/Select_Car_Leasing.jpg",
+   "ano": 2025,
+   "w": 4032,
+   "h": 2268,
+   "autor": "TheSportsDB",
+   "licenca": "CC0"
+  }
+ },
+ "e73": {
+  "clube": "Q48950",
+  "estadio": "Q1983118",
+  "nomes": [
+   "New York Stadium"
+  ],
+  "cidade": "Rotherham",
+  "cap": 12021,
+  "foto": {
+   "arquivo": "6/62/New_York_Stadium_%2823883331196%29_%282%29.jpg",
+   "ano": 2015,
+   "w": 3840,
+   "h": 1080,
+   "autor": "dom fellowes from UK",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e1368": {
+  "clube": "Q9426",
+  "estadio": "Q619353",
+  "nomes": [
+   "Broadhall Way",
+   "The Lamex Stadium"
+  ],
+  "cidade": "Stevenage",
+  "cap": 6722,
+  "foto": {
+   "arquivo": "e/ed/Stevenage_FC_Lamex_Stadium_North_Stand.jpg",
+   "ano": 2022,
+   "w": 4000,
+   "h": 3000,
+   "autor": "Nick C",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e4686": {
+  "clube": "Q18526",
+  "estadio": "Q1284381",
+  "nomes": [
+   "Edgeley Park",
+   "Edgeley Park Stadium"
+  ],
+  "cidade": "Stockport",
+  "cap": 10841,
+  "foto": {
+   "arquivo": "c/ce/Edgeley_park_2021.jpg",
+   "ano": 2021,
+   "w": 4000,
+   "h": 3000,
+   "autor": "Ceaton89",
+   "licenca": "CC BY 4.0"
+  }
+ },
+ "e61": {
+  "clube": "Q18750",
+  "estadio": "Q494388",
+  "nomes": [
+   "DW Stadium",
+   "JJB Stadium"
+  ],
+  "cidade": "Wigan",
+  "cap": 25133,
+  "foto": {
+   "arquivo": "8/8f/Wigan_athletics_dw_stadium.jpg",
+   "ano": 2023,
+   "w": 3414,
+   "h": 2557,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e1358": {
+  "clube": "Q48953",
+  "estadio": "Q351946",
+  "nomes": [
+   "Adams Park",
+   "Causeway Stadium"
+  ],
+  "cidade": "High Wycombe",
+  "cap": 10284,
+  "foto": {
+   "arquivo": "5/57/Adams_Park_from_a_northerly_direction.JPG",
+   "ano": 2011,
+   "w": 3008,
+   "h": 2000,
+   "autor": "DipsyDave",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e1369": {
+  "clube": "Q9408",
+  "estadio": "Q14437690",
+  "nomes": [
+   "The Hive Stadium"
+  ],
+  "cap": 5176,
+  "foto": {
+   "arquivo": "b/b5/Edgware%2C_The_Hive_Stadium%2C_Barnet_FC_-_geograph.org.uk_-_5977063.jpg",
+   "ano": 2018,
+   "w": 1024,
+   "h": 764,
+   "autor": "Nigel Cox",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1819": {
+  "clube": "Q18507",
+  "estadio": "Q619563",
+  "nomes": [
+   "Holker Street"
+  ],
+  "cidade": "Barrow-in-Furness",
+  "cap": 5000
+ },
+ "e1334": {
+  "clube": "Q48925",
+  "estadio": "Q508121",
+  "nomes": [
+   "Memorial Stadium",
+   "The Memorial Stadium"
+  ],
+  "cap": 12100,
+  "foto": {
+   "arquivo": "e/e9/Uplands_StandBRFC.JPG",
+   "ano": 2010,
+   "w": 3648,
+   "h": 2736,
+   "autor": "Chris clements at English Wikipedia",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e1832": {
+  "clube": "Q1584552",
+  "estadio": "Q3986424",
+  "nomes": [
+   "Hayes Lane",
+   "The Courage Stadium"
+  ],
+  "cidade": "Bromley",
+  "cap": 5000,
+  "foto": {
+   "arquivo": "0/0a/Hayes_Lane_Stadium_%28geograph_3359000%29.jpg",
+   "ano": 2013,
+   "w": 1600,
+   "h": 1012,
+   "autor": "Martin Addison",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1370": {
+  "clube": "Q18509",
+  "estadio": "Q2444574",
+  "nomes": [
+   "Abbey Stadium"
+  ],
+  "cap": 9617,
+  "foto": {
+   "arquivo": "1/1f/Abbey_South_Stand.JPG",
+   "ano": 2009,
+   "w": 2048,
+   "h": 1536,
+   "autor": "CU4ever",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e1372": {
+  "clube": "Q48932",
+  "estadio": "Q541299",
+  "nomes": [
+   "Whaddon Road",
+   "The Abbey Business Stadium",
+   "The Jonny-Rocks Stadium"
+  ],
+  "cidade": "Cheltenham",
+  "cap": 7066,
+  "foto": {
+   "arquivo": "4/42/Cheltenhamtown.jpg",
+   "ano": 2006,
+   "w": 800,
+   "h": 234,
+   "autor": "Tom-cf at English Wikipedia",
+   "licenca": "Public domain"
+  }
+ },
+ "e1345": {
+  "clube": "Q48935",
+  "estadio": "Q619112",
+  "nomes": [
+   "Proact Stadium",
+   "B2net Stadium"
+  ],
+  "cidade": "Chesterfield",
+  "cap": 10504,
+  "foto": {
+   "arquivo": "6/64/B2net_Stadium_1_-_geograph-1998863.jpg",
+   "ano": 2010,
+   "w": 640,
+   "h": 426,
+   "autor": "Richard Croft",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1361": {
+  "clube": "Q19578",
+  "estadio": "Q1141371",
+  "nomes": [
+   "Colchester Community Stadium",
+   "Weston Homes Community Stadium",
+   "JobServe Community Stadium"
+  ],
+  "cidade": "Colchester",
+  "cap": 10105,
+  "foto": {
+   "arquivo": "a/a4/Western_Homes_Community_Stadium_-_geograph.org.uk_-_4568006.jpg",
+   "ano": 2015,
+   "w": 2977,
+   "h": 2117,
+   "autor": "Geographer",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1362": {
+  "clube": "Q19584",
+  "estadio": "Q609115",
+  "nomes": [
+   "The Peoples Pension Stadium",
+   "Broadfield Stadium"
+  ],
+  "cidade": "Crawley",
+  "cap": 6134,
+  "foto": {
+   "arquivo": "1/16/Crawley_-_Entrance_to_Broadfield_Stadium.JPG",
+   "ano": 2007,
+   "w": 640,
+   "h": 480,
+   "autor": "Hassocks5489 at English Wikipedia",
+   "licenca": "Public domain"
+  }
+ },
+ "e1363": {
+  "clube": "Q19587",
+  "estadio": "Q389544",
+  "nomes": [
+   "Alexandra Stadium",
+   "Gresty Road"
+  ],
+  "cidade": "Crewe",
+  "cap": 10153,
+  "foto": {
+   "arquivo": "5/5d/Gresty_Road%2C_Crewe.jpg",
+   "ano": 2006,
+   "w": 640,
+   "h": 480,
+   "autor": "Andrew Smith",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1336": {
+  "clube": "Q48941",
+  "estadio": "Q619024",
+  "nomes": [
+   "Highbury Stadium",
+   "Highbury Stadium (Fleetwood)"
+  ],
+  "cidade": "Fleetwood",
+  "cap": 5327,
+  "foto": {
+   "arquivo": "c/ce/FTFC01.jpg",
+   "ano": 2007,
+   "w": 2304,
+   "h": 1728,
+   "autor": "Tangerines at English Wikipedia",
+   "licenca": "Public domain"
+  }
+ },
+ "e1347": {
+  "clube": "Q48943",
+  "estadio": "Q619148",
+  "nomes": [
+   "Priestfield Stadium",
+   "KRBS Priestfield Stadium",
+   "Estadio Priestfield",
+   "Priestfield"
+  ],
+  "cidade": "Gillingham",
+  "cap": 11582,
+  "foto": {
+   "arquivo": "d/d1/Priestfield_a_view_from_the_away_end_%2813366105795%29.jpg",
+   "ano": 2014,
+   "w": 5184,
+   "h": 3456,
+   "autor": "Paul Wilkinson from London, United Kingdom",
+   "licenca": "CC BY 2.0"
+  }
+ },
+ "e1365": {
+  "clube": "Q18515",
+  "estadio": "Q3641228",
+  "nomes": [
+   "Blundell Park"
+  ],
+  "cap": 9546,
+  "foto": {
+   "arquivo": "2/2f/Blundell_Park_Main_Stand.JPG",
+   "ano": 2006,
+   "w": 2048,
+   "h": 1536,
+   "autor": "MapsMan at English Wikipedia",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e1842": {
+  "clube": "Q2219286",
+  "estadio": "Q28195119",
+  "nomes": [
+   "Wetherby Road",
+   "CNG Stadium"
+  ],
+  "cidade": "Harrogate",
+  "cap": 3800,
+  "foto": {
+   "arquivo": "6/6b/Aerial_photograph_of_Wetherby_Road_Stadium_%2820th_May_2021%29_002.jpg",
+   "ano": 2021,
+   "w": 4000,
+   "h": 2250,
+   "autor": "Mtaylor848",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1348": {
+  "clube": "Q248188",
+  "estadio": "Q1144973",
+  "nomes": [
+   "Stadium MK",
+   "Stadium:MK",
+   "Denbigh Stadium",
+   "stadiummk"
+  ],
+  "cidade": "Milton Keynes",
+  "cap": 30500,
+  "foto": {
+   "arquivo": "a/a7/MKDonseaststandexternal.jpg",
+   "ano": 2020,
+   "w": 960,
+   "h": 574,
+   "autor": "Sirhissofloxley",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1367": {
+  "clube": "Q18523",
+  "estadio": "Q2343802",
+  "nomes": [
+   "Rodney Parade"
+  ],
+  "cap": 9097,
+  "foto": {
+   "arquivo": "a/a4/Rodney_Parade_Newport_2020.jpg",
+   "ano": 2020,
+   "w": 4032,
+   "h": 3024,
+   "autor": "COYB01",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1376": {
+  "clube": "Q19598",
+  "estadio": "Q1192396",
+  "nomes": [
+   "Meadow Lane",
+   "Meadow Lane Stadium"
+  ],
+  "cap": 20229,
+  "foto": {
+   "arquivo": "8/8f/Nottingham_county_fc_notts_stadium.jpg",
+   "ano": 2023,
+   "w": 4019,
+   "h": 3010,
+   "autor": "Arne Müseler",
+   "licenca": "CC BY-SA 3.0 de"
+  }
+ },
+ "e1349": {
+  "clube": "Q19601",
+  "estadio": "Q895151",
+  "nomes": [
+   "Boundary Park"
+  ],
+  "cidade": "Oldham",
+  "cap": 10638,
+  "foto": {
+   "arquivo": "c/c3/OldhamStadium2020.jpg",
+   "ano": 2020,
+   "w": 4000,
+   "h": 3000,
+   "autor": "Spe123guy",
+   "licenca": "CC BY-SA 4.0"
+  }
+ },
+ "e1844": {
+  "clube": "Q18460",
+  "estadio": "Q7960284",
+  "nomes": [
+   "Waipiʻo Peninsula Soccer Stadium"
+  ]
+ },
+ "e1352": {
+  "clube": "Q19626",
+  "estadio": "Q619070",
+  "nomes": [
+   "New Meadow"
+  ],
+  "cidade": "Shrewsbury",
+  "cap": 9875,
+  "foto": {
+   "arquivo": "8/8a/New_Meadow%2C_home_of_Shrewsbury_Town_Football_Club_-_geograph.org.uk_-_7472442.jpg",
+   "ano": 2023,
+   "w": 5464,
+   "h": 3640,
+   "autor": "TCExplorer",
+   "licenca": "CC BY-SA 2.0"
+  }
+ },
+ "e1353": {
+  "clube": "Q19634",
+  "estadio": "Q1137293",
+  "nomes": [
+   "County Ground",
+   "County Ground (Swindon)",
+   "County Ground, Swindon"
+  ],
+  "cap": 14700,
+  "foto": {
+   "arquivo": "c/cc/Don_Rogers_Stand_2014-05-03_14-42.jpg",
+   "ano": 2014,
+   "w": 1280,
+   "h": 960,
+   "autor": "User:Fl72",
+   "licenca": "CC BY-SA 3.0"
+  }
+ },
+ "e1381": {
+  "clube": "Q19637",
+  "estadio": "Q619072",
+  "nomes": [
+   "Prenton Park",
+   "Prenton Park Stadium"
+  ],
+  "cidade": "Birkenhead",
+  "cap": 16567,
+  "foto": {
+   "arquivo": "1/10/Prenton_Park_Panorama_1.jpg",
+   "ano": 2012,
+   "w": 3957,
+   "h": 1920,
+   "autor": "Samslipknot",
+   "licenca": "CC0"
+  }
+ },
+ "e1342": {
+  "clube": "Q19644",
+  "estadio": "Q609268",
+  "nomes": [
+   "Bescot Stadium",
+   "Banks’s Stadium",
+   "Banks's Stadium"
+  ],
+  "cap": 11300,
+  "foto": {
+   "arquivo": "c/ca/Walsall_vs_Carlisle_02.01.2021.jpg",
+   "ano": 2021,
+   "w": 2048,
+   "h": 1536,
+   "autor": "Khatton00",
+   "licenca": "CC BY-SA 4.0"
   }
  },
  "e489": {

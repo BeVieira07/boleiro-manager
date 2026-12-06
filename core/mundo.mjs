@@ -6,7 +6,7 @@
    A força de cada clube é a dos dados (não muda com as transferências, para o passado não mudar).
    shortcut: sem mata-mata e sem acesso/rebaixamento entre temporadas (as divisões são sempre as dos dados);
    guardar um mapa clube→liga em S se isso for pedido. */
-import { BRASIL } from './campeonatos.mjs';
+import { BRASIL, regraLiga } from './campeonatos.mjs';
 import { S, contarJogo, linhaDaTabela, makeFixtures, rodadasRegulares } from './estado.mjs';
 import { chancesDoJogo } from './motor.mjs';
 import { POSD } from './posicoes.mjs';
@@ -19,7 +19,7 @@ const jogadorEuropa = ([id, name, , pd, ovr]) => ({ id, name, pos: POSD[pd]?.gru
  *  brasileiros dos dados (com division) ou null. */
 export function ligasDeFora(europa, brasil) {
   const L = [];
-  for (const l of europa?.ligas || []) if (l.pais !== (S.pais || BRASIL))
+  for (const l of europa?.ligas || []) if (l.pais !== (S.pais || BRASIL) && regraLiga(l.id)) // #577: as ligas só de copa (League One...) não têm tabela
     L.push({ id: l.id, nome: l.nome, pais: l.pais, clubes: europa.clubs.filter(c => c.liga === l.id).map(c => ({ ...c, elenco: c.players.map(jogadorEuropa) })) });
   if (brasil && (S.pais || BRASIL) !== BRASIL) for (const d of [...new Set(brasil.map(c => c.division))].filter(Boolean).sort())
     L.push({ id: 'BR' + d, nome: `Série ${d}`, pais: BRASIL, clubes: brasil.filter(c => c.division === d).map(c => ({ ...c, elenco: c.players })) });
