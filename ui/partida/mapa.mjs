@@ -6,6 +6,7 @@ import { esc } from '../../core/utils.mjs';
 import { icone } from '../icones.mjs';
 import { prefs } from '../inicio/configuracoes.mjs';
 import { DURACAO, minTela } from './partida.mjs';
+import { ocupacao } from './festa.mjs';
 
 const PASSO = 600, EXIBIR_LANCE = 900;
 const CENTRO = { x: 50, y: 50 };
@@ -83,7 +84,7 @@ export function htmlMapa(v) {
   const { pos, texto, min: minuto, fixo } = quadro(v, min, mapa, true);
   const H = clubById(v.g.h), A = clubById(v.g.a), { h, a } = cores(H, A);
   return `<div class="mapa" id="av-mapa" aria-hidden="true" data-tempo="${tempoDe(minuto)}" data-fixo="${fixo}" data-parado="${parado(v) || disputa(v, min)}" style="--mapa-h:${h};--mapa-a:${a}">
-    <div class="mapa-campo">
+    <div class="mapa-torcida" style="--ocup:${ocupacao(v.g).toFixed(2)}"><div class="mapa-campo">
       <svg viewBox="-5 -9 110 118" preserveAspectRatio="none" width="100%" height="100%">
         <path class="mapa-faixas" d="M0 0h10v100H0z M20 0h10v100H20z M40 0h10v100H40z M60 0h10v100H60z M80 0h10v100H80z"/>
         <g class="mapa-linhas">
@@ -93,7 +94,7 @@ export function htmlMapa(v) {
         <path class="mapa-marcas" d="M11 50h0 M50 50h0 M89 50h0"/>
       </svg>
       <div class="mapa-movimento"><div class="mapa-bola" id="av-mapa-bola" style="transform:${transforma(pos)}">${icone('bola', { tam: 14 })}</div></div>
-    </div>
+    </div></div>
     <div class="mapa-rodape"><span class="mapa-time mapa-mandante">${esc(H.short || H.name)}</span><span class="mapa-etiqueta" id="av-mapa-lance">${esc(texto)}</span><span class="mapa-time mapa-visitante">${esc(A.short || A.name)}</span></div>
   </div>`;
 }

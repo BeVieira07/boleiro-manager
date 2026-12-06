@@ -1,7 +1,7 @@
 import { clubeCont } from '../core/continental.mjs';
 import { FOLHA_LIMITE, folhaSobreReceita, receitaEsperada } from '../core/diretoria.mjs';
 import { vCarreira } from './clube/diretoria.mjs';
-import { vConfig } from './inicio/configuracoes.mjs';
+import { prefs, vConfig } from './inicio/configuracoes.mjs';
 import { wageBill } from '../core/emprestimos.mjs';
 import { escalarMelhores } from '../core/escalacao.mjs';
 import { DIVS, S, clubById, divOf, divisions, hasTwoDivs, jogaNoBrasil, reindex, rodadasDaDivisao, table, tec, tvQuota, userClub, zonasDaDivisao } from '../core/estado.mjs';
@@ -81,6 +81,7 @@ export function render(){
   const selecao=typeof at?.selectionStart==='number'?[at.selectionStart,at.selectionEnd]:null;
   document.body.classList.toggle('em-jogo',!!S);
   aplicarTema(S?userClub():null); // #541: as cores do clube do técnico da vez
+  document.documentElement?.classList?.toggle('sem-animacao',prefs().animacoes===false); // #551
   document.getElementById('lateral').innerHTML=lateral();
   const V={menu:vMenu,landing:vLanding,inicio:vInicio,clube:vClube,elenco:vElenco,escalacao:vEscalacao,base:vBase,competicoes:vCompeticoes,jogos:vJogos,mercado:vMercado,financas:vFin,tecnico:vTecnico,rodada:vRodada,aovivo:vAoVivo,ligas:vLigas,lobby:vLobby,liga:vLigaJogo,config:vConfig,carreira:vCarreira};
   const topo=S?barraAcoes(TITULOS[ui.view]):['menu','inicio','landing'].includes(ui.view)?'':`<div class="topo-simples"><button class="btn fantasma" data-acao="go|menu">${icone('voltar')}Tela inicial</button></div>`;
