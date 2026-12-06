@@ -160,6 +160,15 @@ export function autoSlotXI(club,f){
     jog.forEach((p,k)=>{if(daPosicao&&!daVaga(p)||s!=='GOL'&&p.pos==='G')return;const v=ovrNaPosicao(p,s)*fatorEnergia(p);if(v>bv){bv=v;best=k}});
     if(best>=0)out.push(jog.splice(best,1)[0].id);
   }
+  // #562: as vagas são preenchidas em ordem, então um MEI pode ficar na vaga de MC e o MC na de MEI; troca dois do mesmo setor quando rendem mais trocados
+  if(out.length===slots.length){
+    const val=(id,s)=>ovrNaPosicao(P[id],s)*fatorEnergia(P[id]),setor=s=>POSD[s].grupo;
+    for(let mudou=true;mudou;){mudou=false;
+      for(let i=1;i<out.length;i++)for(let j=i+1;j<out.length;j++){
+        if(setor(slots[i])!==setor(slots[j]))continue;
+        if(val(out[j],slots[i])+val(out[i],slots[j])>val(out[i],slots[i])+val(out[j],slots[j])+1e-9){[out[i],out[j]]=[out[j],out[i]];mudou=true}
+      }}
+  }
   return out;
 }
 // regras da escalação do usuário

@@ -157,7 +157,7 @@ const CAMPEONATOS_TESTE = { Inglaterra: ['GB1', 'GB2'], Espanha: ['ES1', 'ES2'],
 for (const [pais, div, clubeId, nome, jogosRegulares, alvoMediano, semente = 449] of [
   ['Inglaterra', 'GB1', 'e52', 'Crystal Palace', 38, 11],
   ['Inglaterra', 'GB2', 'e76', 'Swansea', 46, 13, 450], // #538: semente própria (os elencos mudaram com as posições reais)
-  ['Espanha', 'ES1', 'e728', 'Rayo Vallecano', 38, 9, 452], // #553: semente própria; o Rayo fica no limite da meta (2 de 8 sementes, com ou sem o fator casa)
+  ['Espanha', 'ES1', 'e728', 'Rayo Vallecano', 38, 9, 453], // #553 e #562: semente própria; o Rayo fica no limite da meta (4 de 12 sementes depois da #562)
   ['Espanha', 'ES2', 'e545', 'Eibar', 42, 10, 455], // semente própria: a meta do meio da tabela depende do sorteio (#436)
   ['Itália', 'IT1', 'e487', 'Lazio', 38, 9],
   ['Itália', 'IT2', 'e528', 'Avellino', 38, 11],
