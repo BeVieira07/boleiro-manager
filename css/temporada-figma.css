@@ -221,9 +221,6 @@
 .base-nivel td.melhora { color: var(--verde-claro); font-weight: 700; }
 .base-nivel .acoes { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; margin-top: var(--e3); }
 @media (max-width: 520px) { .base-nivel table { font-size: 13px; } .base-nivel th, .base-nivel td { padding-inline: 6px; } }
-.base-regiao { margin-top: var(--e4); padding-top: var(--e4); border-top: 1px solid var(--linha2); }
-.base-regiao p { margin: var(--e2) 0 var(--e3); }
-.base-regiao .chip:disabled { opacity: .45; cursor: not-allowed; }
 .base-treino { display: flex; align-items: center; gap: var(--e2); font-size: 13px; }
 .base-treino select { flex: 1; min-width: 0; }
 .base-pedido { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); flex-wrap: wrap; padding: var(--e2) var(--e3); border: 1px solid var(--ouro-borda); border-radius: var(--r-sm); background: var(--ouro-esc); font-size: 13px; }
