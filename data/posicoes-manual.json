@@ -1,5 +1,5 @@
 {
-  "_ajuda": "Posição escolhida à mão (GOL, ZAG, LD, LE, MEI, ATA). Vale mais que o Transfermarkt e a inferência. Formato: \"Clube\": { \"Nome\": \"ZAG\" }. Depois de editar: npm run dados:padrao",
+  "_ajuda": "Posição escolhida à mão (GOL, ZAG, LD, LE, VOL, MC, MEI, PE, ATA, PD). Vale mais que o Transfermarkt e a inferência; MEI ou ATA (da época das 6 posições, #97) não troca a posição real do mesmo setor. Formato: \"Clube\": { \"Nome\": \"ZAG\" }. Depois de editar: npm run dados:padrao",
   "Botafogo": {
     "Kaio Pantaleão": "ZAG",
     "Danilo Pereira": "ATA"

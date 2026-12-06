@@ -2,7 +2,7 @@
 // conservam os jogadores disponíveis até o limite aplicado a elencos grandes.
 import { SQUAD_MIN } from '../core/dados.mjs';
 
-const POSICOES = { GOL: 2, ZAG: 3, LD: 1, LE: 1, MEI: 5, ATA: 4 };
+const POSICOES = { GOL: 2, ZAG: 3, LD: 1, LE: 1, VOL: 2, MC: 1, MEI: 2, PE: 1, ATA: 2, PD: 1 }; // #538: o meio (5) e o ataque (4) pelas posições reais
 const ELENCO_ALVO = 24, ELENCO_MIN = 22, ELENCO_MAX = 26;
 
 export function reduzirElenco(clube, notas) {
@@ -36,6 +36,6 @@ export function reduzirElenco(clube, notas) {
   }
   // overall escolhido à mão (data/overalls-manual.json) = jogador escolhido para o elenco: tem preferência nas vagas e,
   // se não couber, entra além do alvo (o limite do jogo continua sendo 32)
-  for (const p of clube.players) if (p.ovrM != null) usados.add(p);
+  for (const p of clube.players) if (p.ovrM != null || p.ovrEA != null) usados.add(p); // #538: o da EA (#441) também
   return clube.players.filter(p => usados.has(p));
 }

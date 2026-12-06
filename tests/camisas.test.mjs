@@ -183,11 +183,11 @@ test('a camisa dos europeus originais não muda ao reabrir depois de uma saída 
 });
 
 test('save antigo: a camisa do europeu original é a mesma a cada reabertura, com ou sem quem saiu', () => {
-  // a 5 é do Yeray na base europeia, mesmo vendido: o Monreal fica sempre com a camisa livre da posição (8)
+  // a 5 é do Yeray na base europeia, mesmo vendido: o Monreal fica sempre com a camisa livre da posição (10, a do meia; #538)
   const { j, s } = europeu([reforco('reforco', 1)], 20);
   s.clubs[0].players.push({ ...reforco('yeray', 99), clubId: s.clubs[0].id });
   assert.deepEqual(j.run('migrarSave(S)'), { ok: true });
-  const esperado = { monreal: 8, perez: 7, reforco: 1 };
+  const esperado = { monreal: 10, perez: 7, reforco: 1 };
   assert.deepEqual(remontar(j, s)(), esperado);
   j.run('usarEstado')(JSON.parse(JSON.stringify(s)));
   assert.deepEqual(remontar(j, s)(), esperado);

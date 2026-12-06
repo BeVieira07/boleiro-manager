@@ -53,8 +53,8 @@ test('os dados guardam o valor de mercado dos jogadores casados com o Transferma
   assert.ok(ps.every(p => p.vm == null || (p.vm >= 0 && p.vm < 200)));
 });
 
-test('o volante Pulgar tem só a posição de meio-campista, sem secundária (#181)', () => {
+test('o volante Pulgar tem só a posição de volante, sem secundária (#181, #538)', () => {
   const pulgar = DADOS_PADRAO.clubs.find(c => c.id === 'c127').players.find(p => /Pulgar/.test(p.name));
-  assert.equal(pulgar.pd, 'MEI');
+  assert.equal(pulgar.pd, 'VOL');
   assert.equal('ps' in pulgar, false);
 });

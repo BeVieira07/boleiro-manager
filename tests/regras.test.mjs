@@ -43,7 +43,7 @@ test('save antigo com as siglas de posição de antes da #23 (MEI, MAT, PON, CEN
   const siglas = j.run('[...new Set(S.clubs.flatMap(c=>c.players.flatMap(p=>[p.pd,...(p.ps||[])])))]');
   assert.deepEqual(siglas.filter(k => ['MAT', 'PON', 'CEN'].includes(k)), [], 'nenhuma sigla antiga');
   assert.ok(siglas.includes('MEI') && siglas.includes('ATA'));
-  assert.deepEqual(siglas.filter(k => !['GOL', 'ZAG', 'LD', 'LE', 'MEI', 'ATA'].includes(k)), [], 'só as 6 posições (#97)');
+  assert.deepEqual(siglas.filter(k => !j.run('POSD_ORDEM').includes(k)), [], 'só as posições do jogo (#538)');
   jogarRodada(j);
   assert.equal(j.run('S.round'), 1);
 });
@@ -63,20 +63,28 @@ test('numa temporada, o desempenho muda o overall no máximo 3 pontos, e caixa e
   assert.equal(j.run('Number.isFinite(tec().conf)'), true, 'confiança sem NaN');
 });
 
-test('só 6 posições: GOL, ZAG, LD, LE, MEI e ATA, no jogo novo, nas formações e num save da versão anterior (#97)', () => {
-  const SEIS = ['GOL', 'ZAG', 'LD', 'LE', 'MEI', 'ATA'];
-  const fora = l => [...new Set(l)].filter(k => !SEIS.includes(k));
+test('10 posições reais (#538): VOL, MC, MEI, PE, ATA e PD no jogo novo, nas formações e num save das 6 posições (#97)', () => {
+  const DEZ = ['GOL', 'ZAG', 'LD', 'LE', 'VOL', 'MC', 'MEI', 'PE', 'ATA', 'PD'];
+  const fora = l => [...new Set(l)].filter(k => !DEZ.includes(k));
   const j = novo();
-  assert.deepEqual(fora(j.run('S.clubs.flatMap(c=>[...c.players,...(c.base||[])].flatMap(p=>[p.pd,...(p.ps||[])]))')), []);
+  assert.deepEqual(Object.keys(j.run('POSD')), DEZ);
+  const siglas = j.run('S.clubs.flatMap(c=>[...c.players,...(c.base||[])].map(p=>p.pd))');
+  assert.deepEqual(fora(siglas), []);
+  for (const k of DEZ) assert.ok(siglas.includes(k), `ninguém joga de ${k}`);
+  assert.equal(j.run("S.clubs.flatMap(c=>c.players).some(p=>'ps' in p)"), false, 'uma posição só (#181)');
   assert.deepEqual(fora(j.run('Object.keys(FORMS).flatMap(f=>slotsDe(f))')), []);
-  assert.deepEqual(Object.keys(j.run('POSD')), SEIS);
-  // save da versão 6, com as posições detalhadas de antes
-  const s = JSON.parse(j.run('JSON.stringify(S)')); s.versao = 6;
-  const det = { MEI: ['VOL', 'MC', 'MEI'], ATA: ['PE', 'PD', 'ATA'] };
-  let i = 0; for (const c of s.clubs) for (const p of c.players) if (det[p.pd]) p.pd = det[p.pd][i++ % 3];
+  assert.equal(j.run("S.clubs.find(c=>c.id==='c127').players.find(p=>/Pulgar/.test(p.name)).pd"), 'VOL', 'posição real do Transfermarkt');
+  // save da versão 27, com só MEI e ATA no meio e no ataque: quem está nos dados volta à posição real, os outros são redistribuídos
+  const s = JSON.parse(j.run('JSON.stringify(S)')); s.versao = 27;
+  const simples = { VOL: 'MEI', MC: 'MEI', PE: 'ATA', PD: 'ATA' };
+  for (const c of s.clubs) for (const p of [...c.players, ...(c.base || [])]) p.pd = simples[p.pd] || p.pd;
   const k = carregarJogo({ boot: true });
   k.run(`migrarSave(${JSON.stringify(s)})`);
-  assert.deepEqual(fora(k.run('S.clubs.flatMap(c=>c.players.flatMap(p=>[p.pd,...(p.ps||[])]))')), []);
+  assert.equal(k.run("S.clubs.find(c=>c.id==='c127').players.find(p=>/Pulgar/.test(p.name)).pd"), 'VOL');
+  const migradas = k.run('S.clubs.flatMap(c=>[...c.players,...(c.base||[])].map(p=>p.pd))');
+  assert.deepEqual(fora(migradas), []);
+  for (const x of ['VOL', 'MC', 'PE', 'PD']) assert.ok(migradas.includes(x), `ninguém voltou a ${x}`);
+  assert.equal(k.run('S.clubs.reduce((n,c)=>n+c.players.length,0)'), j.run('S.clubs.reduce((n,c)=>n+c.players.length,0)'), 'ninguém se perdeu');
   jogarRodada(k);
   assert.equal(k.run('S.round'), 1);
 });

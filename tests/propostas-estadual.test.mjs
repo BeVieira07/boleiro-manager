@@ -25,7 +25,8 @@ test('jogadores à venda e na lista de empréstimo recebem propostas durante o e
   assert.equal(new Set(ofertas.map(o => o.id)).size, ofertas.length, 'ids não se repetem entre as datas');
   assert.ok(ofertas.every(o => o.until === 3), 'valem até a 3ª rodada do Brasileirão');
   // dá para aceitar uma delas
-  const venda = ofertas.find(o => !o.emprestimo && j.run(`tec().offers.some(x => x.id === '${o.id}')`));
-  assert.equal(j.run(`aceitarOferta('${venda.id}').ok`), true);
+  // (um comprador pode ter gastado o caixa em outro negócio e desistir: vale a primeira que der certo)
+  const venda = ofertas.find(o => !o.emprestimo && j.run(`tec().offers.some(x => x.id === '${o.id}') && aceitarOferta('${o.id}').ok`));
+  assert.ok(venda, 'nenhuma proposta de compra pôde ser aceita');
   assert.notEqual(j.run(`P['${venda.pid}'].clubId`), j.run('userClub().id'));
 });

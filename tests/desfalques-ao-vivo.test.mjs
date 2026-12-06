@@ -137,8 +137,8 @@ test('lesão troca pelo melhor reserva da posição e mostra o aviso no replay',
   const r = j.run(`(()=>{
     const h=userClub(), a=S.clubs.find(c=>c!==h), g={h:h.id,a:a.id,hg:0,ag:0};
     g.escalacoes={h:elencoDoJogo(h,getXI(h)),a:elencoDoJogo(a,getXI(a))};
-    const i=slotsDe(h.formation).indexOf('MEI'), pid=g.escalacoes.h.xi[i];
-    const reservas=g.escalacoes.h.banco.map(id=>P[id]).filter(p=>p.pd==='MEI').sort((a,b)=>b.ovr-a.ovr);
+    const i=slotsDe(h.formation).indexOf('ZAG'), pid=g.escalacoes.h.xi[i];
+    const reservas=g.escalacoes.h.banco.map(id=>P[id]).filter(p=>p.pd==='ZAG').sort((a,b)=>b.ovr-a.ovr);
     g.ev=[{m:17,t:'lesao',side:'h',pid,name:P[pid].name,rodadas:3}];simularLances(g,0);
     const copia=JSON.parse(JSON.stringify(g));iniciarVivo([copia],copia,()=>{},{replay:true,rodada:0});
     ui.vivo.min=16;render();

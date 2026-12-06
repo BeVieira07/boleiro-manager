@@ -18,7 +18,8 @@ import { DIVS, S, clubDo, divOf, ehHumano, jogaNoBrasil, migrarTecnicos, reindex
 import { limparEventosAntigos } from './aovivo.mjs';
 import { prepararEstrangeiro } from './estrangeiros.mjs';
 import { migrarPenaltis } from './penaltis.mjs';
-import { migrarPosicoes, numerarElenco, simplificarPosicoes } from './posicoes.mjs';
+import { POSD, atribuirPosicoes, migrarPosicoes, numerarElenco, simplificarPosicoes } from './posicoes.mjs';
+import { baseEuropa } from './europa.mjs';
 import { novaSemente } from './utils.mjs';
 
 export function migrarCarreira(t) {
@@ -103,7 +104,19 @@ const MIGRACOES = [
   },
   s => { for (const c of [...s.clubs, ...Object.values(s.continentais?.estrangeiros ?? {})]) numerarElenco(c) }, // 26: camisas repetidas no mesmo elenco (#416)
   s => { for (const c of s.clubs) { delete c.cobradores; delete c.cantos } }, // 27: sem o quadro de pênaltis na Escalação, vale a ordem automática (#537)
+  s => migrarPosicoesReais(s), // 28: posições reais no meio e no ataque (#538)
 ];
+/** #538: o meio e o ataque voltam às posições reais (VOL, MC, MEI, PE, ATA, PD). Quem está nos dados recebe a de lá;
+ *  os outros (base, jogadores gerados, sem casamento) são redistribuídos pela camisa e pelo equilíbrio do elenco. */
+export function migrarPosicoesReais(s) {
+  const real = new Map();
+  for (const c of DADOS_PADRAO.clubs) for (const p of c.players) if (p.pd) real.set(p.id, p.pd);
+  for (const c of baseEuropa()?.clubs || []) for (const [id, , , pd] of c.players) real.set(id, pd);
+  for (const c of [...s.clubs, ...Object.values(s.continentais?.estrangeiros ?? {})]) for (const lista of [c.players, c.base || []]) {
+    for (const p of lista) if (p.pos === 'M' || p.pos === 'A') { const pd = real.get(p.id); if (POSD[pd]?.grupo === p.pos) p.pd = pd; else delete p.pd }
+    atribuirPosicoes(lista);
+  }
+}
 export const VERSAO_SAVE = MIGRACOES.length;
 
 /** Põe o save em S e o leva até a versão atual. Devolve {erro} (save de versão mais nova; S fica vazio) ou {ok}. */

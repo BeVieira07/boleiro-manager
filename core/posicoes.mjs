@@ -10,21 +10,25 @@ export const POSD={
   ZAG:{nome:'Zagueiro',grupo:'D'},
   LD:{nome:'Lateral direito',grupo:'D'},
   LE:{nome:'Lateral esquerdo',grupo:'D'},
-  MEI:{nome:'Meio-campista',grupo:'M'},
-  ATA:{nome:'Atacante',grupo:'A'}
+  VOL:{nome:'Volante',grupo:'M'},
+  MC:{nome:'Meio-campo',grupo:'M'},
+  MEI:{nome:'Meia avançado',grupo:'M'},
+  PE:{nome:'Ponta esquerda',grupo:'A'},
+  ATA:{nome:'Atacante',grupo:'A'},
+  PD:{nome:'Ponta direita',grupo:'A'}
 };
-// #97: só 6 posições. As detalhadas que ainda vêm dos dados (Transfermarkt) e de saves antigos viram estas.
-export const POS_SIMPLES={VOL:'MEI',MC:'MEI',MEI:'MEI',PE:'ATA',PD:'ATA',ATA:'ATA'};
+// #97 juntava as posições do meio e do ataque em MEI e ATA; desde a #538 o jogo usa as reais. Fica só para a migração 7 de saves antigos.
+const POS_SIMPLES={VOL:'MEI',MC:'MEI',MEI:'MEI',PE:'ATA',PD:'ATA',ATA:'ATA'};
 export function simplificarPosicoes(players){
   const s=k=>POS_SIMPLES[k]||k;
   for(const p of players){if(p.pd)p.pd=s(p.pd);delete p.ps} // #181: sem posição secundária
 }
 export const POSD_ORDEM=Object.keys(POSD);
-export const GRUPO_DETALHES={G:['GOL'],D:['ZAG','LD','LE'],M:['MEI'],A:['ATA']};
-// proporção aproximada de cada posição dentro do grupo, no elenco
-export const POSD_PESO={GOL:1,ZAG:.5,LD:.25,LE:.25,MEI:1,ATA:1};
+export const GRUPO_DETALHES={G:['GOL'],D:['ZAG','LD','LE'],M:['VOL','MC','MEI'],A:['PE','ATA','PD']};
+// proporção aproximada de cada posição dentro do grupo, no elenco (a do Brasileirão no Transfermarkt)
+export const POSD_PESO={GOL:1,ZAG:.5,LD:.25,LE:.25,VOL:.45,MC:.2,MEI:.35,PE:.3,ATA:.4,PD:.3};
 // dica pelo número da camisa (quando a API não traz a posição detalhada)
-export const POSD_CAMISA={1:'GOL',12:'GOL',2:'LD',13:'LD',23:'LD',6:'LE',16:'LE',26:'LE',3:'ZAG',4:'ZAG',14:'ZAG',15:'ZAG',5:'MEI',8:'MEI',10:'MEI',7:'ATA',11:'ATA',9:'ATA',19:'ATA'};
+export const POSD_CAMISA={1:'GOL',12:'GOL',2:'LD',13:'LD',23:'LD',6:'LE',16:'LE',26:'LE',3:'ZAG',4:'ZAG',14:'ZAG',15:'ZAG',5:'VOL',8:'MC',10:'MEI',7:'PD',11:'PE',9:'ATA',19:'ATA'};
 
 const camisaValida = n => Number.isInteger(n) && n >= 1 && n <= 99;
 /** Menor camisa livre que combina com a posição, a menor livre de 1 a 99 ou, com os 99 ocupados, a menor acima de 99 (#416). */
@@ -61,8 +65,12 @@ export const POSD_ATRIB={
   ZAG:{marc:1,aereo:1,fisico:.7,passe:.3},
   LD:{vel:1,cruz:1,marc:.6,fisico:.4},
   LE:{vel:1,cruz:1,marc:.6,fisico:.4},
-  MEI:{passe:1,visao:.9,drible:.6,marc:.5,fin:.4},
-  ATA:{fin:1,drible:.7,vel:.6,aereo:.5}
+  VOL:{marc:1,passe:.8,fisico:.7,aereo:.4},
+  MC:{passe:1,visao:.7,fisico:.5,marc:.5,fin:.3},
+  MEI:{visao:1,passe:.9,drible:.7,fin:.5},
+  PE:{vel:1,drible:1,cruz:.6,fin:.6},
+  ATA:{fin:1,aereo:.6,fisico:.6,drible:.4},
+  PD:{vel:1,drible:1,cruz:.6,fin:.6}
 };
 // Valor de um atributo: o overall mais um desvio estável (derivado do id, sem sorteio novo a cada abertura).
 export function atributosDe(p){
@@ -76,11 +84,15 @@ export function atributosDe(p){
 // Perda de rendimento (fração do overall) de quem joga em outra posição: PEN[principal][posição jogada].
 export const PEN={
   GOL:{},
-  ZAG:{LD:.12,LE:.12,MEI:.20,ATA:.35},
-  LD:{LE:.08,ZAG:.12,MEI:.18,ATA:.25},
-  LE:{LD:.08,ZAG:.12,MEI:.18,ATA:.25},
-  MEI:{ATA:.10,LD:.18,LE:.18,ZAG:.18},
-  ATA:{MEI:.10,LD:.25,LE:.25,ZAG:.32}
+  ZAG:{LD:.12,LE:.12,VOL:.15,MC:.22,MEI:.30,PE:.35,PD:.35,ATA:.35},
+  LD:{LE:.08,ZAG:.12,VOL:.18,MC:.18,MEI:.22,PD:.12,PE:.18,ATA:.28},
+  LE:{LD:.08,ZAG:.12,VOL:.18,MC:.18,MEI:.22,PE:.12,PD:.18,ATA:.28},
+  VOL:{MC:.03,MEI:.06,ZAG:.12,LD:.18,LE:.18,PE:.25,PD:.25,ATA:.30},
+  MC:{VOL:.03,MEI:.03,PE:.15,PD:.15,ATA:.20,LD:.18,LE:.18,ZAG:.20},
+  MEI:{MC:.03,VOL:.06,PE:.06,PD:.06,ATA:.06,LD:.20,LE:.20,ZAG:.25},
+  PE:{PD:.03,ATA:.04,MEI:.06,MC:.15,VOL:.22,LE:.15,LD:.20,ZAG:.32},
+  ATA:{PE:.04,PD:.04,MEI:.06,MC:.20,VOL:.25,LD:.25,LE:.25,ZAG:.32},
+  PD:{PE:.03,ATA:.04,MEI:.06,MC:.15,VOL:.22,LD:.15,LE:.20,ZAG:.32}
 };
 export const PEN_GOLEIRO=0.6; // goleiro na linha (ou o contrário) é quase inútil
 /* Penalidade de escalar o jogador p na posição `slot` (chave de POSD).

@@ -1,11 +1,12 @@
 // npm run europa -- --ligas=GB1,GB2,ES1,ES2
 // node scripts/baixar-europa.mjs --recalibrar (recalcula os overalls dos elencos salvos, sem rede)
+// node scripts/baixar-europa.mjs --posicoes (põe a posição real do Transfermarkt nos elencos salvos, sem rede; #538)
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { erroIds, fatorIdade, forcaDoElenco, rate } from '../core/dados.mjs';
-import { atribuirPosicoes, POSD, POS_SIMPLES } from '../core/posicoes.mjs';
+import { atribuirPosicoes, POSD } from '../core/posicoes.mjs';
 import { clamp, norm } from '../core/utils.mjs';
 import { linhasCsv } from './csv.mjs';
 
@@ -317,6 +318,40 @@ function avaliarElenco(c) {
   c.strength = forcaDoElenco(c);
 }
 
+/** #538: dá a posição real (Transfermarkt) aos jogadores já salvos em europa-2025.json, sem rede. Casa pelo sobrenome e
+ *  idade (±1) em todo o dataset, depois pelo nome no clube do Transfermarkt mais comum no elenco. Só troca a posição
+ *  dentro do mesmo grupo (G/D/M/A); quem não casa fica com a posição inferida pelo elenco. Devolve quantos casaram. */
+export function posicoesReais(dados, jogadoresTm, ajustes = {}, data = '2025-09-01') {
+  const porId = new Map(jogadoresTm.map(j => [j.player_id, j])), porClube = new Map(), porSobrenome = new Map();
+  for (const j of jogadoresTm) {
+    if (Number(j.last_season) < TEMPORADA_API) continue;
+    const nome = nomeNormal(j.name), registro = { ...j, nome, tokens: nome.split(' ') };
+    if (!porClube.has(j.current_club_id)) porClube.set(j.current_club_id, []);
+    porClube.get(j.current_club_id).push(registro);
+    const sobrenome = registro.tokens.at(-1);
+    if (!porSobrenome.has(sobrenome)) porSobrenome.set(sobrenome, []);
+    porSobrenome.get(sobrenome).push(registro);
+  }
+  let casados = 0, total = 0;
+  for (const c of dados.clubs) {
+    const achado = new Map(c.players.map(p => {
+      const manual = ajustes.jogadores?.[p.id];
+      return [p, manual != null ? porId.get(String(manual)) : casaJogadorEmQualquerClube(p, porSobrenome, data)];
+    }));
+    const contagem = {};
+    for (const j of achado.values()) if (j) contagem[j.current_club_id] = (contagem[j.current_club_id] || 0) + 1;
+    const clubeTm = Object.entries(contagem).sort((a, b) => b[1] - a[1])[0]?.[0];
+    for (const p of c.players) {
+      total++;
+      const j = achado.get(p) || (clubeTm && casaJogador(p, porClube.get(clubeTm) || [], data));
+      const pd = TM[j?.sub_position];
+      if (pd && POSD[pd].grupo === p.pos) { p.pd = pd; casados++ } else if (p.pos === 'M' || p.pos === 'A') delete p.pd;
+    }
+    atribuirPosicoes(c.players);
+  }
+  return { casados, total };
+}
+
 function montarClubes(raw, times, clubesTm, jogadoresTm, ajustes, informar) {
   const casamentos = casarClubes(times, clubesTm.map(c => ({ ...c, tokens: nomeClube(c.name) })), ajustes.clubes || {}, informar);
   const porId = new Map(jogadoresTm.map(j => [j.player_id, j]));
@@ -353,8 +388,7 @@ function montarClubes(raw, times, clubesTm, jogadoresTm, ajustes, informar) {
         ? casaJogador(p, porClube.get(tm?.club_id) || [], data) || casaJogadorEmQualquerClube(p, porSobrenome, data)
         : porId.get(String(manual));
       if (manual != null && !j) throw new Error(`Jogador Transfermarkt ${manual} não encontrado para ${pid} (${p.name}).`);
-      const detalhe = TM[j?.sub_position];
-      const pd = POS_SIMPLES[detalhe] || detalhe;
+      const pd = TM[j?.sub_position]; // #538: a posição real (VOL, MC, MEI, PE, ATA, PD)
       const pos = POSD[pd]?.grupo || GRUPOS[p.position];
       if (!pos) {
         informar(`Jogador sem posição: ${pid} ${p.name} (${team.name}).`);
@@ -506,7 +540,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const args = process.argv.slice(2);
   const chave = process.env.API_FOOTBALL_KEY;
   try {
-    if (args.length === 1 && args[0] === '--recalibrar') {
+    if (args.length === 1 && args[0] === '--posicoes') { // #538: posição real dos jogadores já salvos, sem rede
+      const arq = 'data/europa-2025.json', dir = 'data';
+      const dados = JSON.parse(readFileSync(arq, 'utf8'));
+      const jogadoresTm = await carregarDataset('players', dir, () => { throw new Error('Falta data/tmds-players-raw.csv.gz.') });
+      const { casados, total } = posicoesReais(dados, jogadoresTm, lerJson(join(dir, 'europa-casamentos.json'), {}));
+      salvar(arq, `${JSON.stringify(dados, null, 2)}
+`);
+      console.log(`${arq}: ${casados}/${total} jogadores com a posição real do Transfermarkt.`);
+    } else if (args.length === 1 && args[0] === '--recalibrar') {
       const arq = 'data/europa-2025.json';
       const dados = JSON.parse(readFileSync(arq, 'utf8'));
       for (const c of dados.clubs) avaliarElenco(c);
