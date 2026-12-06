@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { carregarJogo, clubeDaSerie, jogarTemporada, jogarRodada, problemasNasTelas } from './jogo.mjs';
+import { carregarJogo, clubeDaSerie, jogarTemporada, jogarRodada, problemasNasTelas, virarTemporada } from './jogo.mjs';
 
 const saveIds = ls => Object.keys(ls).filter(k => k.startsWith('brasfoot_save_v2_'));
 
@@ -78,7 +78,7 @@ test('save gravado e recarregado continua jogando', () => {
   const k = carregarJogo({ boot: true, ls });
   k.run('abrirSave(indiceSaves().cur)');
   assert.equal(k.run('S.round'), k.run('S.fixtures.length'));
-  k.run('seasonEnd();newSeason()');
+  virarTemporada(k); // sem os convites de outros clubes (#484), que seguram a temporada nova
   jogarRodada(k);
   assert.equal(k.run('S.round'), 1);
   assert.deepEqual(problemasNasTelas(k), []);
