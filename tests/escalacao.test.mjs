@@ -126,3 +126,18 @@ test('#378: com 10 titulares, tocar num reserva o põe na vaga livre sem mexer n
   assert.deepEqual(depois.filter((_, i) => i !== r.vaga), r.antes.filter((_, i) => i !== r.vaga));
   assert.equal(j.run('ui.selEsc'), null);
 });
+
+test('#562: um MEI melhor e um MC ficam cada um na sua vaga, sem trocar de lugar', () => {
+  const j = carregarJogo({ boot: true });
+  j.run(`newGame('${clubeDaSerie(j)}')`);
+  const r = j.run(`(() => {
+    const uc = userClub(), meio = uc.players.filter(p => POSD[posDSigla(p)].grupo === 'M');
+    for (const p of meio) { p.pd = 'VOL'; p.ovr = 50; }
+    Object.assign(meio[0], { pd: 'MEI', ovr: 84 }); Object.assign(meio[1], { pd: 'MC', ovr: 78 });
+    for (const p of uc.players) { p.inj = 0; p.energia = 100; }
+    uc.formation = '4-3-3'; escalarMelhores();
+    const slots = slotsDe('4-3-3');
+    return { mei: slots[uc.lineup.indexOf(meio[0].id)], mc: slots[uc.lineup.indexOf(meio[1].id)] };
+  })()`);
+  assert.deepEqual(r, { mei: 'MEI', mc: 'MC' });
+});
