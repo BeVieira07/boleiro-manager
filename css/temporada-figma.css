@@ -227,3 +227,14 @@
 .base-treino { display: flex; align-items: center; gap: var(--e2); font-size: 13px; }
 .base-treino select { flex: 1; min-width: 0; }
 .base-pedido { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); flex-wrap: wrap; padding: var(--e2) var(--e3); border: 1px solid var(--ouro-borda); border-radius: var(--r-sm); background: var(--ouro-esc); font-size: 13px; }
+.carreira-entrada { max-width: 640px; margin-inline: auto; }
+.carreira-entrada > .card { display: grid; gap: 1.25rem; padding: clamp(1rem, 4vw, 2rem); }
+.carreira-entrada .card > label { display: grid; gap: .4rem; }
+.carreira-entrada fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.carreira-visuais { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: .5rem; margin-top: .5rem; }
+.carreira-visuais label { display: grid; justify-items: center; position: relative; padding: .8rem .25rem; border: 1px solid var(--linha); border-radius: .5rem; cursor: pointer; }
+.carreira-visuais label:has(:checked) { border-color: var(--verde-claro); }
+.carreira-visuais input { justify-self: start; }
+.retrato-treinador { font-size: 2.5rem; line-height: 1.2; }
+.carreira-assinatura { display: flex; gap: .75rem; align-items: center; padding-block: 1rem; border-block: 1px solid var(--linha); }
+.carreira-assinatura strong { display: block; font: italic 1.8rem Georgia, serif; overflow-wrap: anywhere; }
