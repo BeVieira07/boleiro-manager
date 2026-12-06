@@ -1,0 +1,15 @@
+﻿.celular-abrir{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:12;box-shadow:0 3px 16px #0005}
+@media(max-width:760px){.celular-abrir{bottom:calc(76px + env(safe-area-inset-bottom))}.em-jogo #app{padding-bottom:145px}}
+#modal:has(.celular-tela){align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+#mbox:has(.celular-tela){margin:0;padding:0;width:min(330px,94vw);max-height:none;border:6px solid #101512;border-radius:32px;background:#142019;color:#f1f5f2;box-shadow:0 0 0 1px #637068,0 15px 55px #0008;overflow:hidden}
+.celular-tela{display:flex;flex-direction:column;height:min(560px,85dvh)}
+.celular-status,.celular-tela header{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#203027;padding:8px 15px}
+.celular-status{font-size:11px}.celular-status i,.celular-gesto{width:58px;height:12px;background:#0c100d;border-radius:10px}
+.celular-tela header{padding:12px 8px;border-bottom:1px solid #37493c}
+.celular-tela header div{flex:1}.celular-tela header small{font-size:10px;letter-spacing:.09em;color:#a2e7ba}
+.celular-tela header h2{font-size:19px;margin:0}.celular-corpo{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.celular-linha{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:12px;border:0;border-bottom:1px solid #2c3b31;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.celular-linha:hover{background:#263b2c}.celular-avatar{display:grid;place-items:center;background:#294532;color:#bcebc8;width:35px;height:35px;border-radius:50%;flex:none}
+.celular-linha small,.celular-chat small{display:block;color:#b7c7bc}.celular-linha i{margin-left:auto;font-size:11px;color:#9ceab5}
+.celular-chat{display:grid;gap:10px;padding:14px}.celular-chat p{margin:0;padding:12px;border-radius:4px 13px 13px;background:#26382d}.celular-chat .celular-enviada{background:#30553d;margin-left:15px}
+.celular-gesto{height:4px;width:86px;margin:9px auto;background:#bfc8c2}
