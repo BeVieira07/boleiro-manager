@@ -125,4 +125,4 @@ export function ocupacaoDaDivisao(d) {
   const cs = S.clubs.filter(c => divOf(c) === d);
   return cs.length ? cs.reduce((s, c) => s + Math.min(1, torcidaDe(c) / estadioDe(c).cap), 0) / cs.length : 0.45;
 }
-export const fatorCasa = (g, H = clubById(g?.h)) => (g?.pub && H ? clamp(0.5 + 0.5 * g.pub / capacidade(H) / ocupacaoDaDivisao(divOf(H)), 0.5, 1.5) : 1);
+export const fatorCasa = (g, H = clubById(g?.h)) => (g?.pub && H ? clamp(0.5 + 0.5 * g.pub / capacidade(H) / (ocupacaoDaDivisao(divOf(H)) || 1), 0.5, 1.5) : 1); // || 1: clube só de copa (#578), sem divisão no jogo
