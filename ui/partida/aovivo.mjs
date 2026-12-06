@@ -24,6 +24,7 @@ import { save, ui } from '../estado.mjs';
 import { mostrarJanelaExpulsao, novaPausa, novoAvisoExpulsao, ocultarJanelaExpulsao, resumoExpulsao, validarRascunhoExpulsao } from './expulsao.mjs';
 import { icone } from '../icones.mjs';
 import { htmlMapa, limparMapa, pintarMapa } from './mapa.mjs';
+import { INTRO_MS, animacoesLigadas, comemorarGol, contarPublico, htmlIntro } from './festa.mjs';
 import { linhaPublico } from '../clube/estadio.mjs';
 import { DURACAO, EVENTO, crest, itemEvento, marcador, minTela, textoEvento } from './partida.mjs';
 import { DURACAO_COBRANCA, htmlCobranca } from './penalti-animacao.mjs';
@@ -112,8 +113,10 @@ export function iniciarVivo(jogos, meu, done, { replay = false, rodada = S.round
     uc.lineup = [...v.xi1]; uc.formation = v.f1;
   }
   ui.tvAoVivo = replay ? null : { g: meu, min: () => v.min };
+  if (!replay && minuto == null && animacoesLigadas()) v.intro = { inicio: performance.now() }; // #551: entrada no estádio
   prepararSons(); // #346: as gravações da torcida só são baixadas quando há jogo ao vivo
   go('aovivo');
+  if (v.intro) contarPublico(v, () => ui.vivo === v);
   v.timer = setInterval(() => tick(v), v.msPorMinuto); // #106
   v.timer.unref && v.timer.unref();
 }
@@ -142,6 +145,7 @@ function abrirExpulsaoPendente(v) {
 }
 function tick(v) {
   if (ui.vivo !== v || v.S !== S) { clearInterval(v.timer); if (ui.vivo === v) encerrarVivo(); return }
+  if (v.intro) { if (performance.now() - v.intro.inicio < INTRO_MS) return; fecharIntro(v) } // #551: o relógio espera a entrada
   if (pausaExpulsao(v)) return;
   if (v.escolhaPen) return; // #292: esperando o técnico escolher batedor e canto
   if (v.cobranca) {
@@ -249,8 +253,12 @@ export function avAba(a) { if (ui.vivo && ABAS[a]) { ui.vivo.aba = a; render() }
 export function avDiv(d) { if (ui.vivo) { ui.vivo.div = d; paineis(ui.vivo) } }
 export function avComp(c) { if (ui.vivo) { ui.vivo.comp = c; paineis(ui.vivo) } }
 export function avUf(uf) { if (ui.vivo) { ui.vivo.uf = uf; paineis(ui.vivo) } }
+/** #551: fecha a entrada no estádio (acabou o tempo, clicou em Pular ou pulou para o fim). */
+function fecharIntro(v) { v.intro = null; el('av-intro')?.remove() }
+export function avPularIntro() { const v = ui.vivo; if (v?.intro) fecharIntro(v) }
 export function avPular() {
   const v = ui.vivo; if (!v || v.fim || pausaExpulsao(v)) return;
+  if (v.intro) fecharIntro(v);
   v.min = DURACAO; v.pausado = false; v.pulou = true;
   pararSons(); // #344: pular para o fim é sem som
   v.cobranca = null; v.filaCobrancas = []; v.escolhaPen = null;
@@ -436,6 +444,12 @@ function pintar(v) {
     const txt = `${p.h} x ${p.a}`;
     if (n.textContent !== txt) { n.textContent = txt; if (n.classList) { n.classList.remove('pulsa'); void n.offsetWidth; n.classList.add('pulsa') } }
   }
+  // #551: gol novo enquanto o jogo anda (não no "pular para o fim"): faixa com o autor, confete e a torcida festejando
+  const antes = v.placarVisto; v.placarVisto = p;
+  if (antes && !v.pulou && (p.h > antes.h || p.a > antes.a)) {
+    const side = p.h > antes.h ? 'h' : 'a', gol = v.g.ev.filter(e => e.t === 'gol' && e.side === side && e.m <= minTela(v)).at(-1);
+    comemorarGol(v, side, gol?.name);
+  }
   const c = el('lclk'), b = el('lbar'), f = el('lfeed'), m = el('lmarcas'), est = el('lest'), ult = el('lult');
   if (c) c.textContent = relogio(v);
   if (est) est.innerHTML = htmlEst(v);
@@ -578,7 +592,7 @@ export function vAoVivo() {
   if (!v || v.S !== S) return `<p class="muted">Nenhum jogo em andamento.</p><button class="btn sec" data-acao="go|clube">Painel do clube</button>`;
   v.sig = soma(v, minTela(v));
   return `<div class="vivo" id="vivo" data-aba="${v.aba}">
-    <section class="vivo-cab card" aria-label="Seu jogo">${htmlCab(v)}<div id="av-exp-resumo">${resumoExpulsao(v)}</div></section>
+    <section class="vivo-cab card" aria-label="Seu jogo">${v.intro ? htmlIntro(v) : ''}${htmlCab(v)}<div id="av-exp-resumo">${resumoExpulsao(v)}</div></section>
     <div class="chips vivo-abas" role="group" aria-label="Área da tela">${Object.entries(ABAS).map(([k, r]) => chip(v.g.copa && k === 'classif' ? 'Chaveamento' : r, `avAba|${k}`, v.aba === k)).join('')}</div>
     <section class="vivo-meu" aria-label="Seu time">${htmlMeu(v)}</section>
     <section class="vivo-rodada" id="av-rodada" aria-label="Jogos da rodada">${htmlRodada(v)}</section>
