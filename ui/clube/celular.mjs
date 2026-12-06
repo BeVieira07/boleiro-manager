@@ -3,6 +3,7 @@ import { S, tec, userClub } from '../../core/estado.mjs';
 import { clubeDe } from '../../core/estrangeiros.mjs';
 import { unavailable } from '../../core/escalacao.mjs';
 import { descrever } from '../../core/propostas.mjs';
+import { contrasDeCompra } from '../../core/mercado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { chaveJogoAtual, save, ui } from '../estado.mjs';
 import { store } from '../utils.mjs';
@@ -25,6 +26,8 @@ function gravar(dados) {
 
 function mensagens(dados) {
   const clube = userClub(), tecnico = tec(), lista = [];
+  for (const o of contrasDeCompra()) lista.push({id:'compra-'+o.id, de:o.clube, assunto:'Contraproposta por '+o.jogador,
+    texto:'Recebemos sua oferta de '+money(o.lance,3)+'. Aceitamos vender por '+money(o.valor,3)+'. '+o.motivo, destino:'contras'});
   for (const o of propostasAbertas()) {
     const nome = jogadorDaOferta(o).name;
     lista.push({ id:'oferta-'+o.id, de:clubeDe(o.from)?.name || 'Mercado', assunto:'Proposta por '+nome,
@@ -70,7 +73,7 @@ export function abrirCelular(id) {
   const resposta = dados.conversas[id]?.resposta;
   const conversa = m && `<div class="celular-chat"><small>${esc(m.assunto)}</small><p>${esc(m.texto)}</p>
     ${resposta ? `<p class="celular-enviada">Você · ${esc(resposta)}</p>` : (m.respostas || []).map((r,i) => `<button class="btn sec" data-acao="responderCelular|${esc(id)}|${i}">${esc(r)}</button>`).join('')}
-    ${m.destino ? `<button class="btn" data-acao="destinoCelular|${esc(id)}">${m.pid ? 'Ver contrato' : 'Ver propostas'}</button>` : ''}</div>`;
+    ${m.destino ? `<button class="btn" data-acao="destinoCelular|${esc(id)}">${m.pid ? 'Ver contrato' : m.destino === 'contras' ? 'Ver contrapropostas' : 'Ver propostas'}</button>` : ''}</div>`;
   openModal(`<div class="celular-tela"><div class="celular-status"><span>${S.season}</span><i></i><span>Rod. ${S.round+1}</span></div>
     <header>${m ? '<button class="btn fantasma" data-acao="abrirCelular" aria-label="Voltar às mensagens">‹</button>' : ''}<div><small>CELULAR DO TREINADOR</small><h2>${esc(m?.de || 'Mensagens')}</h2></div>
     <button class="btn fantasma" data-acao="closeModal" aria-label="Fechar celular">${icone('fechar')}</button></header>
@@ -90,5 +93,6 @@ export function destinoCelular(id) {
   closeModal();
   if (m?.destino === 'ficha') abrirFicha(m.pid);
   if (m?.destino === 'mercado') { ui.mf.aba = 'propostas'; go('mercado') }
+  if (m?.destino === 'contras') { ui.mf.aba = 'contras'; go('mercado') }
   if (m?.destino === 'liga') go('liga');
 }

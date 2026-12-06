@@ -150,12 +150,12 @@ test('mercado da liga: mesmo estado e mesma proposta dão a mesma resposta (reca
   if (!JSON.parse(r1).ok) assert.match(de_novo.erro, /de novo nesta rodada/, 'recusada: não dá para tentar de novo na mesma rodada');
 });
 
-test('mercado da liga: recusa uma proposta abaixo do preço sem enviar contraproposta', () => {
+test('mercado da liga: registra a contraproposta do vendedor no estado da liga', () => {
   const s = comVaga(JSON.parse(novaLiga(['A']))), p = jogadorDaIA(s);
   const r = acaoMercadoLiga(s, 'u-ana', { tipo: 'compra', pid: p.id, valor: p.value * 0.7 });
   assert.equal(r.ok, false);
-  assert.match(r.msg, /recusou a proposta/);
-  assert.equal(r.contra, undefined);
+  assert.match(r.msg, /enviou uma contraproposta/);
+  assert.equal(est.S.managers['u-ana'].contrasCompra[0].pid,p.id);
 });
 
 test('mercado da liga: negócio fechado vira notícia para todos e o dinheiro sai do caixa', () => {

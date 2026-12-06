@@ -151,46 +151,36 @@ test('contraproposta expira ao recusar, mudar de rodada, trocar de clube ou alte
   assert.match(contra.responder(contra.valor - 0.1).erro, /valor.*não é mais válido/);
 });
 
-test('no Mercado a janela exibe Aceitar e Recusar, e Esc encerra a contraproposta', t => {
-  const j = carregarJogo({ boot: true });
-  const get = document.getElementById, raiz = document.documentElement;
-  const botao = { focus() {} }, painel = { scrollHeight: 0, clientHeight: 0 };
-  const dialogo = {
-    isConnected: true, hidden: true, innerHTML: '',
-    querySelector: seletor => seletor === '[role="dialog"]' ? painel : botao,
-  };
-  j.run('avisosTeste.autoConfirmar = false');
-  document.getElementById = id => id === 'dialogo' ? dialogo : get(id);
-  document.documentElement = { classList: { add() {}, toggle() {} } };
-  t.after(() => {
-    j.run("responderDialogo('nao'); avisosTeste.autoConfirmar = true");
-    document.getElementById = get;
-    document.documentElement = raiz;
-  });
+test('aba de contrapropostas mantém os termos após salvar e aceita uma única vez', () => {
+  const j = carregarJogo({ boot:true });
+  const { pid } = preparar(j);
+  j.run(`proporCompra('${pid}',7,{guardar:true}); save()`);
+  const idSave = j.run('S.saveId');
+  j.acao('voltarMenu');
+  j.acao('abrirSave|'+idSave);
+  j.acao('go|mercado');
+  j.acao('filtrarMercado|aba|contras');
+  assert.match(j.html(), /Sua oferta/);
+  assert.match(j.html(), /Pedido do clube/);
+  const [oferta] = j.run('contrasDeCompra()');
+  assert.equal(oferta.lance,7);
+  assert.equal(oferta.valor,10);
+  j.acao('decidirContra|aceitar|'+oferta.id);
+  assert.equal(j.run('userClub().balance'),90);
+  assert.equal(j.run('contrasDeCompra().length'),0);
+  assert.ok(j.run(`responderContraCompra('${oferta.id}',true).erro`));
+});
 
-  for (const resposta of ['nao', 'escape', 'sim', 'semCaixa', 'outraJanela']) {
-    const { pid, cid } = preparar(j);
-    j.acao('go|mercado');
-    j.acao(`makeBid|${pid}`);
-    j.campo('dlgValor', '7');
-    j.acao('enviarValorDialogo');
-    assert.equal(dialogo.hidden, false);
-    assert.match(dialogo.innerHTML, /Contraproposta por/);
-    assert.match(dialogo.innerHTML, /responderDialogo\|nao">Recusar<\/button>/);
-    assert.match(dialogo.innerHTML, /responderDialogo\|sim">Aceitar por R\$ 10,0 mi<\/button>/);
-    if (resposta === 'escape') j.run("teclaModal({ key: 'Escape', preventDefault() {} })");
-    else if (resposta === 'outraJanela') {
-      j.run("pedirValor({titulo: 'Outra janela', texto: 'Outro valor', rotulo: 'Valor'}, () => {})");
-      j.acao('responderDialogo|sim');
-    } else {
-      if (resposta === 'semCaixa') j.run('userClub().balance = 9');
-      j.acao(`responderDialogo|${resposta === 'nao' ? 'nao' : 'sim'}`);
-      if (resposta === 'semCaixa') assert.match(j.alertas.at(-1), /Caixa insuficiente/);
-    }
-    assert.equal(dialogo.hidden, true);
-    j.acao('responderDialogo|sim');
-    assert.equal(j.run(`${pDe(pid)}.clubId`), resposta === 'sim' ? j.run('userClub().id') : cid);
-  }
+test('contraproposta pendente pode ser recusada e expira após o prazo', () => {
+  const j = carregarJogo();
+  const { pid } = preparar(j);
+  j.run(`proporCompra('${pid}',7,{guardar:true})`);
+  const [oferta] = j.run('contrasDeCompra()');
+  j.run('S.round++');
+  assert.equal(j.run('contrasDeCompra().length'),1);
+  assert.ok(j.run(`responderContraCompra('${oferta.id}',false).ok`));
+  j.run(`proporCompra('${pid}',7,{guardar:true}); S.round+=3`);
+  assert.equal(j.run('contrasDeCompra().length'),0);
 });
 
 test('#377: a contraproposta nunca fica abaixo do lance recusado', () => {
