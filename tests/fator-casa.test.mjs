@@ -4,12 +4,14 @@ import { carregarJogo } from './jogo.mjs';
 
 const novo = () => { const j = carregarJogo(); j.run("newGame('c127')"); return j };
 
-test('#553: o peso do mando vai de 0,5 (vazio) a 1,5 (bem cheio); ocupação média = a vantagem de sempre', () => {
-  const j = novo(), cap = j.run("capacidade(clubById('c127'))");
+test('#553: o peso do mando vai de 0,5 (vazio) a 1,5 (bem cheio); a ocupação normal da divisão = a vantagem de sempre', () => {
+  const j = novo(), cap = j.run("capacidade(clubById('c127'))"), normal = j.run("ocupacaoDaDivisao('A')");
+  assert.ok(normal > 0.3 && normal < 0.9, `Série A: ${normal}`);
+  assert.ok(j.run("ocupacaoDaDivisao('D')") < normal, 'na Série D os estádios enchem menos');
   const f = pub => j.run(`fatorCasa({ h: 'c127', pub: ${pub} })`);
   assert.equal(j.run("fatorCasa({ h: 'c127' })"), 1, 'jogo sem público: como antes');
-  assert.ok(Math.abs(f(cap * 0.45) - 1) < 1e-9);
-  assert.equal(f(cap), 1.5);
+  assert.ok(Math.abs(f(cap * normal) - 1) < 1e-9);
+  assert.ok(f(cap) > 1.3 && f(cap) <= 1.5, 'lotado');
   assert.ok(f(200) > 0.5 && f(200) < 0.52);
   // casa = 1 é exatamente a fórmula de antes (× 1,12 e × 0,9); o campo neutro ignora o público
   const ch = (casa, neutro = false) => j.run(`chancesDoJogo({ att: 70, def: 70, mid: 70 }, { att: 70, def: 70, mid: 70 }, ${neutro}, ${casa})`);

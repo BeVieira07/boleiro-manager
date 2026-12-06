@@ -5,7 +5,7 @@
    #552: o técnico escolhe o preço do ingresso e reforma o estádio; a bilheteria sai do público (rendaDoJogo). */
 import { emReais } from './base.mjs';
 import { ESTADIOS } from './dados-estadios.mjs';
-import { S, addFin, addNews, clubById, userClub } from './estado.mjs';
+import { S, addFin, addNews, clubById, divOf, userClub } from './estado.mjs';
 import { clamp, hashStr, money, mulberry32 } from './utils.mjs';
 
 // torcedores num jogo comum: ~3 mil na força 55 (Série D), ~18 mil na 72, ~70 mil na 85 (topo da Europa)
@@ -109,7 +109,12 @@ export function rendaDoJogo(H, g, base) {
 const AJUSTE_RENDA = 0.99;
 
 /* #553: mando de campo pelo público. 1 = a vantagem de sempre (chances × 1,12 em casa e × 0,9 fora); estádio vazio dá metade
-   dela e um bem cheio até 1,5 vez. OCUP_MEDIA é a ocupação média dos jogos numa temporada simulada (0,449 e 0,450), para a
-   média do fator ficar em 1 e a calibração de gols não mudar. Jogo sem público (de fora, ou de antes da #550): 1. */
-const OCUP_MEDIA = 0.45;
-export const fatorCasa = (g, H = clubById(g?.h)) => (g?.pub && H ? clamp(0.5 + 0.5 * g.pub / capacidade(H) / OCUP_MEDIA, 0.5, 1.5) : 1);
+   dela e um bem cheio até 1,5 vez, comparado com o normal da divisão: na Premier League quase todo estádio lota, na Série D
+   quase nenhum. Assim a média do fator fica perto de 1 em cada liga e a calibração de gols não muda.
+   Jogo sem público (de fora, ou de antes da #550): 1. */
+// ocupação de um jogo comum nos estádios da divisão (torcida ÷ lugares originais, até 1), na média dos clubes
+export function ocupacaoDaDivisao(d) {
+  const cs = S.clubs.filter(c => divOf(c) === d);
+  return cs.length ? cs.reduce((s, c) => s + Math.min(1, torcidaDe(c) / estadioDe(c).cap), 0) / cs.length : 0.45;
+}
+export const fatorCasa = (g, H = clubById(g?.h)) => (g?.pub && H ? clamp(0.5 + 0.5 * g.pub / capacidade(H) / ocupacaoDaDivisao(divOf(H)), 0.5, 1.5) : 1);
