@@ -1,0 +1,36 @@
+/* ================= #543: Painel, Elenco, Mercado e Escolha de clube com a cara do clube ================= */
+
+/* cabeçalho do Painel do clube: escudo grande, nome, divisão e país, força por setor e condição */
+.clube-heroi{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e4) var(--e6);margin-bottom:var(--e4);padding:var(--e5) var(--e6);
+  border-left:5px solid var(--acento);background:linear-gradient(110deg,var(--acento-esc),var(--painel) 60%)}
+.clube-heroi .crest.g{width:84px;height:84px}
+.heroi-nome{flex:1 1 220px;min-width:0}
+.heroi-nome h2{margin:0;font:italic 800 clamp(30px,4vw,46px)/1 var(--f-titulo);text-transform:uppercase;letter-spacing:.01em;color:var(--texto);overflow-wrap:anywhere}
+.heroi-nome p{margin:6px 0 0;color:var(--texto2)}
+.clube-heroi .setores{flex:1 1 300px;max-width:460px;margin:0}
+@media(max-width:620px){
+  .clube-heroi{padding:var(--e4);gap:var(--e3) var(--e4)}
+  .clube-heroi .crest.g{width:60px;height:60px}
+}
+
+/* jogador no Elenco e no Mercado: foto, número e os 2 atributos principais da posição */
+.tabela-jogadores .jogador .foto-jog{width:40px;height:40px}
+.jog-num{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.atrs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.atr{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:var(--r-sm);background:var(--painel3);border:1px solid var(--linha2);
+  font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--texto2);white-space:nowrap}
+.atr b{color:var(--texto)}
+@media(max-width:620px){.tabela-jogadores .jogador .foto-jog{width:32px;height:32px}}
+
+/* Escolha de clube: cada cartão na cor do próprio clube, com força por setor */
+.clube-escolha{border-top:3px solid var(--cor-clube,var(--linha))}
+.clube-escolha:hover,.clube-escolha[aria-pressed="true"]{border-color:var(--cor-clube,var(--acento));
+  background:linear-gradient(color-mix(in srgb,var(--cor-clube,var(--acento)) 22%,var(--painel)),var(--painel))}
+.clube-escolha .crest{width:56px;height:56px}
+.escolha-setores{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;margin-top:8px;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.escolha-setores abbr{text-decoration:none}
+.escolha-setores b{font:700 17px/1 var(--f-titulo);letter-spacing:0;color:var(--texto)}
+@media(max-width:760px){
+  .clube-escolha .crest{width:40px;height:40px}
+  .escolha-setores{justify-content:flex-start;margin-top:4px}
+}

@@ -20,6 +20,7 @@ import { botaoFicha } from './ficha-jogador.mjs';
 import { icone } from '../icones.mjs';
 import { campoBusca, chipsGrupo, filtrar, mudarFiltro, th } from './jogadores.mjs';
 import { posTag } from './posicoes.mjs';
+import { chipsAtributos, fotoJogador } from './foto.mjs';
 import { render } from '../telas.mjs';
 
 function status(p, tit) {
@@ -58,7 +59,7 @@ function linha(p, xi) {
   const acoes = loanOf(p.id) ? '' : `<button class="btn sm ${p.listed ? 'perigo' : 'sec'}" data-acao="toggleListed|${p.id}" aria-pressed="${!!p.listed}">${p.listed ? 'À venda' : 'Pôr à venda'}</button><button class="btn sec sm" data-acao="quickSell|${p.id}">Vender já</button>${botaoProposta(p)}`;
   return `<tr class="${tit ? 'tit' : ''}${unavailable(p) ? ' indisp' : ''}${aberto ? ' aberta' : ''}">
     <td class="c-pos">${posTag(p)}</td>
-    <th scope="row" class="c-nome"><div class="jogador"><span class="camisa" aria-hidden="true">${p.number ?? ''}</span>${p.number != null ? `<span class="sr">camisa ${p.number}, </span>` : ''}<div><b>${esc(p.name)}</b><span class="elenco-situacao">${status(p, tit)}${loanTag(p)}${aposentaTag(p)}${amarelos(p)}</span></div></div></th>
+    <th scope="row" class="c-nome"><div class="jogador">${fotoJogador(p)}<div><b>${p.number != null ? `<span class="jog-num"><span class="sr">camisa </span>${esc(String(p.number))}<span class="sr">,</span></span> ` : ''}${esc(p.name)}</b><span class="elenco-situacao">${status(p, tit)}${loanTag(p)}${aposentaTag(p)}${amarelos(p)}</span>${chipsAtributos(p)}</div></div></th>
     <td class="n c-idade"><span class="rot">Idade </span>${p.age}</td>
     <td class="c c-ovr"><span class="rot">Força</span><span class="forca">${ovrChip(p.ovr)}${tendenciaTag(p)}</span></td>
     <td class="c-pot"><span class="rot">Potencial</span>${potTag(p)}</td>

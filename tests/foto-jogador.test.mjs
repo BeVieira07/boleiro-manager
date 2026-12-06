@@ -8,7 +8,7 @@ test('#542: foto real quando há, sempre com a camisa do clube por baixo; endere
   const c = { color: '#c4122e' };
   const com = fotoJogador({ name: 'A', number: 9, photo: 'https://media.api-sports.io/football/players/123.png' }, c);
   assert.match(com, /<img src="https:\/\/media\.api-sports\.io\/football\/players\/123\.png" alt="" loading="lazy"/);
-  assert.match(com, /class="camisa"[^]*fill="#c4122e"[^]*>9<\/text>/);
+  assert.match(com, /class="camisa-svg"[^]*fill="#c4122e"[^]*>9<\/text>/);
   assert.match(com, /aria-hidden="true"/);
   assert.doesNotMatch(fotoJogador({ name: 'B', number: 5, photo: null }, c), /<img/);
   assert.doesNotMatch(fotoJogador({ name: 'C', number: 5, photo: 'javascript:alert(1)' }, c), /<img|javascript/);
@@ -35,4 +35,25 @@ test('#542: a Escalação mostra foto, sigla do setor, número e estrelas; a pau
   const mini = j.run("campoHtml(userClub(), { mini: true })");
   assert.doesNotMatch(mini, /foto-jog|carta-pot|carta-num/);
   assert.match(mini, /class="carta-vaga">GOL</);
+});
+
+test('#543: Painel com cabeçalho do clube; Elenco e Mercado com foto e atributos; Escolha com setores na cor de cada clube', () => {
+  const j = carregarJogo({ boot: true });
+  j.run("newGame('c127')");
+  j.run("go('clube')");
+  assert.match(j.html(), /<section class="card clube-heroi"[^]*<h2 id="heroi-nome">Flamengo<\/h2>[^]*<dl class="setores">/);
+  j.run("go('elenco')");
+  const elenco = j.html();
+  assert.equal((elenco.match(/<span class="atrs">/g) || []).length, j.run('userClub().players.length'), 'dois atributos por jogador');
+  assert.match(elenco, /<span class="atr" title="[^"]+"><span aria-hidden="true">[A-ZÉÍ]{3}<\/span><span class="sr">[^<]+<\/span> <b>\d+<\/b><\/span>/);
+  assert.match(elenco, /class="jog-num"><span class="sr">camisa <\/span>\d+/);
+  j.run("go('mercado')");
+  assert.match(j.html(), /class="c-nome"><div class="jogador"><span class="foto-jog"/);
+  // escolha de clube (fora do jogo): força por setor e a cor de cada clube no cartão
+  const k = carregarJogo({ boot: true });
+  k.run("go('inicio')");
+  const h = k.html();
+  assert.match(h, /class="clube-escolha" style="--cor-clube:#[0-9a-f]{6}"/);
+  assert.match(h, /<span class="escolha-setores"><span><abbr title="Ataque">ATA<\/abbr> <b>\d+<\/b>/);
+  assert.equal(new Set([...h.matchAll(/--cor-clube:(#[0-9a-f]{6})/g)].map(m => m[1])).size > 5, true, 'cores diferentes');
 });
