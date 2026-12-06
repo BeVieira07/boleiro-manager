@@ -118,15 +118,24 @@ function avisoVoltas(uc) {
     <div class="alerta-texto"><b>${vagasTxt(n)} para a volta dos emprestados</b><span class="muted">${esc(REGRA_VOLTA)}</span></div></div>` : '';
 }
 /** #426: no topo do Elenco, os contratos que acabam nesta temporada (saem de graça na virada) e o botão de renovar todos. */
-function avisoContratos(uc) {
-  const fim = uc.players.filter(p => p.contrato === 1 && !loanOf(p.id)), n = renovaveis(uc).length;
+export function avisoContratos(uc, { painel = false } = {}) {
+  const fim = uc.players.filter(p => p.contrato === 1 && !loanOf(p.id));
+  if (painel && !fim.length) return '';
+  const disponiveis = painel ? [] : renovaveis(uc), n = disponiveis.length;
   if (!fim.length && !n) return '';
   const [tipo, titulo, texto] = fim.length
-    ? ['aviso', `${plural(fim.length, 'contrato acaba', 'contratos acabam')} ao fim desta temporada`, `${nomes(fim)}. Sem renovação, saem de graça na virada.${n ? '' : ' Quem recusou volta a conversar depois da próxima rodada.'}`]
+    ? ['aviso', `${plural(fim.length, 'contrato acaba', 'contratos acabam')} ao fim desta temporada`, `${nomes(fim)}. Sem renovação, saem de graça na virada.`]
     : ['info', `${plural(n, 'contrato pode', 'contratos podem')} ser renovado${n === 1 ? '' : 's'}`, `Falta${n === 1 ? '' : 'm'} até ${RENOVA_ATE} temporadas de contrato.`];
-  return `<div class="alerta ${tipo} elenco-contratos" role="status">${icone(tipo === 'aviso' ? 'alerta' : 'info', { rotulo: tipo === 'aviso' ? 'Aviso' : 'Informação' })}
-    <div class="alerta-texto"><b>${esc(titulo)}</b><span class="muted">${esc(texto)}</span></div>
-    ${n ? `<div class="alerta-acoes"><button class="btn sm" data-acao="renovarTodosUI">Renovar todos (${n})</button></div>` : ''}</div>`;
+  const acao = painel ? '<button class="btn sm" data-acao="go|elenco">Revisar contratos</button>'
+    : n ? `<button class="btn sm" data-acao="renovarTodosUI">Renovar todos (${n})</button>` : '';
+  const jogadores = painel ? [] : [...fim, ...disponiveis.filter(p => p.contrato !== 1)];
+  return `<section class="alerta ${tipo} elenco-contratos contratos-destaque" aria-label="Renovação de contratos">
+    ${icone(tipo === 'aviso' ? 'alerta' : 'info')}
+    <div class="alerta-texto"><h2 class="t3">Renovação de contratos</h2><b>${esc(titulo)}</b><span class="muted">${esc(texto)}</span></div>
+    ${acao}
+    ${jogadores.length ? `<details class="contratos-lista" id="contratos-lista"${document.getElementById('contratos-lista')?.open === true ? ' open' : ''}><summary>Revisar por jogador (${jogadores.length})</summary><ul>${jogadores.map(p =>
+      `<li><div><b>${esc(p.name)}</b><span>${contratoTxt(p)}</span></div>${disponiveis.includes(p) ? `<button class="btn sec sm" aria-label="Renovar com ${esc(p.name)}" data-acao="renovar|${p.id}">Renovar</button>` : '<span class="muted">Recusou nesta rodada</span>'}</li>`).join('')}</ul></details>` : ''}
+    </section>`;
 }
 
 export function vElenco() {

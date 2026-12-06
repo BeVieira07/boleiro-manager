@@ -150,7 +150,7 @@ test('save da versão 17 restaura o valor cheio e preserva salário e contrato',
   assert.deepEqual(r.depois, r.esperado);
 });
 
-test('Elenco mostra o contrato e o botão Renovar; o Clube avisa na reta final', () => {
+test('Painel destaca vencimentos desde a primeira rodada e Elenco oferece renovação por jogador', () => {
   const j = novo();
   j.run(`userClub().players.forEach((p,i)=>{p.contrato=i===0?1:i===1?2:4})`);
   j.run(`go('elenco')`);
@@ -158,15 +158,17 @@ test('Elenco mostra o contrato e o botão Renovar; o Clube avisa na reta final',
   assert.match(h, /filtrarElenco\|ord\|contrato/);
   assert.match(h, /Última temporada/);
   assert.match(h, /2 temporadas/);
-  assert.equal((h.match(/data-acao="renovar\|/g) || []).length, 2, 'só quem tem até 2 temporadas');
+  const revisao = h.match(/<details class="contratos-lista"[^>]*>([\s\S]*?)<\/details>/)[1];
+  assert.equal((revisao.match(/data-acao="renovar\|/g) || []).length, 2, 'só quem tem até 2 temporadas');
   const pid = j.run('userClub().players[1].id');
   j.acao(`renovar|${pid}`);
   assert.ok(j.alertas.some(a => /pede \d+% de aumento/.test(a)), 'o diálogo mostra o pedido');
   assert.ok(j.alertas.some(a => /renovou por 4 temporadas|recusou a renovação/.test(a)));
   j.run(`go('clube')`);
-  assert.doesNotMatch(j.html(), /ao fim da temporada/, 'no começo da temporada não avisa');
+  assert.match(j.html(), /1 contrato acaba ao fim desta temporada/);
+  assert.match(j.html(), /data-acao="go\|elenco">Revisar contratos/);
   j.run('S.round=S.fixtures.length-5;go("clube")');
-  assert.match(j.html(), /contratos? acabam? ao fim da temporada/);
+  assert.match(j.html(), /1 contrato acaba ao fim desta temporada/);
 });
 
 test('liga: renovar pelo servidor confere o dono do jogador', async () => {
