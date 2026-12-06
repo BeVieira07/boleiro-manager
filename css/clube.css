@@ -13,6 +13,16 @@
   .clube-heroi .crest.g{width:60px;height:60px}
 }
 
+/* Revisão de contratos no Painel e no Elenco */
+.contratos-destaque { padding: var(--e4); }
+.contratos-destaque.aviso { background: var(--ouro-esc); }
+.contratos-destaque .t3 { margin: 0 0 4px; }
+.contratos-lista { flex-basis: 100%; min-width: 0; }
+.contratos-lista summary { cursor: pointer; font-weight: 700; padding-block: 6px; }
+.contratos-lista ul { list-style: none; margin: 0; padding: 0; }
+.contratos-lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linha); }
+.contratos-lista li > div { display: grid; overflow-wrap: anywhere; }
+
 /* jogador no Elenco e no Mercado: foto, número e os 2 atributos principais da posição */
 .tabela-jogadores .jogador .foto-jog{width:40px;height:40px}
 .jog-num{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
