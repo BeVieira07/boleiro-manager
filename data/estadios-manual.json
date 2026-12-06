@@ -1,5 +1,5 @@
 {
-  "_sobre": "Nome popular do estádio (#550), por id do clube; vale mais que a API. Campos: nome, cidade, cap, foto (id da foto na API; 0 = sem foto).",
+  "_sobre": "Por id do clube; vale mais que as fontes automáticas. nome, cidade, cap e foto (id da foto na API; 0 = sem foto) corrigem o estádio (#550); clube e estadio (itens do Wikidata) corrigem a ligação, arquivo (nome no Commons) escolhe a foto, e commons: true/false aceita ou recusa a foto do Commons quando o nome do estádio não bate (#563). foto 0 nos clubes cuja foto da API é a imagem padrão dela.",
   "c118": { "nome": "Arena Fonte Nova" },
   "c119": { "nome": "Beira-Rio" },
   "c120": { "nome": "Nilton Santos" },
@@ -25,5 +25,22 @@
   "c755": { "nome": "Aflitos" },
   "c1197": { "nome": "Almeidão" },
   "c1198": { "nome": "Mangueirão" },
-  "c7787": { "nome": "Amigão" }
+  "c7787": { "nome": "Amigão" },
+  "e529": { "clube": "Q7156", "arquivo": "Camp Nou - FC Barcelona - Barcelona.jpg" },
+  "c134": { "commons": true },
+  "c2232": { "commons": true },
+  "c1179": { "commons": true },
+  "e548": { "commons": true },
+  "e724": { "commons": true },
+  "e76": { "commons": true },
+  "e494": { "commons": true },
+  "c142": { "foto": 0 },
+  "c10862": { "foto": 0 },
+  "c18308": { "foto": 0 },
+  "c1195": { "foto": 0 },
+  "c1202": { "foto": 0 },
+  "c7862": { "foto": 0 },
+  "c15708": { "foto": 0 },
+  "e4724": { "foto": 0 },
+  "e15130": { "foto": 0 }
 }

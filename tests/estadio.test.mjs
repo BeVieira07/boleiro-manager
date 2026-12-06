@@ -7,7 +7,9 @@ test('#550: todo clube do Brasil tem estádio real; quem não tem dado recebe a 
   const brasil = j.run('DADOS_PADRAO.clubs.map(c => c.id)');
   assert.equal(brasil.length, 80);
   assert.deepEqual(j.run('DADOS_PADRAO.clubs.filter(c => !ESTADIOS[c.id]).map(c => c.name)'), []);
-  assert.deepEqual(j.run("estadioDe({ id: 'c127' })"), { nome: 'Maracanã', cidade: 'Rio de Janeiro', cap: 78838, foto: 'https://media.api-sports.io/football/venues/204.png' });
+  const maracana = j.run("estadioDe({ id: 'c127' })");
+  assert.deepEqual([maracana.nome, maracana.cidade, maracana.cap], ['Maracanã', 'Rio de Janeiro', 78838]);
+  assert.match(maracana.foto, /^https:\/\/(upload\.wikimedia\.org\/wikipedia\/commons\/|media\.api-sports\.io\/football\/venues\/)/, 'foto do Commons (#563) ou da API');
   const reserva = j.run("estadioDe({ id: 'zz', name: 'Time Novo', strength: 70 })");
   assert.equal(reserva.nome, 'Estádio do Time Novo');
   assert.equal(reserva.foto, null);
@@ -54,6 +56,6 @@ test('#550: cada jogo da rodada guarda o público; o Painel, o ao vivo e os resu
   assert.match(html, /class="card estadio-card"/);
   assert.match(html, /<h2 class="t3" id="estadio-nome">Maracanã<\/h2>/);
   assert.match(html, /78\.838 lugares/);
-  assert.match(html, /src="https:\/\/media\.api-sports\.io\/football\/venues\/204\.png"[^>]*onerror="this\.remove\(\)"/, 'sem a foto, o desenho aparece');
+  assert.ok(html.includes(`<img src="${j.run("estadioDe({ id: 'c127' }).foto")}"`) && /<img [^>]*onerror="this\.remove\(\)"/.test(html), 'sem a foto, o desenho aparece');
   assert.match(j.run("fotoEstadioHtml({ id: 'zz', name: 'Time Novo', color: '#123456' })"), /class="estadio-svg"[\s\S]*#123456(?![\s\S]*<img)/, 'sem foto: só o desenho nas cores do clube');
 });

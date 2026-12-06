@@ -5,6 +5,11 @@
 .estadio-foto{position:relative;aspect-ratio:2/1;background:var(--painel3)}
 .estadio-foto .estadio-svg,.estadio-foto img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .estadio-foto img{object-fit:cover}
+/* #563: crédito da foto do Wikimedia Commons, no canto; some com a foto (onerror tira o img) */
+.estadio-credito{display:none;position:absolute;right:0;bottom:0;max-width:100%;margin:0;padding:2px 6px;border-top-left-radius:var(--r-sm);
+  background:rgb(8 10 12 / .7);color:#e9eef2;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.estadio-foto img+.estadio-credito{display:block}
+.estadio-credito a{color:inherit}
 .estadio-info{padding:var(--e3) 18px var(--e4)}
 .estadio-info .t3{margin-bottom:2px}
 .estadio-info>p{margin:0}
@@ -85,3 +90,7 @@
 
 /* opção "Animações" desligada (Configurações): igual ao "reduzir movimento" do sistema */
 .sem-animacao *,.sem-animacao *::before,.sem-animacao *::after{animation:none!important;transition:none!important}
+/* #563: na entrada do estádio, o crédito sai da foto (que tem zoom e fica sob o degradê) e vai para o canto de cima */
+.vivo-intro .estadio-credito{display:none!important}
+.intro-credito{position:absolute;top:0;right:0;z-index:2;max-width:100%;margin:0;padding:2px 8px;border-radius:0 0 0 var(--r-sm);
+  background:rgb(8 10 12 / .7);color:#e9eef2;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
