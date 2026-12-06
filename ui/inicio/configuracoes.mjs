@@ -55,7 +55,7 @@ export function vConfig() {
     <select id="cfgAoVivo" data-mudar="mudarPref|aoVivo">${opcoes([['sempre', 'Sempre'], ['decisivos', 'Só os decisivos'], ['nunca', 'Nunca (direto para o resultado)']], p.aoVivo)}</select>
     <p class="muted">Decisivos: Copa do Brasil, jogos contra um dos 4 primeiros ou nas 5 últimas rodadas. Vale também para o replay da liga.</p></div>
    ${marca('mapa', 'Mostrar o mini campo com a bola', p.mapa)}
-   ${marca('animacoes', 'Animações: entrada no estádio, comemoração de gol e torcida festejando (#551)', p.animacoes)}
+   ${marca('animacoes', 'Animações: entrada no estádio, comemoração de gol, torcida festejando e o celular tremendo (e vibrando) com mensagem nova', p.animacoes)}
    <p class="muted">O "reduzir movimento" do sistema também desliga as animações.</p>
    ${marca('penaltisInterativos', 'Disputa de pênaltis interativa: você escolhe o batedor e o canto das cobranças do seu time (#293)', p.penaltisInterativos)}
    <p class="muted">Desligada, a disputa é automática. Na liga online ela é sempre automática.</p>
