@@ -11,6 +11,9 @@
   padding:8px 6px;border-radius:var(--r-sm);background:var(--lateral);border:2px solid var(--linha);box-shadow:0 6px 10px #04100b80}
 .carta:hover{border-color:var(--ouro-borda)}
 .carta-vaga{font-size:11px;font-weight:800;letter-spacing:.04em;padding:1px 7px;border-radius:5px;color:var(--tinta-verde);background:var(--verde-claro)}
+/* #542: a sigla da vaga na cor do setor (como .pos) */
+.carta[data-g=G] .carta-vaga{background:var(--pos-g);color:var(--pos-g-t)}.carta[data-g=D] .carta-vaga{background:var(--pos-d);color:var(--pos-d-t)}
+.carta[data-g=M] .carta-vaga{background:var(--pos-m);color:var(--pos-m-t)}.carta[data-g=A] .carta-vaga{background:var(--pos-a);color:var(--pos-a-t)}
 .carta-nome{font-weight:700;font-size:13px;line-height:1.2;text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .carta-pe{display:flex;gap:6px;align-items:center}
 .carta .energia{width:100%}
@@ -19,16 +22,20 @@
 .carta-nota{font-size:11px;font-weight:700;color:var(--ouro)}
 .carta.sel{border-color:var(--ouro);background:rgba(58,53,23,.92);box-shadow:0 0 0 3px rgba(242,201,76,.35)}
 .carta.fora{border-color:var(--ouro);border-style:dashed}
-.carta.fora .carta-vaga{background:var(--ouro)}
+.carta.fora .carta-vaga{background:var(--ouro);color:var(--pos-g-t)}
 .carta.indisp{border-color:var(--perigo)}
-.carta.indisp .carta-vaga{background:var(--perigo-claro)}
+.carta.indisp .carta-vaga{background:var(--perigo-claro);color:var(--perigo-esc)}
 .carta.indisp .carta-nota{color:var(--perigo-claro)}
 .carta.vazia{border-style:dashed;color:var(--texto2);cursor:default}
 .esc-lado{min-width:0}
 .titulares{margin:0 0 var(--e3)}
-.setor{margin-bottom:var(--e3)}
-.setor-topo{display:flex;justify-content:space-between;color:var(--texto2);margin-bottom:6px}
-.setor-topo b{color:var(--texto);font-variant-numeric:tabular-nums}
+/* #542: força por setor e condição em números grandes */
+.setores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3);margin:0 0 var(--e2)}
+.setores>div{min-width:0}
+.setores dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.setores abbr{text-decoration:none}
+.setores dd{margin:2px 0 6px;font:800 34px/1 var(--f-titulo);font-variant-numeric:tabular-nums}
+.setores dd small{font-size:18px;margin-left:1px}
 .aviso-posicao{display:flex;gap:var(--e3);align-items:flex-start;background:var(--ouro-esc);border:1px solid var(--ouro-borda);border-radius:14px;padding:14px;margin-bottom:var(--e4);color:var(--ouro-claro)}
 .aviso-posicao>.icone{color:var(--ouro);flex:none;margin-top:1px}
 .aviso-posicao ul{margin:6px 0 10px;padding-left:18px;font-size:13px;line-height:1.45}
@@ -68,7 +75,7 @@
 .exp-janela .grade-banco{grid-template-columns:minmax(0,1fr);gap:2px}
 .exp-janela .cartao-banco{flex-direction:row;align-items:center;gap:var(--e2);min-height:34px;padding:3px 10px;border-radius:var(--r-sm)}
 .exp-janela .cb-topo{display:contents}
-.exp-janela .cb-iniciais,.exp-janela .cartao-banco .estrelas{display:none}
+.exp-janela .cb-topo .foto-jog,.exp-janela .cartao-banco .estrelas{display:none}
 .exp-janela .cartao-banco .pos{order:1;flex:none;min-width:40px;text-align:center}
 .exp-janela .cb-nome{order:2;flex:1;flex-wrap:nowrap;font-size:13px}
 .exp-janela .cb-pe{order:3;flex:none;max-width:30%}
@@ -82,8 +89,7 @@
 .cartao-banco.indisp{opacity:.6}
 .cartao-banco.indisp .cb-nome{text-decoration:line-through;text-decoration-color:var(--perigo-claro)}
 .cb-topo{display:flex;align-items:center;gap:var(--e2)}
-.cb-iniciais{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-  background:var(--painel3);border:1px solid var(--linha);font-weight:700;font-size:13px;color:var(--texto2)}
+.cb-topo .foto-jog{width:36px;height:36px}
 .cb-ovr{margin-left:auto;font:700 30px/1 var(--f-titulo);font-variant-numeric:tabular-nums}
 .cb-nome{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;font-weight:600;line-height:1.25;overflow-wrap:anywhere;min-width:0}
 .cb-camisa{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
@@ -98,6 +104,25 @@
   .exp-janela .cartao-banco{min-height:44px}
   .exp-janela .cartao-banco .energia{width:64px}
   .cartao-banco{padding:8px 10px}
-  .cb-iniciais{width:30px;height:30px;font-size:12px}
+  .cb-topo .foto-jog{width:30px;height:30px}
   .cb-ovr{font-size:24px}
+}
+
+/* #542: foto do jogador (ui/clube/foto.mjs): a foto real por cima da camisa do clube */
+.foto-jog{position:relative;flex:none;display:inline-block;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--painel3);border:2px solid var(--linha)}
+.foto-jog .camisa{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.foto-jog img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:var(--painel3)}
+/* #542: carta do campo com foto, sigla ao lado do overall grande, número e estrelas */
+.campo:not(.mini){min-height:760px}
+.carta .foto-jog{width:46px;height:46px;border-color:var(--acento)}
+.campo:not(.mini) .carta{gap:4px;padding:8px 6px 7px}
+.campo:not(.mini) .carta-pe{gap:6px}
+.campo:not(.mini) .carta .ovr{min-width:0;padding:0;border:0;background:none;font:800 24px/1 var(--f-titulo)}
+.carta-num{margin-right:4px;color:var(--muted);font-weight:600}
+.carta-pot .estrelas{font-size:11px;letter-spacing:0}
+@media(max-width:900px){
+  .campo:not(.mini){min-height:600px}
+  .carta .foto-jog{width:34px;height:34px}
+  .campo:not(.mini) .carta .ovr{font-size:19px}
+  .setores dd{font-size:28px}
 }
