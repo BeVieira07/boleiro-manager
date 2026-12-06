@@ -33,3 +33,13 @@ test('#563: o cartão do estádio mostra o crédito com link para o arquivo; fot
   const api = j.run('Object.keys(ESTADIOS).find(id => !ESTADIOS[id][4] && ESTADIOS[id][3])');
   if (api) assert.doesNotMatch(j.run(`fotoEstadioHtml({ id: '${api}', name: 'Teste' })`), /estadio-credito/);
 });
+
+test('#568: toda foto do Commons tem largura e altura, e foto larga vem pela miniatura de 960 px (o original chega a 16 MB)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const fotos = JSON.parse(readFileSync(new URL('../data/estadios-fotos.json', import.meta.url), 'utf8'));
+  const semTamanho = Object.entries(fotos).filter(([, x]) => x.foto && !(x.foto.w > 0 && x.foto.h > 0)).map(([id]) => id);
+  assert.deepEqual(semTamanho, [], 'foto sem largura ou altura em data/estadios-fotos.json');
+  const j = carregarJogo();
+  const originais = j.run('Object.entries(ESTADIOS).filter(([, e]) => e[4] && !e[4][2]).map(([id]) => id)');
+  for (const id of originais) assert.ok(fotos[id]?.foto?.w <= 960, `${id}: original de ${fotos[id]?.foto?.w ?? '?'} px em vez da miniatura`);
+});
