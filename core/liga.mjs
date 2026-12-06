@@ -8,6 +8,7 @@ import { escolherClube, fecharPassagem, gerarPropostas, pedirDemissao, recusarCl
 import { renovarContrato, renovarTodos } from './contratos.mjs';
 import { emprestarParaRodar, emprestimoJa, exercerOpcaoCompra, proporEmprestimo } from './emprestimos.mjs';
 import { definirCantos, definirCobradores, unavailable } from './escalacao.mjs';
+import { escolherIngresso, reformarEstadio } from './estadio.mjs';
 import { RODADA_ESTADUAL } from './estadual.mjs';
 import { BANCO_MAX } from './lances.mjs';
 import { contratarOlheiro, dispensarDoRelatorio, trazerDoRelatorio } from './olheiros.mjs';
@@ -118,6 +119,8 @@ const MERCADO = {
   promoverBase: a => promoverDaBase(String(a.pid)), // #50: só acha jogador da base do próprio clube
   venderBase: a => venderDaBase(String(a.pid)),
   investirBase: () => investirBase(), // #490
+  ingresso: a => escolherIngresso(String(a.ingresso)), // #552
+  reformarEstadio: () => reformarEstadio(),
   contratarOlheiro: a => contratarOlheiro({ n: a.n, temporadas: a.temporadas, pos: a.pos, liga: a.liga }), // #531: conferido lá
   trazerRelatorio: a => trazerDoRelatorio(String(a.id)),
   dispensarRelatorio: a => dispensarDoRelatorio(String(a.id)),

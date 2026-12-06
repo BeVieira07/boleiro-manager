@@ -104,3 +104,10 @@ Os fatores são a mediana, por liga, da folha inicial de todos os clubes contra 
 
 **Resultado** (mesma simulação, semente 7): mediana +4% por temporada, metade dos casos entre −2% e +12%, de −19% a +40% (Flamengo campeão); 83 de 84 casos entre −25% e +35%. O caixa cresce com campanha boa, copas e vendas, e cai com folha acima do que a força vale. A folha só passa do limite da diretoria (`FOLHA_LIMITE`, 1,6 vez a receita esperada) se crescer uns 45% acima da do começo da temporada.
 
+## Bilheteria pelo público (#552)
+
+**Regra.** A bilheteria de um jogo em casa continua partindo do mesmo valor (`bilheteriaBase`, com o bônus pela posição na liga), mas passa a ser multiplicada por: público do jogo ÷ público esperado para um jogo desse tipo (com ingresso normal e o estádio original) × `AJUSTE_RENDA` × preço do ingresso × renda das reformas (`rendaDoJogo` em `core/estadio.mjs`). O público (`publicoDoJogo`, #550) sobe com a fase do time, clássico, adversário forte e mata-mata, e para na capacidade do estádio.
+
+**Medição** (temporada inteira simulada, sementes 1 e 2, todos os jogos em casa das 4 séries, ingresso normal e estádio original): público ÷ esperado deu 1,009 e 1,012 na média; por série, de 0,994 a 1,027. Com `AJUSTE_RENDA = 0,99`, a média fica em 1,0: a economia da #456 não muda. Por clube, a média da temporada fica entre 0,90 e 1,18 (p10 0,96, p90 1,07). Clássicos e boa fase rendem mais; estádio que lota rende menos que o esperado.
+
+**Escolhas do técnico.** Ingresso popular: 25% a mais de público e 30% a menos por torcedor (cerca de 12% a menos de renda, ou 30% a menos se o estádio já lotava). Caro: 25% a menos de público e 40% a mais por torcedor (cerca de 5% a mais, ou 40% a mais se o estádio lota mesmo assim). Reformas (níveis 2 a 5): até 30% mais lugares, 35% mais renda por torcedor e 15% mais público, com custo de 4, 8, 13 e 20 rodadas de receita e manutenção de 0,5 a 2,5 rodadas por temporada, cobrada na virada.

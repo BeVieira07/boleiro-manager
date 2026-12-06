@@ -9,7 +9,7 @@ import { atualizarConfianca } from './diretoria.mjs';
 import { jogarPreTemporada } from './estadual.mjs';
 import { bichoDe, lotadoDeEmprestimos, processLoans, wageBill } from './emprestimos.mjs';
 import { aplicarDisponibilidade, autoSlotXI, semSuspensoesPorAmarelos, slotsDe, unavailable } from './escalacao.mjs';
-import { publicoDoJogo } from './estadio.mjs';
+import { publicoDoJogo, rendaDoJogo } from './estadio.mjs';
 import { P, S, addFin, addNews, bilheteriaBase, clubById, clubDo, divOf, ehHumano, jogaNoBrasil, rodadasDaDivisao, table, tec, tecnicos, tvQuota, userClub } from './estado.mjs';
 import { adiarForma, aplicarFormaPendente } from './forma.mjs';
 import { noticiaPenaltis } from './gols-copa.mjs';
@@ -163,7 +163,7 @@ export function jogarRodada({ adiarCopa = false, assistir = null, cansacoNoJogo 
     if(mine&&mine.h===uc.id&&!mine.neutro){
       const pos=table(div).findIndex(x=>x.id===uc.id);
       const bonus=S.round===0?1:pos<4?1.3:pos<10?1.1:1; // #381: sem tabela ainda, a ordem seria a alfabética
-      addFin(`Bilheteria vs ${clubById(mine.a).name}`,Math.round(bilheteriaBase(uc)*bonus*100)/100,uc);
+      addFin(`Bilheteria vs ${clubById(mine.a).name}`,Math.round(rendaDoJogo(uc,mine,bilheteriaBase(uc)*bonus)*100)/100,uc); // #552: pelo público
     }
     const wages=wageBill(uc);
     if(regular||mine)addFin('Salários do elenco',-Math.round(wages*1000)/1000,uc);

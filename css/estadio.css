@@ -20,6 +20,23 @@
 .cab-publico{margin:4px 0 0}
 .estadio-info .estadio-vazio{margin-top:var(--e2);font-size:13px}
 
+/* #552: preço do ingresso (três botões com a prévia do próximo jogo em casa) e reforma do estádio */
+.estadio-bloco{margin-top:var(--e4);padding-top:var(--e4);border-top:1px solid var(--linha2)}
+.estadio-bloco>p{margin:var(--e2) 0 0;font-size:13px}
+.estadio-bloco .card-topo{margin-bottom:var(--e2)}
+.ingressos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ingresso{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:8px 4px;border:1px solid var(--linha);border-radius:var(--r);
+  background:var(--painel3);color:var(--texto);font:inherit;cursor:pointer;text-align:center}
+.ingresso b{font-size:14px}
+.ingresso small{font-size:11px;color:var(--texto2);font-variant-numeric:tabular-nums}
+.ingresso:hover{border-color:var(--texto2)}
+.ingresso.on{border:2px solid var(--acento);padding:7px 3px;background:var(--acento-fundo)}
+.estadio-bloco table{width:100%}
+.estadio-bloco td.melhora{color:var(--verde-claro);font-weight:700}
+.estadio-bloco .acoes{display:flex;align-items:center;gap:var(--e3);flex-wrap:wrap;justify-content:flex-start;margin-top:var(--e3)}
+.ingresso small .icone{vertical-align:-1px;margin-right:3px}
+@media(max-width:520px){.estadio-bloco table{font-size:13px}.estadio-bloco th,.estadio-bloco td{padding-inline:6px;white-space:normal}}
+
 /* ================= #551: animações do jogo ao vivo ================= */
 .vivo-cab{position:relative}
 

@@ -7,6 +7,7 @@
    Os jogos têm lances e são simulados na rodada da liga. A fase só avança depois de confirmado o placar final.
    Estado de antes da #51 não tem S.copa: a copa começa na temporada seguinte. */
 import { registrarTitulo } from './carreira.mjs';
+import { rendaDoJogo } from './estadio.mjs';
 import { S, addFin, addNews, addNewsTodos, bilheteriaBase, clubById, divOf, ehHumano, tecDoClube } from './estado.mjs';
 import { atualizarForma } from './forma.mjs';
 import { creditarGolCopa, noticiaAutores, penaltisDaVolta, placarDaPerna } from './gols-copa.mjs';
@@ -90,7 +91,7 @@ export function concluirCopa() {
     for (const c of [H, A]) {
       const t = tecDoClube(c.id); if (!t) continue;
       const adv = c === H ? A : H, meus = c === H ? jogo.h : jogo.a, dele = c === H ? jogo.a : jogo.h;
-      if (c === casa) addFin(`Bilheteria ${COPA} vs ${adv.name}`, Math.round(Math.max(0, bilheteriaBase(c)) * 100) / 100, c, rodada);
+      if (c === casa) addFin(`Bilheteria ${COPA} vs ${adv.name}`, Math.round(rendaDoJogo(c, partida, bilheteriaBase(c)) * 100) / 100, c, rodada);
       addNews(`🏆 ${COPA}, ${nome.toLowerCase()} (${quando.volta ? 'volta' : 'ida'}): ${c.name} ${meus} x ${dele} ${adv.name}.${noticiaAutores(partida)}`, c.id, rodada);
       if (!quando.volta) continue;
       const passou = j.v === c.id, penaltis = nosPenaltis(j.pen, j.v, j.v === j.h ? j.a : j.h);
