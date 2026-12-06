@@ -8,13 +8,14 @@ import { P, userClub } from '../../core/estado.mjs';
 import { getXI, power, titularesPossiveis } from '../../core/motor.mjs';
 import { POSD, ovrNaPosicao, penalidadePosicao, posDNome, posDSigla } from '../../core/posicoes.mjs';
 import { FORMS, PORD, esc } from '../../core/utils.mjs';
-import { barra, chip, energiaBarra, ovrChip } from '../componentes.mjs';
+import { barra, chip, corEnergia, energiaBarra, ovrChip } from '../componentes.mjs';
 import { save, ui } from '../estado.mjs';
 import { icone } from '../icones.mjs';
 import { botaoFicha } from './ficha-jogador.mjs';
 import { potTag } from './base.mjs';
 import { tendenciaTag } from './forma.mjs';
 import { posTag } from './posicoes.mjs';
+import { fotoJogador } from './foto.mjs';
 import { autoLineup, render } from '../telas.mjs';
 import { avisar } from '../avisos.mjs';
 
@@ -82,15 +83,20 @@ export function trocasSugeridasTela() {
 }
 
 /** #519: cartão de um jogador do banco, na Escalação e na janela do jogo ao vivo. o = {acao, sel, energia, motivo, nota} */
-const iniciais = nome => nome.split(/\s+/).filter(Boolean).map(x => x[0]).slice(0, 2).join('').toUpperCase();
 export function cartaoBanco(p, o = {}) {
   const e = o.energia ?? energiaDe(p), motivo = o.motivo;
   const desc = `${p.name}, ${posDNome(p)}, força ${p.ovr}, energia ${Math.round(e)}${motivo ? ', ' + motivo : o.nota ? ', ' + o.nota : ''}`;
   return `<li><button type="button" class="cartao-banco${o.sel ? ' sel' : ''}${motivo ? ' indisp' : ''}" data-acao="${o.acao}|${esc(p.id)}" aria-pressed="${!!o.sel}" aria-label="${esc(desc)}">
-    <span class="cb-topo"><span class="cb-iniciais" aria-hidden="true">${esc(iniciais(p.name))}</span>${posTag(p)}<span class="cb-ovr">${p.ovr}</span></span>
+    <span class="cb-topo">${fotoJogador(p)}${posTag(p)}<span class="cb-ovr">${p.ovr}</span></span>
     <span class="cb-nome">${p.number != null ? `<span class="cb-camisa">${p.number}</span>` : ''}${esc(p.name)}${p.ovr !== (p.o0 ?? p.ovr) ? tendenciaTag(p) : ''}</span>
     ${energiaBarra(p, e)}
     <span class="cb-pe">${potTag(p)}${motivo ? `<small class="cb-motivo">${esc(motivo)}</small>` : o.nota ? `<small class="cb-nota">${esc(o.nota)}</small>` : ''}</span></button></li>`;
+}
+/** #542: força por setor (ATA, MEI, DEF) e condição (energia média dos titulares) em números grandes, com barra. */
+export function setoresHtml(pw, xi) {
+  const cond = xi.length ? Math.round(xi.reduce((t, id) => t + energiaDe(P[id]), 0) / xi.length) : 0;
+  const item = (rotulo, nome, v, cor, unid = '') => `<div><dt><abbr title="${nome}">${rotulo}</abbr></dt><dd>${v}${unid && `<small>${unid}</small>`}</dd>${barra(v, cor, 'fina')}</div>`;
+  return `<dl class="setores">${item('ATA', 'Ataque', Math.round(pw.att), 'var(--pos-a)')}${item('MEI', 'Meio', Math.round(pw.mid), 'var(--pos-m)')}${item('DEF', 'Defesa', Math.round(pw.def), 'var(--pos-d)')}${item('Condição', 'Energia média dos titulares', cond, corEnergia(cond), '%')}</dl>`;
 }
 /** Troca dois titulares de vaga (sugestão do aviso de posição). */
 export function trocarTitulares(a, b) { const r = trocarNaEscalacao(a, b); if (r.erro) { avisar(r.erro,'erro'); return } ui.selEsc = null; save(); render() }
@@ -127,11 +133,16 @@ function carta(s, o, i) {
   const energia = o.energia?.(p) ?? energiaDe(p);
   const desc = `${POSD[s.d].nome}: ${p.name}, força ${ovrNaPosicao(p, s.d)}, energia ${Math.round(energia)}${u ? ', ' + u : pp.tipo === 'fora' ? ', fora de posição, ' + nota : ''}`;
   const energiaHtml = o.energia || !o.semEnergia ? energiaBarra(p, energia) : ''; // #516: a mesma barra no jogo ao vivo
-  const miolo = `<span class="carta-vaga">${s.d}</span><span class="carta-nome">${esc(p.name)}</span>
-    <span class="carta-pe">${ovrChip(ovrNaPosicao(p, s.d))}${nota ? `<span class="carta-nota">${nota}</span>` : ''}</span>${energiaHtml}`;
-  const cls = `carta ${est}${sel ? ' sel' : ''}${destino && !sel ? ' exp-destino' : ''}`;
-  if (o.somenteLeitura) return `<div class="${cls}">${miolo}</div>`;
-  return `<button type="button" class="${cls}" data-acao="${acao}|${p.id}" aria-pressed="${sel}" aria-label="${esc(desc)}" title="${esc(p.name)}"${o.bloqueado ? ' disabled' : ''}>${miolo}</button>`;
+  const pe = `${ovrChip(ovrNaPosicao(p, s.d))}${nota ? `<span class="carta-nota">${nota}</span>` : ''}`;
+  // #542: na Escalação, foto, sigla ao lado do overall, número e estrelas; a versão pequena (pausa do jogo ao vivo) fica como era
+  const miolo = o.mini
+    ? `<span class="carta-vaga">${s.d}</span><span class="carta-nome">${esc(p.name)}</span>
+    <span class="carta-pe">${pe}</span>${energiaHtml}`
+    : `${fotoJogador(p)}<span class="carta-pe"><span class="carta-vaga">${s.d}</span>${pe}</span>
+    <span class="carta-nome">${p.number != null ? `<span class="carta-num">${esc(String(p.number))}</span>` : ''}${esc(p.name)}</span>${energiaHtml}<span class="carta-pot">${potTag(p)}</span>`;
+  const g = ` data-g="${POSD[s.d].grupo}"`, cls = `carta ${est}${sel ? ' sel' : ''}${destino && !sel ? ' exp-destino' : ''}`;
+  if (o.somenteLeitura) return `<div class="${cls}"${g}>${miolo}</div>`;
+  return `<button type="button" class="${cls}" data-acao="${acao}|${p.id}" aria-pressed="${sel}" aria-label="${esc(desc)}" title="${esc(p.name)}"${g}${o.bloqueado ? ' disabled' : ''}>${miolo}</button>`;
 }
 
 /** Campo com uma carta por vaga, no esquema do clube. o = {acao, sel, bloqueado, mini}: a ação do clique (padrão: trocar na
@@ -168,7 +179,7 @@ export function vEscalacao() {
     <div class="esc-lado">
       <section class="card"><div class="card-topo"><h2 class="t3">Força do time</h2><div class="acoes">${P[ui.selEsc] ? botaoFicha(P[ui.selEsc]) : ''}<button class="btn sm" data-acao="escalarMelhoresTela">Escalar melhores</button></div></div>
         <p class="muted titulares">Titulares: <b class="${xi.length === 11 ? 'ok' : 'bad'}">${xi.length}/11</b> · energia média <b>${xi.length ? Math.round(xi.reduce((t, id) => t + energiaDe(P[id]), 0) / xi.length) : 0}</b></p>
-        ${[['Ataque', pw.att, 'var(--pos-a)'], ['Meio', pw.mid, 'var(--verde)'], ['Defesa', pw.def, 'var(--info)']].map(([n, v, c]) => `<div class="setor"><div class="setor-topo"><span>${n}</span><b>${v.toFixed(0)}</b></div>${barra(v, c)}</div>`).join('')}
+        ${setoresHtml(pw, xi)}
       </section>
       ${avisos.length ? `<section class="aviso-posicao" role="status">${icone('alerta', { tam: 20 })}<div><b>${avisos.length} aviso${avisos.length > 1 ? 's' : ''} na escalação</b>
         <ul>${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>

@@ -45,6 +45,8 @@ Os nomes antigos (`--panel`, `--accent`, `--danger`…) apontam para os novos e 
 | `table` / `.tw` / `.tabela-rolavel` | O contêiner da tabela rola na horizontal quando precisa. Use `tabindex="0"`, `role="region"` e um nome acessível para permitir que as setas desloquem a tabela. `tr.me` destaca o seu clube, `tr.tit` os titulares, `td.n` alinha números à direita e `td.c` centraliza. |
 | `.busca` | campo de busca com ícone. |
 | `.crest` | escudo redondo (`.m` 40 px, `.g` 68 px). `crest(c)` em `ui/partida/partida.mjs` troca pela sigla colorida se a imagem falhar. |
+| `.foto-jog` | foto do jogador (#542): a foto real (`p.photo`, só do servidor de imagens da API-Football) por cima de uma camisa em SVG na cor do clube com o número; sem foto ou se ela falhar, fica a camisa. Decorativa (`aria-hidden`), sempre com o nome ao lado. JS: `fotoJogador(p, clube)` e `camisaSvg(cor, numero)` em `ui/clube/foto.mjs`. |
+| `.setores` | força por setor (ATA, MEI, DEF) e condição em números grandes com barra (#542). JS: `setoresHtml(power(uc), xi)` em `ui/clube/escalacao.mjs`. |
 
 ## Ícones
 
@@ -58,7 +60,7 @@ Os nomes antigos (`--panel`, `--accent`, `--danger`…) apontam para os novos e 
 | `ui/clube/clube.mjs` | painel do clube (#59) |
 | `ui/clube/elenco.mjs`, `ui/clube/jogadores.mjs` | tabela do Elenco; filtros, busca e ordenação reaproveitados pelo Mercado (#60). No celular (#435), cada jogador é uma linha compacta (posição, camisa, nome e situação, força, energia) e o botão Detalhes (`detalharJogador`, `aria-expanded`) abre o resto e as ações; no computador ele não aparece |
 | `ui/clube/base.mjs`, `css/temporada-figma.css` | aba Base do grupo Time, com resumo de vagas e chegada de jovens, lista e ações de promoção e venda (#270) |
-| `ui/clube/escalacao.mjs`, `css/escalacao.css` | campo com cartas (#61) |
+| `ui/clube/escalacao.mjs`, `css/escalacao.css` | campo com cartas (#61): foto, sigla da vaga na cor do setor (`data-g`), overall grande, número, energia e estrelas (#542); na pausa do jogo ao vivo (`mini`) a carta continua compacta, sem foto nem estrelas |
 | `ui/partida/partida.mjs` | linha do tempo, escudo e modal; `ui/partida/aovivo.mjs` é a tela da rodada ao vivo (#62, #135) |
 | `ui/partida/mapa.mjs` | mini campo do cabeçalho ao vivo (#362), com lados nas cores dos clubes e a posição da bola calculada a partir da posse e dos lances em `core/mapa.mjs` |
 | `ui/temporada/competicoes.mjs` | página Competições (#409): abas Nacional, Internacional e Estadual com o seletor (`seletorCompeticao`); à esquerda a tabela (`tabelaLiga`) ou o conteúdo da copa (`conteudoCopa`, `conteudoTorneio`, `conteudoEstadual`); à direita Artilheiros, Em melhor fase (forma, só clubes brasileiros) e Estatísticas e história (`estatisticasDe`), e na liga o botão Rodadas. As telas antigas (`tabela`, `artilharia`, `copa`, `libertadores`, `sulamericana`, `estadual`) abrem esta página já na competição (`telaDeCompeticao`). `COMPETICOES` dá o próximo jogo do técnico (`proximoCompromisso`) |
