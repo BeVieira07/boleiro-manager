@@ -1,10 +1,12 @@
 /* ================= estádio e público (#550) =================
    O estádio vem de core/dados-estadios.mjs, pelo id do clube (fora do save: saves antigos já têm estádio).
    O público de cada jogo é calculado uma vez, antes da partida, só com o estado de antes dela e um sorteio próprio
-   (nunca o rnd() da rodada, que mudaria os resultados). Fica em g.pub: o ao vivo mostra e a liga recebe o mesmo número. */
+   (nunca o rnd() da rodada, que mudaria os resultados). Fica em g.pub: o ao vivo mostra e a liga recebe o mesmo número.
+   #552: o técnico escolhe o preço do ingresso e reforma o estádio; a bilheteria sai do público (rendaDoJogo). */
+import { emReais } from './base.mjs';
 import { ESTADIOS } from './dados-estadios.mjs';
-import { S, clubById } from './estado.mjs';
-import { clamp, hashStr, mulberry32 } from './utils.mjs';
+import { S, addFin, addNews, clubById, userClub } from './estado.mjs';
+import { clamp, hashStr, money, mulberry32 } from './utils.mjs';
 
 // torcedores num jogo comum: ~3 mil na força 55 (Série D), ~18 mil na 72, ~70 mil na 85 (topo da Europa)
 const torcidaDe = c => 3000 * Math.exp(0.105 * ((c?.strength ?? 60) - 55));
@@ -15,6 +17,53 @@ export function estadioDe(c) {
   const e = ESTADIOS[c?.id];
   if (e) return { nome: e[0], cidade: e[1], cap: e[2], foto: fotoEstadio(e[3]) };
   return { nome: `Estádio do ${c?.name ?? 'clube'}`, cidade: '', cap: Math.round(clamp(torcidaDe(c) * 1.6, 3000, 50000) / 500) * 500, foto: null };
+}
+
+/* ---------- #552: preço do ingresso e reformas ----------
+   c.ingresso (sem o campo: normal) muda quanta gente vem e quanto cada um paga. c.estadioNivel (sem o campo: 1, o estádio
+   como veio) dá lugares, renda por torcedor (camarotes, bares) e atração de público; custo e manutenção por temporada em
+   rodadas de receita do clube, como a base (#490). Sem campo novo obrigatório: saves antigos ficam como antes. */
+export const INGRESSOS = {
+  popular: { nome: 'Popular', publico: 1.25, preco: 0.7, desc: 'Mais torcida no estádio, menos renda por torcedor.' },
+  normal: { nome: 'Normal', publico: 1, preco: 1, desc: 'Equilíbrio entre público e renda.' },
+  caro: { nome: 'Caro', publico: 0.75, preco: 1.4, desc: 'Menos torcida; rende mais por torcedor, e muito mais quando o estádio lota mesmo assim.' },
+};
+export const ingressoDe = c => INGRESSOS[c?.ingresso] || INGRESSOS.normal;
+export const NIVEIS_ESTADIO = [
+  { nome: 'Original', lugares: 0, renda: 0, atrai: 0, custo: 0, manut: 0 },
+  { nome: 'Reformado', lugares: 0.05, renda: 0.08, atrai: 0.03, custo: 4, manut: 0.5 },
+  { nome: 'Camarotes', lugares: 0.1, renda: 0.18, atrai: 0.05, custo: 8, manut: 1 },
+  { nome: 'Coberto', lugares: 0.18, renda: 0.25, atrai: 0.1, custo: 13, manut: 1.5 },
+  { nome: 'Arena moderna', lugares: 0.3, renda: 0.35, atrai: 0.15, custo: 20, manut: 2.5 },
+];
+export const nivelEstadio = c => clamp(c?.estadioNivel || 1, 1, NIVEIS_ESTADIO.length);
+export const regraEstadio = (c, n = nivelEstadio(c)) => NIVEIS_ESTADIO[n - 1];
+/** Lugares de hoje, com as reformas. */
+export const capacidade = (c, n = nivelEstadio(c)) => Math.round(estadioDe(c).cap * (1 + regraEstadio(c, n).lugares));
+export const custoReforma = c => (nivelEstadio(c) >= NIVEIS_ESTADIO.length ? null : emReais(c, NIVEIS_ESTADIO[nivelEstadio(c)].custo));
+export const manutencaoEstadio = (c, n = nivelEstadio(c)) => emReais(c, NIVEIS_ESTADIO[n - 1].manut);
+
+/** Regra: o técnico muda o preço do ingresso (vale a partir do próximo jogo em casa). Devolve {erro} ou {ok, msg}. */
+export function escolherIngresso(id) {
+  if (!Object.hasOwn(INGRESSOS, id)) return { erro: 'Preço de ingresso desconhecido.' };
+  const uc = userClub();
+  if (ingressoDe(uc) === INGRESSOS[id]) return { erro: 'O ingresso já está nesse preço.' };
+  if (id === 'normal') delete uc.ingresso; else uc.ingresso = id;
+  return { ok: true, msg: `Ingresso ${INGRESSOS[id].nome.toLowerCase()} a partir do próximo jogo em casa.` };
+}
+/** Regra: o técnico paga a próxima reforma do estádio, que vale na hora. Devolve {erro} ou {ok, msg}. */
+export function reformarEstadio() {
+  const uc = userClub(), custo = custoReforma(uc);
+  if (custo == null) return { erro: 'O estádio já está no nível máximo.' };
+  if (uc.balance < custo) return { erro: `Faltam ${money(custo - uc.balance)} no caixa para a reforma.` };
+  const n = nivelEstadio(uc) + 1, r = NIVEIS_ESTADIO[n - 1];
+  addFin(`Reforma do estádio (${r.nome})`, -custo, uc); uc.estadioNivel = n;
+  addNews(`🏟️ ${uc.name} reformou o estádio (${r.nome}), que passa a ter ${capacidade(uc).toLocaleString('pt-BR')} lugares.`, uc.id);
+  return { ok: true, msg: `Estádio reformado: ${r.nome}. Manutenção de ${money(manutencaoEstadio(uc))} por temporada, cobrada na virada.` };
+}
+/** Virada de temporada: cada clube paga a manutenção das reformas que fez. */
+export function cobrarManutencaoEstadios() {
+  for (const c of S.clubs) { const m = manutencaoEstadio(c); if (m > 0) addFin(`Manutenção do estádio (${regraEstadio(c).nome})`, -m, c) }
 }
 
 // peso do tipo de jogo: estadual enche menos; mata-mata e final, mais
@@ -36,12 +85,25 @@ function pontosRecentes(id, n = 5) {
   return j ? pts / j : null;
 }
 
-/** Público do jogo g ({h, a} e o tipo: copa, playoff, final, uf, continental). Nunca passa da capacidade do mandante. */
-export function publicoDoJogo(g, H = clubById(g.h), A = clubById(g.a)) {
-  const eh = estadioDe(H), ea = estadioDe(A), tipo = tipoDoJogo(g), ppg = pontosRecentes(H.id);
+/** Público do jogo g ({h, a} e o tipo: copa, playoff, final, uf, continental). Nunca passa da capacidade do mandante.
+ *  rodada: só para a prévia de um jogo futuro (o sorteio próprio depende da rodada). */
+export function publicoDoJogo(g, H = clubById(g.h), A = clubById(g.a), rodada = S.round) {
+  const eh = estadioDe(H), ea = estadioDe(A), tipo = tipoDoJogo(g), ppg = pontosRecentes(H.id), cap = capacidade(H);
   const fase = ppg == null ? 1 : 0.8 + 0.4 * ppg / 3; // 0,8 em má fase a 1,2 ganhando tudo
   const adversario = clamp(1 + 0.015 * ((A.strength ?? 60) - (H.strength ?? 60)), 0.85, 1.3);
   const classico = eh.cidade && eh.cidade === ea.cidade ? 1.4 : H.uf && H.uf === A.uf ? 1.1 : 1;
-  const sorte = 0.92 + 0.16 * mulberry32(hashStr(`${S.seed}|${S.season}|${S.round}|${g.h}|${g.a}|${tipo}|pub`))();
-  return clamp(Math.round(torcidaDe(H) * PESO[tipo] * fase * adversario * classico * sorte), Math.min(200, eh.cap), eh.cap);
+  const sorte = 0.92 + 0.16 * mulberry32(hashStr(`${S.seed}|${S.season}|${rodada}|${g.h}|${g.a}|${tipo}|pub`))();
+  const clube = ingressoDe(H).publico * (1 + regraEstadio(H).atrai); // #552: preço do ingresso e reformas
+  return clamp(Math.round(torcidaDe(H) * PESO[tipo] * fase * adversario * classico * sorte * clube), Math.min(200, cap), cap);
 }
+
+/** #552: bilheteria de um jogo em casa. base = a bilheteria de antes (com o bônus pela posição, quando houver). Vezes o
+ *  público sobre o esperado para um jogo desse tipo com ingresso normal e estádio original (assim a média da temporada
+ *  fica igual à de antes), vezes o preço do ingresso e a renda das reformas. Jogo sem público (de antes da #550): a base. */
+export function rendaDoJogo(H, g, base) {
+  if (!g?.pub) return Math.max(0, base);
+  const esperado = Math.max(1, Math.min(estadioDe(H).cap, torcidaDe(H) * PESO[tipoDoJogo(g)]));
+  return Math.max(0, base) * g.pub / esperado * AJUSTE_RENDA * ingressoDe(H).preco * (1 + regraEstadio(H).renda);
+}
+// média de público ÷ esperado com ingresso normal (fase, adversário, clássico e lotação), medida numa temporada simulada
+const AJUSTE_RENDA = 0.99;

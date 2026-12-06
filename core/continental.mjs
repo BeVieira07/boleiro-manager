@@ -12,6 +12,7 @@
 import { registrarTitulo } from './carreira.mjs';
 import { DADOS_CONTINENTAIS } from './dados-continentais.mjs';
 import { aplicarConfianca } from './diretoria.mjs';
+import { rendaDoJogo } from './estadio.mjs';
 import { S, addFin, addNews, addNewsTodos, bilheteriaBase, clubById, divOf, ehHumano, reindex, table, tecDoClube } from './estado.mjs';
 import { prepararEstrangeiro } from './estrangeiros.mjs';
 import { jogarPartidaCopa, jogoDaPerna, noticiaAutores, penaltisSemLances, placarDaPerna } from './gols-copa.mjs';
@@ -110,7 +111,7 @@ const penaltis = (tor, H, A, fase) => penaltisSemLances(H, A, semente(S.seed, S.
 // dinheiro, notícia e diretoria: só para clube com técnico
 function noticiaJogo(tor, d, g) {
   const H = clubeCont(g.h), A = clubeCont(g.a);
-  if (ehHumano(H) && d.tipo !== 'final') addFin(`Bilheteria ${tor.nome} vs ${A.name}`, Math.round(Math.max(0, bilheteriaBase(H)) * 100) / 100, H);
+  if (ehHumano(H) && d.tipo !== 'final') addFin(`Bilheteria ${tor.nome} vs ${A.name}`, Math.round(rendaDoJogo(H, g, bilheteriaBase(H)) * 100) / 100, H);
   for (const c of [H, A]) if (ehHumano(c)) addNews(`🌎 ${tor.nome}, ${d.nome.toLowerCase()}: ${H.name} ${g.hg} x ${g.ag} ${A.name}.${noticiaAutores(g)}`, c.id);
 }
 function premiar(tor, id, fase, etapa, fat) {
