@@ -232,9 +232,12 @@
 .carreira-entrada .card > label { display: grid; gap: .4rem; }
 .carreira-entrada fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .carreira-visuais { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: .5rem; margin-top: .5rem; }
-.carreira-visuais label { display: grid; justify-items: center; position: relative; padding: .8rem .25rem; border: 1px solid var(--linha); border-radius: .5rem; cursor: pointer; }
+.carreira-visuais label { display: grid; gap: .4rem; text-align: center; position: relative; padding-bottom: .5rem; border: 2px solid var(--linha); border-radius: .5rem; overflow: hidden; cursor: pointer; }
 .carreira-visuais label:has(:checked) { border-color: var(--verde-claro); }
-.carreira-visuais input { justify-self: start; }
-.retrato-treinador { font-size: 2.5rem; line-height: 1.2; }
+.carreira-visuais label:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.carreira-visuais input { position: absolute; top: .4rem; right: .4rem; width: 1rem; height: 1rem; margin: 0; }
+.retrato-treinador { display: block; width: 4rem; height: 5rem; object-fit: cover; border-radius: .4rem; }
+.carreira-visuais .retrato-treinador { width: 100%; height: auto; border-radius: 0; }
+@media (max-width: 560px) { .carreira-visuais { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .carreira-assinatura { display: flex; gap: .75rem; align-items: center; padding-block: 1rem; border-block: 1px solid var(--linha); }
 .carreira-assinatura strong { display: block; font: italic 1.8rem Georgia, serif; overflow-wrap: anywhere; }
