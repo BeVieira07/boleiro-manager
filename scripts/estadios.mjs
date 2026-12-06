@@ -71,7 +71,8 @@ for (const c of clubes) {
   const e = saida[c.id] = [nome, limpar(m.cidade || v?.city || w?.cidade).replace(/,.*$/, ''), cap, 'foto' in m ? m.foto : +(v?.image?.match(/venues\/(\d+)\.png/)?.[1] || 0)];
   // #563: foto do Commons quando o estádio é o mesmo (ou só o Wikidata o conhece); "commons" no arquivo manual decide à mão
   const f = w?.foto, aceita = m.commons ?? (!v && !t ? true : mesmoEstadio(nome, w?.nomes || []));
-  if (f && aceita) e.push([f.arquivo, [autorDoCredito(f.autor), f.licenca].filter(Boolean).join(' · '), f.w > 960 ? 1 : 0]);
+  // #568: o original só quando a foto é sabidamente pequena; largura desconhecida usa a miniatura (o original chega a 16 MB)
+  if (f && aceita) e.push([f.arquivo, [autorDoCredito(f.autor), f.licenca].filter(Boolean).join(' · '), f.w <= 960 ? 0 : 1]);
   else if (f) recusadas.push(`${c.id} ${c.name} (${nome} x ${w.nomes[0]})`);
 }
 const linhas = Object.entries(saida).map(([id, e]) => `${JSON.stringify(id)}:${JSON.stringify(e)}`);

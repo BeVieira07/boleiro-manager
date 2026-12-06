@@ -153,7 +153,8 @@ for (let i = 0; i < todas.length; i += 40) {
     const ii = p.imageinfo?.[0]; if (!ii || p.missing !== undefined || !ii.url.includes('/wikipedia/commons/')) continue;
     const m = ii.extmetadata || {}, txt = k => (m[k]?.value || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
     const ano = +((txt('DateTimeOriginal').match(/\b(19|20)\d{2}\b/) || txt('DateTime').match(/\b(19|20)\d{2}\b/) || [])[0] || 0);
-    meta[(nor[p.title] || p.title).replace(/^File:/, '')] = { arquivo: ii.url.split('?')[0].split('/wikipedia/commons/')[1], ano, // sem os parâmetros de rastreio do link w: ii.width, h: ii.height,
+    // caminho sem os parâmetros de rastreio do link; largura e altura decidem a miniatura (#568)
+    meta[(nor[p.title] || p.title).replace(/^File:/, '')] = { arquivo: ii.url.split('?')[0].split('/wikipedia/commons/')[1], ano, w: ii.width, h: ii.height,
       autor: txt('Artist').slice(0, 80), licenca: txt('LicenseShortName') };
   }
   await dormir(1000);
