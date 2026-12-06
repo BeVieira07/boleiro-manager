@@ -216,7 +216,7 @@ function perfilCarreira(c, clubes) {
         <div class="carreira-assinatura">${retratoTreinador(perfil.visual)}<div><small>Assinatura do treinador</small><strong>${esc(perfil.nome)}</strong></div></div>
         <button type="button" class="btn" data-acao="assinarCarreira">Assinar e começar temporada</button>` :
         `${campo('carreira', 'Nome da carreira')}
-        <fieldset><legend>Visual do treinador</legend><div class="carreira-visuais">${Object.entries(VISUAIS_TREINADOR).map(([id, [, nome]]) =>
+        <fieldset><legend>Visual do treinador</legend><div class="carreira-visuais">${Object.entries(VISUAIS_TREINADOR).map(([id, nome]) =>
           `<label><input type="radio" name="visual" value="${id}" data-mudar="editarPerfilCarreira|visual"${perfil.visual === id ? ' checked' : ''}>${retratoTreinador(id)}${nome}</label>`).join('')}</div></fieldset>
         ${campo('nome', 'Nome do treinador')}
         <button type="button" class="btn" data-acao="reverContrato">Revisar contrato</button>`}
