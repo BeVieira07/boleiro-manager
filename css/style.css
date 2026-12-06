@@ -294,7 +294,6 @@ th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--verde-claro)}
 .tabela-jogadores .c-nome{min-width:190px}
 .jogador{display:flex;align-items:center;gap:10px}
 .jogador>div{display:flex;flex-direction:column;line-height:1.3;white-space:normal;min-width:0}
-.camisa{width:28px;height:28px;border-radius:50%;background:var(--painel2);border:1px solid var(--linha);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);font-weight:600;flex:none}
 .st{font-size:11px;font-weight:500;color:var(--muted);display:inline-flex;gap:4px;align-items:center}
 .st.ok{color:var(--verde)} .st.aviso{color:var(--ouro)} .st.erro{color:var(--perigo-claro)}
 .forca{display:inline-flex;align-items:center;gap:8px}
@@ -334,7 +333,6 @@ th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--verde-claro)}
   .tabela-jogadores th button.ordem{padding:4px 1px}
   .jogador{gap:6px}
   .jogador>div{flex-direction:row;align-items:center;gap:6px;white-space:nowrap}
-  .tabela-jogadores .camisa{width:22px;height:22px;font-size:11px}
   .tabela-jogadores .c-energia .barra{width:36px}
   .tabela-jogadores .c-pot .estrelas{font-size:11px;letter-spacing:0}
   .tabela-jogadores .acoes{gap:4px}
@@ -375,7 +373,7 @@ th[aria-sort="ascending"],th[aria-sort="descending"]{color:var(--verde-claro)}
   .tabela-elenco :is(.c-ovr,.c-energia) .rot{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .tabela-elenco .jogador>div{gap:2px 6px;flex-direction:row;flex-wrap:wrap;align-items:center}
   .tabela-elenco .forca{gap:2px}
-  .tabela-elenco :is(.pos,.camisa,.st,.energia-n,.tag){font-size:12px}
+  .tabela-elenco :is(.pos,.st,.energia-n,.tag){font-size:12px}
   .tabela-elenco .c-energia .barra{width:34px;max-width:100%}
   .tabela-elenco tr:not(.aberta) :is(.c-idade,.c-pot,.c-gols,.c-valor,.c-sal,.c-contr,.c-acoes){display:none}
   .tabela-elenco tr.aberta :is(.c-idade,.c-pot,.c-gols,.c-valor,.c-sal,.c-contr){display:block;grid-column:2/-1;font-size:12px;text-align:left;overflow-wrap:anywhere;color:var(--muted)}

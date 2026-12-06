@@ -17,6 +17,7 @@ import { icone } from '../icones.mjs';
 import { botaoObservar, gravarObservacao, observadosAtuais } from './observados.mjs';
 import { closeModal, crest } from '../partida/partida.mjs';
 import { posTag } from './posicoes.mjs';
+import { chipsAtributos, fotoJogador } from './foto.mjs';
 import { propostasAbertas } from './propostas-recebidas.mjs';
 import { render } from '../telas.mjs';
 import { botaoProposta, mercadoLiga } from '../liga/ligajogo.mjs';
@@ -98,7 +99,7 @@ export function corpoMercado(observados = observadosAtuais(), lista = listaDaAba
     ? 'Nenhum jogador observado. Use o botão Observar no Mercado ou na ficha de um jogador.'
     : 'Nenhum jogador com esse filtro.';
   const linhas = L.slice(0, LIMITE).map(p => { const c = C[p.clubId];
-    return `<tr><td class="c-pos">${posTag(p)}</td><th scope="row" class="c-nome">${esc(p.name)}</th>
+    return `<tr><td class="c-pos">${posTag(p)}</td><th scope="row" class="c-nome"><div class="jogador">${fotoJogador(p, c)}<div><b>${esc(p.name)}</b>${chipsAtributos(p)}</div></div></th>
     <td class="figma-clube-mercado"><span class="club">${crest(c)} <span><b>${esc(c.name)}</b><span class="muted">${esc(ligaTxt(c))}</span></span></span></td>
     <td class="n c-idade"><span class="rot">Idade </span>${p.age}</td><td class="c c-ovr">${ovrChip(p.ovr)}</td><td class="c-pot">${potTag(p)}</td><td class="n c-valor">${money(p.value)}</td><td class="n c-sal">${money(p.wage)}</td>
     <td class="c-sit">${situacao(p, c)}</td><td class="c-acoes"><div class="acoes">${botaoFicha(p, 'mercado')}${botaoObservar(p, observados.has(String(p.id)))}${negociar(p, c)}</div></td></tr>` }).join('');

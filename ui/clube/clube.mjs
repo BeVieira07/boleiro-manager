@@ -16,6 +16,9 @@ import { chip, dicaTatica, stat } from '../componentes.mjs';
 import { proximoCompromisso } from '../temporada/competicoes.mjs';
 import { icone } from '../icones.mjs';
 import { crest } from '../partida/partida.mjs';
+import { setoresHtml } from './escalacao.mjs';
+import { getXI, power } from '../../core/motor.mjs';
+import { BRASIL } from '../../core/campeonatos.mjs';
 import { zonas } from '../telas.mjs';
 import { noticiaVisivel } from '../inicio/configuracoes.mjs';
 import { renderNoticia } from './noticias.mjs';
@@ -124,7 +127,11 @@ export function vClube() {
   const ch = h => h.champs || { A: h.champ, ...(h.champB ? { B: h.champB } : {}) };
   const hd = [...new Set(S.history.flatMap(h => Object.keys(ch(h))))].sort(), many = hd.length > 1;
   const historico = S.history.length ? `<section class="card"><h2 class="t3">Histórico</h2><div class="tw" tabindex="0" role="region" aria-label="Histórico do clube"><table><thead><tr><th>Temporada</th>${hd.map(x => `<th>Campeão${many ? ' ' + DIVS[x] : ''}</th>`).join('')}${S.history.some(h => h.copa) ? '<th>Copa do Brasil</th>' : ''}<th>Sua posição</th><th>Artilheiro</th></tr></thead><tbody>${S.history.map(h => `<tr><td>${h.season}</td>${hd.map(x => `<td>${esc(ch(h)[x] || '-')}</td>`).join('')}${S.history.some(x => x.copa) ? `<td>${esc(h.copa || '-')}</td>` : ''}<td>${h.me != null ? `${h.me}º${many && h.div ? ' (' + DIVS[h.div] + ')' : ''}` : '—'}</td><td>${esc(h.scorer)}</td></tr>`).join('')}</tbody></table></div></section>` : '';
-  return `${indicadores}
+  // #543: cabeçalho do clube: escudo grande, nome, divisão e país, força por setor e condição do time
+  const heroi = `<section class="card clube-heroi" aria-labelledby="heroi-nome">${crest(uc, 'g')}
+    <div class="heroi-nome"><h2 id="heroi-nome">${esc(uc.name)}</h2><p>${esc(DIVS[divOf(uc)])} · ${esc(S.pais || BRASIL)}</p></div>
+    ${setoresHtml(power(uc), getXI(uc))}</section>`;
+  return `${heroi}${indicadores}
   <div class="painel">
     <div class="painel-principal">${proximoJogo(uc, T)}${blocoForma(me)}${blocoAlertas()}</div>
     <div class="painel-lateral">${miniTabela(uc)}

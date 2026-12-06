@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { carregarJogo, clubeDaSerie, jogarRodada, problemasNasTelas } from './jogo.mjs';
 
-const nomes = h => [...h.matchAll(/class="c-nome"><div class="jogador"><span[^>]*>[^<]*<\/span>(?:<span class="sr">[^<]*<\/span>)?<div><b>([^<]+)<\/b>/g)].map(m => m[1]);
+// #543: foto do jogador e o número antes do nome
+const nomes = h => [...h.matchAll(/class="c-nome"><div class="jogador"><span class="foto-jog"[^]*?<\/span><div><b>(?:<span class="jog-num">(?:<span class="sr">[^<]*<\/span>|[^<])*<\/span> )?([^<]+)<\/b>/g)].map(m => m[1]);
 
 test('filtrar por grupo e buscar atualizam a lista', () => {
   const j = carregarJogo({ boot: true });

@@ -7,6 +7,7 @@ import { chip } from '../componentes.mjs';
 import { MAX_TECNICOS, dadosDoNovoJogo, newGame, ui } from '../estado.mjs';
 import { icone } from '../icones.mjs';
 import { crest } from '../partida/partida.mjs';
+import { temaDoClube } from '../tema.mjs';
 import { carregarDadosEuropa, render } from '../telas.mjs';
 
 const UF = {
@@ -109,9 +110,18 @@ export function estrelas(forca) {
   return `<span class="estrelas" aria-hidden="true">${'★'.repeat(n)}<span class="apagada">${'★'.repeat(5-n)}</span></span><span class="sr">Força ${forca}, ${n} de 5 estrelas</span>`;
 }
 
+/** #543: força por setor de um clube ainda fora do jogo: média dos melhores de cada setor (2 atacantes, 4 do meio,
+ *  4 defensores e o goleiro). */
+export function setoresClube(c) {
+  const melhores = (g, n) => { const v = c.players.filter(p => p.pos === g).map(p => p.ovr).sort((a, b) => b - a).slice(0, n); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : 0 };
+  return [['ATA', 'Ataque', Math.round(melhores('A', 2))], ['MEI', 'Meio', Math.round(melhores('M', 4))], ['DEF', 'Defesa', Math.round((melhores('D', 4) * 4 + melhores('G', 1)) / 5)]];
+}
+
 function cartaoClube(c, atual, escolhido, indisponivel) {
-  return `<button type="button" class="clube-escolha" data-acao="selecionarClubeInicio|${esc(c.id)}" aria-pressed="${c.id === atual?.id}"${indisponivel ? ' disabled' : ''}>
-    ${crest(c,'m')}<span class="escolha-dados-clube"><b>${esc(c.name)}</b><span>${estrelas(c.strength)} <span class="muted">· ${money(c.balance)}</span></span></span>
+  // #543: cada cartão na cor do próprio clube (já ajustada para aparecer no fundo escuro)
+  return `<button type="button" class="clube-escolha" style="--cor-clube:${temaDoClube(c.color)['--acento']}" data-acao="selecionarClubeInicio|${esc(c.id)}" aria-pressed="${c.id === atual?.id}"${indisponivel ? ' disabled' : ''}>
+    ${crest(c,'m')}<span class="escolha-dados-clube"><b>${esc(c.name)}</b><span>${estrelas(c.strength)} <span class="muted">· ${money(c.balance)}</span></span>
+      <span class="escolha-setores">${setoresClube(c).map(([s, nome, v]) => `<span><abbr title="${nome}">${s}</abbr> <b>${v}</b></span>`).join('')}</span></span>
     ${escolhido ? '<span class="tag aviso">Ocupado</span>' : ''}
   </button>`;
 }
