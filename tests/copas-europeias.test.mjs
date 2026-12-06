@@ -119,3 +119,19 @@ test('FA Cup ao vivo: o jogo único contra um clube da League Two abre, termina 
   assert.ok(j.run(`(() => { const me = tec().clubId, x = S.copa.fases[0].jogos.find(x => x.h === me || x.a === me);
     return S.copa.convidados.includes(x.h === me ? x.a : x.h) && x.volta && x.v })()`));
 });
+
+test('save inglês reaberto antes da base da Europa chegar: a tela espera e depois mostra a copa e os artilheiros', () => {
+  const j = carregarJogo({ boot: true });
+  j.run(`criarJogo(DADOS_EUROPA.clubs.find(c => c.liga === 'GB1').id, DADOS_EUROPA, { pais: 'Inglaterra' }); save()`);
+  while (!j.run('S.copa.campeao')) assert.equal(avancar(j).erro, undefined);
+  assert.ok(j.run('Object.values(S.copa.gols).some(x => S.copa.convidados.includes(x.clube))'), 'convidados entre os artilheiros');
+  const id = j.run('save(); S.saveId');
+  j.run('voltarMenu(); definirBaseEuropa(null)');
+  j.run(`abrirSave('${id}')`);
+  assert.match(j.html(), /Carregando os clubes da copa/);
+  j.run('definirBaseEuropa(DADOS_EUROPA); reindex(); render()'); // o que carregarEuropa faz quando a base chega
+  assert.deepEqual(problemasNasTelas(j), []);
+  j.run("go('competicoes'); verCompeticao('copa')");
+  assert.match(j.html(), /Artilheiros/);
+  assert.deepEqual(problemasNasTelas(j), []);
+});

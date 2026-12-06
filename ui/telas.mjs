@@ -68,6 +68,8 @@ function carregarEuropa(){
 }
 export function render(){
   if(S)carregarEuropa();
+  // #578: os convidados da copa europeia (fora de S.clubs) vêm da base da Europa; até ela chegar a tela espera, e carregarEuropa redesenha
+  if(S?.copa?.convidados?.length&&!europaCarregada()){document.getElementById('app').innerHTML='<p class="muted" role="status">Carregando os clubes da copa…</p>';return}
   if(!S&&!['inicio','landing','ligas','lobby','config'].includes(ui.view))ui.view='menu';
   if(S&&telaDeCompeticao(ui.view))ui.view='competicoes'; // #409: Classificação, Artilharia e as telas de cada copa viraram a página Competições
   if(S&&!TITULOS[ui.view])ui.view='clube';
