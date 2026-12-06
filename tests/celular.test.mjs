@@ -44,6 +44,8 @@ test('#571: botão no menu, contratos numa mensagem só e remetente com foto, es
   assert.match(j.run('lateral()'), new RegExp(`aria-label="Celular, ${n} mensage`));
   j.acao('abrirCelular|contratos');
   assert.match(j.run('lateral()'), new RegExp(n === 2 ? 'aria-label="Celular, 1 mensagem nova"' : `aria-label="Celular, ${n - 1} mensagens`));
+  j.run(`tec().celular.lidas = { ${JSON.stringify(Object.fromEntries(ids.map(id => ['contrato-' + id, true]))).slice(1, -1)} }`);
+  assert.ok(j.run('mensagensCelular()') && j.run('tec().celular.lidas.contratos'), 'quem leu os contratos avulsos (#566) não vê a mensagem nova como nova');
   j.run('S.round = 0; ui.view = "aovivo"');
   assert.doesNotMatch(j.run('lateral()'), /abrir-celular/, 'some no jogo ao vivo');
 });

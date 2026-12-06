@@ -54,6 +54,7 @@ function mensagens(dados) {
   // #571: os contratos que acabam numa mensagem só, com a lista e o "Renovar todos"
   const emprestados = new Set((S.loans || []).map(l => l.pid));
   const fim = clube.players.filter(p => p.contrato === 1 && !emprestados.has(p.id));
+  if (fim.length && fim.every(p => dados.lidas['contrato-'+p.id])) dados.lidas.contratos = true; // save da #566: já leu cada contrato na mensagem avulsa
   if (fim.length) lista.push({id:'contratos', de:'Departamento de futebol', ic:'etiqueta', destino:'contratos', contratos:fim.map(p => p.id),
     assunto:fim.length === 1 ? 'Contrato de '+fim[0].name : fim.length+' contratos acabam nesta temporada',
     texto:(fim.length === 1 ? 'Este contrato termina' : 'Estes contratos terminam')+' ao fim desta temporada. Sem renovação, '+(fim.length === 1 ? 'o jogador sai' : 'os jogadores saem')+' de graça na virada.'});

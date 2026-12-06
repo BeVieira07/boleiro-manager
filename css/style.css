@@ -188,6 +188,7 @@ body.em-jogo .conteudo{max-width:1312px;padding:22px 16px 48px}
 }
 @media(min-width:800px) and (max-width:1000px){
   .hud{gap:10px;padding-inline:14px}
+  .hud .marca>div{display:none} /* #571: espaço para o botão do celular; fica só o símbolo, como no celular */
   .nav>.nav-item{gap:5px;padding-inline:9px}
   .clube-cartao b{max-width:115px;overflow-wrap:anywhere}
 }
