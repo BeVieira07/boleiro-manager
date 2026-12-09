@@ -100,16 +100,53 @@
 .carreira-vinculo { color: var(--texto); font-weight: 700; }
 .carreira-identidade .btn { white-space: normal; }
 .carreira-reputacao {
+  --reputacao-cor: #b8c5d6;
+  --reputacao-luz: #e5edf7;
+  --reputacao-brilho: 9%;
   padding: var(--e4);
-  border: 1px solid var(--linha);
+  border: 1px solid color-mix(in srgb, var(--reputacao-cor) 38%, var(--linha));
   border-radius: var(--r-lg);
-  background: var(--painel3);
+  background:
+    radial-gradient(ellipse at top right, color-mix(in srgb, var(--reputacao-cor) var(--reputacao-brilho), transparent), transparent 76%),
+    var(--painel3);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--reputacao-cor) var(--reputacao-brilho), transparent);
+}
+.carreira-reputacao[data-nivel="2"] {
+  --reputacao-cor: #69e6ac;
+  --reputacao-luz: #b4ffdb;
+  --reputacao-brilho: 13%;
+}
+.carreira-reputacao[data-nivel="3"] {
+  --reputacao-cor: #74c6ff;
+  --reputacao-luz: #c0eaff;
+  --reputacao-brilho: 17%;
+}
+.carreira-reputacao[data-nivel="4"] {
+  --reputacao-cor: #cfa0ff;
+  --reputacao-luz: #f1d7ff;
+  --reputacao-brilho: 21%;
+}
+.carreira-reputacao[data-nivel="5"] {
+  --reputacao-cor: #ffd76a;
+  --reputacao-luz: #fff3b0;
+  --reputacao-brilho: 30%;
+  border-color: color-mix(in srgb, var(--reputacao-cor) 70%, var(--linha));
 }
 .carreira-reputacao p { display: grid; gap: var(--e1); margin: 0 0 var(--e3); color: var(--texto2); }
-.carreira-reputacao strong { color: var(--ouro); font: 700 32px/1 var(--f-titulo); }
+.carreira-reputacao strong {
+  color: var(--reputacao-cor);
+  font: 700 32px/1 var(--f-titulo);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--reputacao-cor) calc(var(--reputacao-brilho) * 2), transparent);
+}
 .carreira-reputacao .barra {
   background: var(--linha);
   mask-image: repeating-linear-gradient(to right, #000 0, #000 calc(20% - 4px), transparent calc(20% - 4px), transparent 20%);
+}
+.carreira-reputacao .barra > div {
+  background: linear-gradient(180deg, var(--reputacao-luz), var(--reputacao-cor) 68%);
+}
+.carreira-reputacao[data-nivel="5"] .barra > div {
+  background: linear-gradient(105deg, #e9ab35, var(--reputacao-cor) 23%, var(--reputacao-luz) 44%, #f3b832 64%, var(--reputacao-luz));
 }
 
 .carreira-resumo {

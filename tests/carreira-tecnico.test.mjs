@@ -118,7 +118,7 @@ test('aba Carreira mostra a faixa sem a nota, os estados vazios e as metas dos r
   j.acao('go|tecnico');
   assert.match(j.html(), /<h1>Carreira<\/h1>/);
   assert.match(j.html(), /&lt;Ana&gt;/);
-  assert.match(j.html(), /Reputação <strong>Respeitado<\/strong><\/p><div class="barra/);
+  assert.match(j.html(), /class="carreira-reputacao" data-nivel="3"><p>Reputação <strong>Respeitado<\/strong><\/p><div class="barra/);
   assert.doesNotMatch(j.html(), new RegExp(`Reputação[^<]*${j.run('reputacao(tec())')}`));
   assert.match(j.html(), /Nenhum título ainda\./);
   assert.match(j.html(), /Nenhuma temporada encerrada ainda\./);
