@@ -30,7 +30,7 @@ function perfil(t) {
         ${t.demitido ? '<button type="button" class="btn sec" data-acao="go|carreira">Ver propostas de clubes</button>' : `<div class="carreira-vinculo">${clube(t.clubId)}</div>`}
       </div>
     </div>
-    <div class="carreira-reputacao"><p>Reputação <strong>${rotulo}</strong></p>${barra(nivel * 20, 'var(--ouro)')}</div>
+    <div class="carreira-reputacao" data-nivel="${nivel}"><p>Reputação <strong>${rotulo}</strong></p>${barra(nivel * 20)}</div>
   </section>`;
 }
 
