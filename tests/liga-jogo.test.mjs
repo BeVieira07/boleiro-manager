@@ -267,7 +267,7 @@ test('cada membro vê a própria carreira ao abrir uma liga antiga', async () =>
     await como(srv, id);
     await j.acao('entrarNaLiga|L1');
     assert.deepEqual(problemasNasTelas(j, ['tecnico']), []);
-    assert.match(j.html(), new RegExp(`<h2 class="t3">${nome}</h2>`));
+    assert.match(j.html(), new RegExp(`<h2 id="carreira-nome">${nome}</h2>`));
     assert.match(j.html(), new RegExp(`<h3>${titulo}</h3>`));
     assert.doesNotMatch(j.html(), new RegExp(`<h3>${outroTitulo}</h3>`));
     assert.equal(j.run('S.managers[S.atual === "a" ? "b" : "a"].carreira'), undefined);
