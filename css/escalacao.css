@@ -74,8 +74,14 @@
   .esc .banco-conteudo{inset:4px}
   .esc .banco-topo .chip,.esc .banco-topo .btn{max-width:100%;white-space:normal;padding-inline:4px}
   .esc .cb-topo{flex-wrap:wrap}
-  .esc .campo{overflow-x:auto}
-  .esc .campo .linha{min-width:220px}
+  .esc{grid-template-columns:minmax(0,1fr) clamp(108px,30vw,150px);gap:4px}
+  .esc .campo{padding-inline:2px}
+  .esc .campo .linha{gap:2px}
+  .esc .campo .carta{padding-inline:1px}
+  .esc .carta-vaga{padding-inline:2px}
+  .esc .carta-pot .estrelas{font-size:8px}
+  .esc .carta .foto-jog{max-width:100%;height:auto;aspect-ratio:1}
+  .esc .banco-topo .chips,.esc .banco-topo .acoes{min-width:0;max-width:100%}
 }
 .banco-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e3)}
 .banco-topo .acoes{display:flex;flex-wrap:wrap;gap:var(--e2)}
