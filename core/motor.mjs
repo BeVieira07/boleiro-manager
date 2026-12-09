@@ -9,6 +9,7 @@ import { atualizarConfianca } from './diretoria.mjs';
 import { jogarPreTemporada } from './estadual.mjs';
 import { bichoDe, lotadoDeEmprestimos, processLoans, wageBill } from './emprestimos.mjs';
 import { aplicarDisponibilidade, autoSlotXI, semSuspensoesPorAmarelos, slotsDe, unavailable } from './escalacao.mjs';
+import { fatorCasa, publicoDoJogo, rendaDoJogo } from './estadio.mjs';
 import { P, S, addFin, addNews, bilheteriaBase, clubById, clubDo, divOf, ehHumano, jogaNoBrasil, rodadasDaDivisao, table, tec, tecnicos, tvQuota, userClub } from './estado.mjs';
 import { adiarForma, aplicarFormaPendente } from './forma.mjs';
 import { noticiaPenaltis } from './gols-copa.mjs';
@@ -50,18 +51,20 @@ export function pickScorer(xi){
   const ws=xi.map(p=>w[p.pos]*Math.pow(p.ovr/70,2));const tot=ws.reduce((a,b)=>a+b,0);
   let x=rnd()*tot;for(let i=0;i<xi.length;i++){x-=ws[i];if(x<=0)return xi[i]}return xi[xi.length-1];
 }
-export function chancesDoJogo(ph,pa,neutro=false){
-  const lh=clamp(1.1*Math.pow(ph.att/pa.def,3)*Math.pow(ph.mid/pa.mid,0.8)*(neutro?1:1.12),0.15,4.5);
-  const la=clamp(1.1*Math.pow(pa.att/ph.def,3)*Math.pow(pa.mid/ph.mid,0.8)*(neutro?1:0.9),0.15,4.5);
+// casa (#553): peso do mando de campo pelo público do estádio (fatorCasa); 1 = a vantagem de sempre
+export function chancesDoJogo(ph,pa,neutro=false,casa=1){
+  const lh=clamp(1.1*Math.pow(ph.att/pa.def,3)*Math.pow(ph.mid/pa.mid,0.8)*(neutro?1:1+0.12*casa),0.15,4.5);
+  const la=clamp(1.1*Math.pow(pa.att/ph.def,3)*Math.pow(pa.mid/ph.mid,0.8)*(neutro?1:1-0.1*casa),0.15,4.5);
   return {h:lh,a:la};
 }
 export function simulate(g,{clubeAoVivo,cansacoNoJogo=true}={}){
   const H=clubById(g.h),A=clubById(g.a);
+  g.pub??=publicoDoJogo(g,H,A); // #550: uma vez, antes do jogo (ressimular não muda)
   const titulares=c=>g.copa&&validateLineup(c)?autoXI(c):getXI(c);
   const h=elencoDoJogo(H,titulares(H),cansacoNoJogo),a=elencoDoJogo(A,titulares(A),cansacoNoJogo);
   g.cansacoNoJogo=cansacoNoJogo;
   g.escalacoes={h,a};
-  const chances=chancesDoJogo(power(H,h),power(A,a),g.neutro);
+  const chances=chancesDoJogo(power(H,h),power(A,a),g.neutro,fatorCasa(g,H));
   g.lh=chances.h;g.la=chances.a;g.hg=0;g.ag=0;
   // Copa do Brasil continua sem lesões e cartões. Sua data compartilha a rodada com a liga.
   g.ev=g.copa?[]:[...sortearLances(h,'h'),...sortearLances(a,'a')];
@@ -161,7 +164,7 @@ export function jogarRodada({ adiarCopa = false, assistir = null, cansacoNoJogo 
     if(mine&&mine.h===uc.id&&!mine.neutro){
       const pos=table(div).findIndex(x=>x.id===uc.id);
       const bonus=S.round===0?1:pos<4?1.3:pos<10?1.1:1; // #381: sem tabela ainda, a ordem seria a alfabética
-      addFin(`Bilheteria vs ${clubById(mine.a).name}`,Math.round(bilheteriaBase(uc)*bonus*100)/100,uc);
+      addFin(`Bilheteria vs ${clubById(mine.a).name}`,Math.round(rendaDoJogo(uc,mine,bilheteriaBase(uc)*bonus)*100)/100,uc); // #552: pelo público
     }
     const wages=wageBill(uc);
     if(regular||mine)addFin('Salários do elenco',-Math.round(wages*1000)/1000,uc);
@@ -170,7 +173,7 @@ export function jogarRodada({ adiarCopa = false, assistir = null, cansacoNoJogo 
       if(gf>ga)addFin('Bicho por vitória',-bicho,uc)}
     sortearPropostas(t,uc);
   }
-  const {copa,pendente}=brasil?semSuspensoesPorAmarelos(()=>{
+  const {copa,pendente}=brasil||S.copa?semSuspensoesPorAmarelos(()=>{ // #578: a copa nacional também nos países europeus
     const copa=jogarCopa(S.round,true,cansacoNoJogo);
     const pendente=adiarCopa&&copa.some(g=>ehHumano(g.h)||ehHumano(g.a));
     if(!pendente)concluirCopa();

@@ -16,7 +16,7 @@ export function getData(){return typeof DADOS_PADRAO!=='undefined'?DADOS_PADRAO:
 
 export const dadosDoNovoJogo = pais => pais === BRASIL ? getData() : dadosEuropa;
 
-export function newGame(clubId){
+export function newGame(clubId, perfil){
   const { pais } = ui.escolhaClube;
   const dados = dadosDoNovoJogo(pais);
   if (!dados?.clubs.some(c => c.id === clubId && (pais === BRASIL ||
@@ -26,7 +26,14 @@ export function newGame(clubId){
     const t=ui.novos.find(x=>!x.clubId);if(!t){avisar('Todos os técnicos já escolheram o clube. Clique em Começar.');return}
     t.clubId=clubId;render();return;
   }
-  if(!podeCriarSave())return;criarJogo(clubId,dados,{pais});save();go('clube');
+  if(!podeCriarSave())return;
+  const jogo = criarJogo(perfil ? [{id:'local', nome:perfil.nome, clubId}] : clubId,dados,{pais});
+  if (perfil) {
+    jogo.nomeCarreira = perfil.carreira;
+    jogo.managers.local.visual = perfil.visual;
+    jogo.managers.local.nacionalidade = perfil.nacionalidade;
+  }
+  save();go('clube');
 }
 // vários técnicos no mesmo computador (#29)
 export const MAX_TECNICOS=4;

@@ -1,6 +1,6 @@
 # Front do Boleiro Manager
 
-As telas usam o tema escuro da maquete e geram HTML em `ui/*.mjs`, sem etapa de build. Os tokens e componentes comuns ficam em `css/style.css`, o campo da Escalação em `css/escalacao.css` e o acento do clube em `css/tema.css`. Em `css/clube.css` ficam o cabeçalho do Painel, as fotos e os atributos nas listas do Elenco e do Mercado e os cartões da Escolha de clube.
+As telas usam o tema escuro da maquete e geram HTML em `ui/*.mjs`, sem etapa de build. Os tokens e componentes comuns ficam em `css/style.css`, o campo da Escalação em `css/escalacao.css` e o acento do clube em `css/tema.css`. Em `css/clube.css` ficam o cabeçalho do Painel, as fotos e os atributos nas listas do Elenco e do Mercado e os cartões da Escolha de clube. O estádio e o público usam `css/estadio.css` (#550).
 
 ## Tokens (`:root` em `css/style.css`)
 
@@ -46,6 +46,9 @@ Os nomes antigos (`--panel`, `--accent`, `--danger`…) apontam para os novos e 
 | `.busca` | campo de busca com ícone. |
 | `.crest` | escudo redondo (`.m` 40 px, `.g` 68 px). `crest(c)` em `ui/partida/partida.mjs` troca pela sigla colorida se a imagem falhar. |
 | `.foto-jog` | foto do jogador (#542): a foto real (`p.photo`, só do servidor de imagens da API-Football) por cima de uma camisa em SVG na cor do clube com o número; sem foto ou se ela falhar, fica a camisa. Decorativa (`aria-hidden`), sempre com o nome ao lado. JS: `fotoJogador(p, clube)` e `camisaSvg(cor, numero)` em `ui/clube/foto.mjs`. |
+| `.estadio-card` | cartão do estádio no Painel (#550): foto (do Wikimedia Commons, com o crédito `.estadio-credito` no canto, #563; ou da API-Football) por cima de um desenho do estádio nas cores do clube (`.estadio-svg`; sem foto ou se ela falhar, fica o desenho), nome, cidade, capacidade e público em casa. `.publico-jogo`: "Estádio · público" no ao vivo e nos resultados. JS: `cartaoEstadio`, `fotoEstadioHtml` e `linhaPublico` em `ui/clube/estadio.mjs`. |
+| `.ingressos`, `.ingresso`, `.estadio-bloco` | no cartão do estádio (#552): o preço do ingresso em três botões (`aria-pressed`), cada um com o público e a renda que o próximo jogo em casa teria com aquele preço, e a reforma do estádio na mesma tabela Agora × próximo nível da base, com confirmação. JS: `ingressoEstadio` e `reformarNoEstadio` em `ui/clube/estadio.mjs` (na liga vão por `mercadoLiga`). |
+| `.vivo-intro`, `.gol-festa`, `.mapa-torcida` | animações do ao vivo (#551): entrada no estádio antes do apito (foto, escudos, público contando; clicar pula; o relógio espera em `tick`), faixa do gol nas cores de quem marcou com confete (decorativa, `pointer-events:none`, some em 2,2 s) e torcida em volta do mini campo, mais cheia com a ocupação e ondulando no gol. JS em `ui/partida/festa.mjs`. Só ligam com `animacoesLigadas()`: opção "Animações" das Configurações (desligada põe `.sem-animacao` no `<html>`) e sem o "reduzir movimento" do sistema; sem `matchMedia` (testes), desligadas. |
 | `.setores` | força por setor (ATA, MEI, DEF) e condição em números grandes com barra (#542). JS: `setoresHtml(power(uc), xi)` em `ui/clube/escalacao.mjs`. |
 
 ## Ícones

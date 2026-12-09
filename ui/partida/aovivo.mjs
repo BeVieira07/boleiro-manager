@@ -7,7 +7,7 @@
    #267: mata-mata empatado no fim (volta da copa, final do estadual) segue para a disputa de pênaltis, uma cobrança por vez. */
 import { estatisticas, minutoDoTempo, placarNoMinuto, tabelaGrupoNoMinuto, tabelaNoMinuto, ultimoLance } from '../../core/aovivo.mjs';
 import { nomeData, penaltiDaFinal } from '../../core/estadual.mjs';
-import { COPA, copaNaRodada, penaltiDaCopa } from '../../core/copa.mjs';
+import { copaNaRodada, nomeCopa, penaltiDaCopa, pernaTxt, temJogo } from '../../core/copa.mjs';
 import { NOMES_ALVOS_PENALTI, baterNaDisputa, batedoresDaVez, forcaPenalti, ladoDaVez, novaDisputa, placarAte, placarPenaltis, resultadoDisputa, vencedorPenaltis } from '../../core/penaltis.mjs';
 import { timesDaVolta } from '../../core/gols-copa.mjs';
 import { ESTILOS, MODOS, mudarTatica, recobrarPenalti, ressimularDepois, taticaUser } from '../../core/taticas.mjs';
@@ -24,6 +24,8 @@ import { save, ui } from '../estado.mjs';
 import { mostrarJanelaExpulsao, novaPausa, novoAvisoExpulsao, ocultarJanelaExpulsao, resumoExpulsao, validarRascunhoExpulsao } from './expulsao.mjs';
 import { icone } from '../icones.mjs';
 import { htmlMapa, limparMapa, pintarMapa } from './mapa.mjs';
+import { INTRO_MS, animacoesLigadas, comemorarGol, contarPublico, htmlIntro } from './festa.mjs';
+import { linhaPublico } from '../clube/estadio.mjs';
 import { DURACAO, EVENTO, crest, itemEvento, marcador, minTela, textoEvento } from './partida.mjs';
 import { DURACAO_COBRANCA, htmlCobranca } from './penalti-animacao.mjs';
 import { pararSons, prepararSons, tocar, volumeSom } from './som.mjs';
@@ -93,7 +95,7 @@ export function iniciarReplaysDaRodada(games, copa, done, opcoes = {}) {
   const liga = games.find(meu), jogoCopa = copa.find(meu);
   const abrirCopa = jogoCopa && verAoVivo(jogoCopa) && (() => iniciarVivo(copa, jogoCopa, done, opcoes));
   if (liga && verAoVivo(liga)) {
-    iniciarVivo(games, liga, abrirCopa || done, { ...opcoes, proximo: abrirCopa ? COPA : null });
+    iniciarVivo(games, liga, abrirCopa || done, { ...opcoes, proximo: abrirCopa ? nomeCopa() : null });
   } else if (abrirCopa) abrirCopa();
   else done();
 }
@@ -111,8 +113,10 @@ export function iniciarVivo(jogos, meu, done, { replay = false, rodada = S.round
     uc.lineup = [...v.xi1]; uc.formation = v.f1;
   }
   ui.tvAoVivo = replay ? null : { g: meu, min: () => v.min };
+  if (!replay && minuto == null && animacoesLigadas()) v.intro = { inicio: performance.now() }; // #551: entrada no estádio
   prepararSons(); // #346: as gravações da torcida só são baixadas quando há jogo ao vivo
   go('aovivo');
+  if (v.intro) contarPublico(v, () => ui.vivo === v);
   v.timer = setInterval(() => tick(v), v.msPorMinuto); // #106
   v.timer.unref && v.timer.unref();
 }
@@ -141,6 +145,7 @@ function abrirExpulsaoPendente(v) {
 }
 function tick(v) {
   if (ui.vivo !== v || v.S !== S) { clearInterval(v.timer); if (ui.vivo === v) encerrarVivo(); return }
+  if (v.intro) { if (performance.now() - v.intro.inicio < INTRO_MS) return; fecharIntro(v) } // #551: o relógio espera a entrada
   if (pausaExpulsao(v)) return;
   if (v.escolhaPen) return; // #292: esperando o técnico escolher batedor e canto
   if (v.cobranca) {
@@ -248,8 +253,12 @@ export function avAba(a) { if (ui.vivo && ABAS[a]) { ui.vivo.aba = a; render() }
 export function avDiv(d) { if (ui.vivo) { ui.vivo.div = d; paineis(ui.vivo) } }
 export function avComp(c) { if (ui.vivo) { ui.vivo.comp = c; paineis(ui.vivo) } }
 export function avUf(uf) { if (ui.vivo) { ui.vivo.uf = uf; paineis(ui.vivo) } }
+/** #551: fecha a entrada no estádio (acabou o tempo, clicou em Pular ou pulou para o fim). */
+function fecharIntro(v) { v.intro = null; el('av-intro')?.remove() }
+export function avPularIntro() { const v = ui.vivo; if (v?.intro) fecharIntro(v) }
 export function avPular() {
   const v = ui.vivo; if (!v || v.fim || pausaExpulsao(v)) return;
+  if (v.intro) fecharIntro(v);
   v.min = DURACAO; v.pausado = false; v.pulou = true;
   pararSons(); // #344: pular para o fim é sem som
   v.cobranca = null; v.filaCobrancas = []; v.escolhaPen = null;
@@ -435,6 +444,12 @@ function pintar(v) {
     const txt = `${p.h} x ${p.a}`;
     if (n.textContent !== txt) { n.textContent = txt; if (n.classList) { n.classList.remove('pulsa'); void n.offsetWidth; n.classList.add('pulsa') } }
   }
+  // #551: gol novo enquanto o jogo anda (não no "pular para o fim"): faixa com o autor, confete e a torcida festejando
+  const antes = v.placarVisto; v.placarVisto = p;
+  if (antes && !v.pulou && (p.h > antes.h || p.a > antes.a)) {
+    const side = p.h > antes.h ? 'h' : 'a', gol = v.g.ev.filter(e => e.t === 'gol' && e.side === side && e.m <= minTela(v)).at(-1);
+    comemorarGol(v, side, gol?.name);
+  }
   const c = el('lclk'), b = el('lbar'), f = el('lfeed'), m = el('lmarcas'), est = el('lest'), ult = el('lult');
   if (c) c.textContent = relogio(v);
   if (est) est.innerHTML = htmlEst(v);
@@ -485,7 +500,7 @@ function htmlControles(v) {
 }
 
 const torneioDoVivo = v => v.estadual != null && S.estaduais ? S.estaduais.torneios.find(t => t.uf === v.g.uf) : null;
-const faseCopa = c => `${COPA} · ${c.nome} (${c.volta ? 'volta' : 'ida'})`;
+const faseCopa = c => `${nomeCopa()} · ${c.nome}${pernaTxt(c)}`;
 const competicao = v => { const tor = torneioDoVivo(v); return v.g.copa ? faseCopa(v.g.copa) : tor ? `${tor.nome} · ${nomeData(tor, v.estadual)}` : `${DIVS[divOf(userClub())] || 'Campeonato'} · ${v.g.playoff || 'Rodada ' + (v.rodada + 1)}` };
 const agregadoDoJogo = g => g.copa?.ida || (!g.neutro && g.agregado);
 function textoAgregado(v) {
@@ -501,6 +516,7 @@ function htmlCab(v) {
   const H = clubById(v.g.h), A = clubById(v.g.a), p = placarNoMinuto(v.g, minTela(v)), { marcas } = lances(v);
   const lado = (c, cls) => `<div class="placar-time ${cls}">${crest(c, 'g')}<b>${esc(c.name)}</b></div>`;
   return `<div class="cab-jogo"><div class="cab-topo"><span class="sobretitulo">${esc(competicao(v))}</span><span class="relogio" id="lclk" aria-live="off">${relogio(v)}</span></div>
+    ${linhaPublico(v.g, 'publico-jogo cab-publico')}
     <div class="placar">${lado(H, 'casa')}<div class="placar-centro"><div class="placar-num" id="lsc" aria-live="polite">${p.h} x ${p.a}</div></div>${lado(A, 'fora')}</div>
     ${agregadoDoJogo(v.g) ? `<p class="muted" id="av-agregado">${esc(textoAgregado(v))}</p>` : ''}
     <div class="vivo-cobranca" id="av-cobranca" role="status" aria-live="polite" aria-atomic="true">${htmlCobrancaAtual(v)}</div>
@@ -536,14 +552,15 @@ function htmlRodadaEstadual(v) {
 }
 function htmlRodada(v) {
   if (v.estadual != null) return htmlRodadaEstadual(v);
-  if (v.g.copa) return `<h2 class="t3">Jogos da ${COPA}</h2>${listaJogos([...v.jogos].sort(meusPrimeiro(userClub().id)), v, userClub().id)}`;
+  if (v.g.copa) return `<h2 class="t3">Jogos da ${nomeCopa()}</h2>${listaJogos([...v.jogos].sort(meusPrimeiro(userClub().id)), v, userClub().id)}`;
   const me = userClub().id, copa = copaNaRodada(v.rodada), comp = copa && v.comp === 'copa' ? 'copa' : 'liga';
-  const comps = copa ? `<div class="chips abas" role="group" aria-label="Competição">${chip('Campeonato', 'avComp|liga', comp === 'liga')}${chip(COPA, 'avComp|copa', comp === 'copa')}</div>` : '';
+  const comps = copa ? `<div class="chips abas" role="group" aria-label="Competição">${chip('Campeonato', 'avComp|liga', comp === 'liga')}${chip(nomeCopa(), 'avComp|copa', comp === 'copa')}</div>` : '';
   if (comp === 'copa') {
     const fase = S.copa.fases[copa.fase];
-    const aJogar = j => `<li class="jogo${j.h === me || j.a === me ? ' meu' : ''}"><span class="jogo-time casa">${esc(clubById(j.h).name)} ${crest(clubById(j.h))}</span><span class="jogo-placar"><span class="muted">x</span></span><span class="jogo-time fora">${crest(clubById(j.a))} ${esc(clubById(j.a).name)}</span></li>`;
-    const lista = v.fim || !fase ? jogosCopa(v.rodada) : `<section class="fase-copa"><div class="card-topo"><h2 class="t3">${COPA} · ${copa.nome} (${copa.volta ? 'volta' : 'ida'})</h2></div>
-      <p class="muted">O resultado da copa aparece quando a rodada termina.</p><ul class="jogos">${[...fase.jogos].sort(meusPrimeiro(me)).map(aJogar).join('')}</ul></section>`;
+    const aJogar = j => { const [c, f] = (copa.unico ? [j.a, j.h] : [j.h, j.a]).map(clubById); // #578: no jogo único, o mandante (a) à esquerda
+      return `<li class="jogo${j.h === me || j.a === me ? ' meu' : ''}"><span class="jogo-time casa">${esc(c.name)} ${crest(c)}</span><span class="jogo-placar"><span class="muted">x</span></span><span class="jogo-time fora">${crest(f)} ${esc(f.name)}</span></li>` };
+    const lista = v.fim || !fase ? jogosCopa(v.rodada) : `<section class="fase-copa"><div class="card-topo"><h2 class="t3">${nomeCopa()} · ${copa.nome}${pernaTxt(copa)}</h2></div>
+      <p class="muted">O resultado da copa aparece quando a rodada termina.</p><ul class="jogos">${fase.jogos.filter(temJogo).sort(meusPrimeiro(me)).map(aJogar).join('')}</ul></section>`;
     return `<h2 class="t3">Outros jogos</h2>${comps}${lista}`;
   }
   const gs = v.jogos.filter(g => divOf(clubById(g.h)) === v.div).sort(meusPrimeiro(me));
@@ -576,7 +593,7 @@ export function vAoVivo() {
   if (!v || v.S !== S) return `<p class="muted">Nenhum jogo em andamento.</p><button class="btn sec" data-acao="go|clube">Painel do clube</button>`;
   v.sig = soma(v, minTela(v));
   return `<div class="vivo" id="vivo" data-aba="${v.aba}">
-    <section class="vivo-cab card" aria-label="Seu jogo">${htmlCab(v)}<div id="av-exp-resumo">${resumoExpulsao(v)}</div></section>
+    <section class="vivo-cab card" aria-label="Seu jogo">${v.intro ? htmlIntro(v) : ''}${htmlCab(v)}<div id="av-exp-resumo">${resumoExpulsao(v)}</div></section>
     <div class="chips vivo-abas" role="group" aria-label="Área da tela">${Object.entries(ABAS).map(([k, r]) => chip(v.g.copa && k === 'classif' ? 'Chaveamento' : r, `avAba|${k}`, v.aba === k)).join('')}</div>
     <section class="vivo-meu" aria-label="Seu time">${htmlMeu(v)}</section>
     <section class="vivo-rodada" id="av-rodada" aria-label="Jogos da rodada">${htmlRodada(v)}</section>

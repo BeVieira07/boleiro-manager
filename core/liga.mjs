@@ -3,17 +3,18 @@
    com as escolhas de cada técnico. Puro (sem rede nem DOM), para ser testado no Node e rodar igual no Deno.
    Atenção: usa o estado global do core (S). Quem chama precisa fazer usarEstado -> regra -> JSON.stringify(S)
    num bloco síncrono, sem await no meio (várias requisições podem dividir o mesmo processo). */
-import { assinarContratoBase, escolherFocoBase, escolherRegiaoBase, investirBase, promoverDaBase, venderDaBase } from './base.mjs';
+import { assinarContratoBase, escolherFocoBase, investirBase, promoverDaBase, venderDaBase } from './base.mjs';
 import { escolherClube, fecharPassagem, gerarPropostas, pedirDemissao, recusarClubes } from './carreira.mjs';
 import { renovarContrato, renovarTodos } from './contratos.mjs';
 import { emprestarParaRodar, emprestimoJa, exercerOpcaoCompra, proporEmprestimo } from './emprestimos.mjs';
 import { definirCantos, definirCobradores, unavailable } from './escalacao.mjs';
+import { escolherIngresso, reformarEstadio } from './estadio.mjs';
 import { RODADA_ESTADUAL } from './estadual.mjs';
 import { BANCO_MAX } from './lances.mjs';
 import { contratarOlheiro, dispensarDoRelatorio, trazerDoRelatorio } from './olheiros.mjs';
 import { P, S, addNewsTodos, clubById, clubDo, criarJogo, ehHumano, tec, tecnicos, usarTecnico, userClub } from './estado.mjs';
 import { migrarSave } from './versao.mjs';
-import { aceitarOferta, alternarEmprestimo, alternarVenda, comprarJa, proporCompra, recusarOferta, venderJa } from './mercado.mjs';
+import { aceitarOferta, alternarEmprestimo, alternarVenda, comprarJa, proporCompra, recusarOferta, responderContraCompra, venderJa } from './mercado.mjs';
 import { autoXI, jogarRodada, titularesPossiveis, validateLineup } from './motor.mjs';
 import { fecharTemporada, iniciarTemporada } from './partida.mjs';
 import { aceitarProposta, cancelarProposta, contraproposta, proporTecnico, recusarProposta } from './propostas.mjs';
@@ -103,7 +104,9 @@ const meu = (pid, uc) => P[pid] && P[pid].clubId === uc.id ? null : invalido;
 // #142: só pedir emprestado da lista de um clube da IA; o técnico empresta os dele pondo-os na lista (alternarEmprestimo)
 const emprestimoLiga = (a, uc) => daIA(a.pid, uc) || proporEmprestimo({ pid: a.pid });
 const MERCADO = {
-  compra: (a, uc) => daIA(a.pid, uc) || proporCompra(a.pid, Number(a.valor), { comContraproposta: false }),
+  compra: (a, uc) => daIA(a.pid, uc) || proporCompra(a.pid, Number(a.valor), { guardar:true }),
+  aceitarContraCompra: a => responderContraCompra(a.id,true),
+  recusarContraCompra: a => responderContraCompra(a.id,false),
   comprarJa: (a, uc) => daIA(a.pid, uc) || comprarJa(a.pid),
   venderJa: (a, uc) => meu(a.pid, uc) || venderJa(a.pid),
   alternarVenda: (a, uc) => meu(a.pid, uc) || alternarVenda(a.pid),
@@ -118,7 +121,8 @@ const MERCADO = {
   promoverBase: a => promoverDaBase(String(a.pid)), // #50: só acha jogador da base do próprio clube
   venderBase: a => venderDaBase(String(a.pid)),
   investirBase: () => investirBase(), // #490
-  regiaoBase: a => escolherRegiaoBase(String(a.regiao)), // #491
+  ingresso: a => escolherIngresso(String(a.ingresso)), // #552
+  reformarEstadio: () => reformarEstadio(),
   contratarOlheiro: a => contratarOlheiro({ n: a.n, temporadas: a.temporadas, pos: a.pos, liga: a.liga }), // #531: conferido lá
   trazerRelatorio: a => trazerDoRelatorio(String(a.id)),
   dispensarRelatorio: a => dispensarDoRelatorio(String(a.id)),

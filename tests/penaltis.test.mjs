@@ -75,6 +75,7 @@ test('Copa do Brasil: cobram os que terminaram em campo, a troca ao vivo vale, e
   const sai = j.run(`(()=>{const g=S.copa.pendente.jogos[0];return escalacaoNoMinuto(g,'${lado}',80).xi.find(id=>id&&P[id].pos==='A'||id&&P[id].pos==='M')})()`);
   const troca = j.run(`(()=>{const g=S.copa.pendente.jogos[0],entra=banco(g,80).find(x=>!x.motivo&&x.p.pos!=='G').p.id;return substituir(g,80,'${sai}',entra)})()`);
   assert.ok(!troca.erro, troca.erro);
+  j.run('(()=>{const g=S.copa.pendente.jogos[0];g.ev=g.ev.filter(e=>e.t!=="gol");g.hg=0;g.ag=0})()'); // a troca refaz o fim do jogo: segue empatado
   const pen = JSON.parse(j.run('JSON.stringify(penaltiDaCopa(S.copa.pendente.jogos[0],2))'));
   assert.ok(pen.cob.length >= 6, 'pelo menos três cobranças de cada lado');
   const emCampo = j.run(`(()=>{const g=S.copa.pendente.jogos[0];return [...escalacaoNoMinuto(g,'h',93).xi,...escalacaoNoMinuto(g,'a',93).xi].filter(Boolean)})()`);

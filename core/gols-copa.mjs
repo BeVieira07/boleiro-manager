@@ -5,6 +5,7 @@ import { escalacaoNoMinuto } from './lances.mjs';
 import { chancesDoJogo, pickScorer, power } from './motor.mjs';
 import { disputarPenaltis, textoPenalti, timeNaDisputa } from './penaltis.mjs';
 import { golsSegmento, taticaDe } from './taticas.mjs';
+import { fatorCasa, publicoDoJogo } from './estadio.mjs';
 import { poisson } from './utils.mjs';
 
 const NEUTRA = { estilo: 'equilibrado', modo: 'equilibrado' };
@@ -25,20 +26,21 @@ function sortearAutores(tor, clube, candidatos, gols) {
 /** Simula uma partida de copa em tempo normal e aplica a forma a partir dos autores e titulares dela. */
 export function jogarPartidaCopa(tor, H, A, { neutro = false, continental = false, cansacoNoJogo = true } = {}) {
   const ph = forca(H), pa = forca(A);
-  const ch = chancesDoJogo(ph, pa, neutro);
+  const pub = publicoDoJogo({ h: H.id, a: A.id, continental, final: neutro }, H, A), casa = fatorCasa({ h: H.id, pub }, H); // #553
+  const ch = chancesDoJogo(ph, pa, neutro, casa);
   const tatica = (c, adv, pc, pv) => continental && !ehHumano(c) ? NEUTRA : taticaDe(c, adv, pc, pv);
   const th = tatica(H, A, ph, pa), ta = tatica(A, H, pa, ph);
-  const chances = cansacoNoJogo ? chancesComCansaco(H, A, ph, pa, th, ta, neutro) : null;
+  const chances = cansacoNoJogo ? chancesComCansaco(H, A, ph, pa, th, ta, neutro, casa) : null;
   const total = chances ?? golsSegmento(ch.h, ch.a, th, ta, 1, MINUTOS_JOGO);
   const mandantes = ph.xi.length ? ph.xi : H.players, visitantes = pa.xi.length ? pa.xi : A.players;
   const hg = mandantes.length ? poisson(total.h) : 0, ag = visitantes.length ? poisson(total.a) : 0;
   const autores = { h: sortearAutores(tor, H, mandantes, hg), a: sortearAutores(tor, A, visitantes, ag) };
-  const g = { h: H.id, a: A.id, hg, ag, autores };
+  const g = { h: H.id, a: A.id, hg, ag, autores, pub };
   atualizarForma([g], id => (id === H.id ? ph : pa).xi.map(p => p.id));
   return g;
 }
 
-function chancesComCansaco(H, A, ph, pa, th, ta, neutro) {
+function chancesComCansaco(H, A, ph, pa, th, ta, neutro, casa = 1) {
   const desgaste = (c, p, fad) => clubById(c.id) && p.xi.some(jogador =>
     perdaPorEnergia(energiaNoJogo(jogador, MINUTOS_JOGO, energiaDe(jogador), fad)) > perdaPorEnergia(energiaDe(jogador)));
   const fh = fadDe(H), fa = fadDe(A);
@@ -49,7 +51,7 @@ function chancesComCansaco(H, A, ph, pa, th, ta, neutro) {
   // Nas copas sem lances, soma os gols esperados dos trechos antes de sortear o placar.
   for (let de = 1; de <= MINUTOS_JOGO; de += TRECHO_CANSACO) {
     const ate = Math.min(de + TRECHO_CANSACO - 1, MINUTOS_JOGO), meio = (de + ate - 1) / 2;
-    const { h: lh, a: la } = chancesDoJogo(h ? calcular(H, fh, meio) : ph, a ? calcular(A, fa, meio) : pa, neutro);
+    const { h: lh, a: la } = chancesDoJogo(h ? calcular(H, fh, meio) : ph, a ? calcular(A, fa, meio) : pa, neutro, casa);
     const trecho = golsSegmento(lh, la, th, ta, de, ate);
     total.h += trecho.h;
     total.a += trecho.a;

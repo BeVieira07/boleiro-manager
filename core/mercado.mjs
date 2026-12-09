@@ -20,7 +20,10 @@ export function movePlayer(p,to,emprestimo=false){
   p.number=camisaNoElenco(to,p);to.players.push(p);p.clubId=to.id;p.listed=false; // #416: camisa única no clube novo
   delete p.emprestar;if(!emprestimo)novoContrato(p);
   if(!emprestimo&&p.formadoEm===from.id)addNews(`💔 ${p.name}, cria da casa, deixou o ${from.name} rumo ao ${to.name}.`,from.id); // #496
-  for(const t of tecnicos())t.offers=t.offers.filter(o=>o.pid!==p.id);
+  for(const t of tecnicos()){
+    t.offers=t.offers.filter(o=>o.pid!==p.id);
+    if(t.contrasCompra)t.contrasCompra=t.contrasCompra.filter(o=>o.pid!==p.id);
+  }
   // #410: o clube do técnico não ganha jogador de graça ao vender; #355: o europeu é refeito dos dados a cada jogo aberto, os gerados sumiriam
   if(!ehHumano(from)&&!ehEuropaDoMercado(from))ensureSquad(from);
 }
@@ -103,9 +106,29 @@ function abrirContraproposta(p,seller,uc,pedido){
 }
 
 // A liga continua com a resposta original. No jogo local, só a recusa pode gerar contraproposta.
-export function proporCompra(pid,amt,{comContraproposta=true}={}){
+export function contrasDeCompra(){
+  return (tec().contrasCompra || []).filter(o => o.ano === S.season && S.round <= o.ate && o.comprador === userClub().id);
+}
+
+export function responderContraCompra(id, aceitar){
+  const abertas = contrasDeCompra(), o = abertas.find(x => x.id === id);
+  if (!o) return {erro:'Esta contraproposta não está mais disponível.'};
+  if (aceitar) {
+    const p = P[o.pid], vendedor = clubeDe(o.vendedor);
+    if (!p || !vendedor || p.clubId !== vendedor.id || crucial(p,vendedor)) return {erro:'O clube já não pode liberar este jogador.'};
+    const erro = podeProporCompra(p.id,{imediata:true});
+    if (erro) return {erro};
+    if (userClub().balance < o.valor) return {erro:'Caixa insuficiente para aceitar a contraproposta.'};
+    return fecharCompra(p,vendedor,userClub(),o.valor,3);
+  }
+  tec().contrasCompra = abertas.filter(x => x !== o);
+  return {ok:true,msg:'Contraproposta recusada.'};
+}
+
+export function proporCompra(pid,amt,{comContraproposta=true,guardar=false}={}){
   const e=podeProporCompra(pid);if(e)return {erro:e};
   const p=P[pid],seller=clubeDe(p.clubId),uc=userClub();
+  if(guardar && contrasDeCompra().some(o=>o.pid===pid))return {erro:'Já existe uma resposta para este jogador em Mercado → Contrapropostas.'};
   if(!(amt>0))return {erro:'Valor inválido.'};
   if(amt>uc.balance)return {erro:'Caixa insuficiente.'};
   p.bidRound=rodadaDaProposta();
@@ -123,6 +146,14 @@ export function proporCompra(pid,amt,{comContraproposta=true}={}){
   const msg=`${seller.name} recusou a proposta.`;
   if(!comContraproposta)return {ok:false,msg};
   if(entreMelhores(p,seller))return {ok:false,msg:`${seller.name} recusou: ${p.name} é peça importante do clube.`};
+  if(guardar){
+    const oferta = precoDaContraproposta(p,seller,pedido);
+    const contra = {...oferta,id:pid+'_'+S.season+'_'+S.round,pid,comprador:uc.id,vendedor:seller.id,
+      jogador:p.name,clube:seller.name,lance:amt,ano:S.season,ate:Math.min(S.round+2,S.fixtures.length-1)};
+    contra.ate = Math.max(S.round,contra.ate);
+    tec().contrasCompra = [contra,...contrasDeCompra()];
+    return {ok:false,msg:seller.name+' enviou uma contraproposta. Veja em Mercado → Contrapropostas.'};
+  }
   return {ok:false,msg,contra:abrirContraproposta(p,seller,uc,pedido)};
 }
 export function comprarJa(pid){

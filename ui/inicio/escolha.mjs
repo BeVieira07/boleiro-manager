@@ -6,9 +6,10 @@ import { clamp, esc, money, norm } from '../../core/utils.mjs';
 import { chip } from '../componentes.mjs';
 import { MAX_TECNICOS, dadosDoNovoJogo, newGame, ui } from '../estado.mjs';
 import { icone } from '../icones.mjs';
+import { VISUAIS_TREINADOR, retratoTreinador } from '../visual-treinador.mjs';
 import { crest } from '../partida/partida.mjs';
 import { temaDoClube } from '../tema.mjs';
-import { carregarDadosEuropa, render } from '../telas.mjs';
+import { carregarDadosEuropa, go, render } from '../telas.mjs';
 
 const UF = {
   AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará',
@@ -155,9 +156,79 @@ function painelTecnicos(clubes) {
   </details>`;
 }
 
+export function configurarCarreira(id) {
+  const escolha = ui.escolhaClube;
+  if (ui.novos.length || !clubesPreparados(escolha.pais).some(c => c.id === id)) return;
+  escolha.id = id;
+  escolha.etapa = 'perfil';
+  escolha.perfil ??= { carreira: '', nome: '', visual: 'curto', nacionalidade: 'Brasileira' };
+  go('inicio');
+}
+
+export function editarPerfilCarreira(campo, valor) {
+  const { perfil, etapa } = ui.escolhaClube;
+  if (etapa !== 'perfil') return;
+  if (campo === 'visual' && Object.hasOwn(VISUAIS_TREINADOR, valor)) perfil.visual = valor;
+  if (['nome', 'carreira', 'nacionalidade'].includes(campo)) perfil[campo] = valor.slice(0, 60);
+}
+
+export function reverContrato() {
+  const escolha = ui.escolhaClube;
+  if (escolha.etapa !== 'perfil') return;
+  for (const campo of ['carreira', 'nome', 'nacionalidade']) {
+    escolha.perfil[campo] = escolha.perfil[campo].trim();
+    if (!escolha.perfil[campo]) {
+      const input = document.getElementById('perfil-' + campo);
+      if (input) { input.value = ''; input.focus(); input.reportValidity?.() }
+      return;
+    }
+  }
+  escolha.etapa = 'contrato';
+  go('inicio');
+}
+
+export function voltarEtapaCarreira() {
+  const escolha = ui.escolhaClube;
+  escolha.etapa = escolha.etapa === 'contrato' ? 'perfil' : 'clube';
+  go('inicio');
+}
+
+export function assinarCarreira() {
+  const { etapa, id, perfil } = ui.escolhaClube;
+  if (ui.view === 'inicio' && etapa === 'contrato') newGame(id, perfil);
+}
+
+function etapasCarreira(atual) {
+  return `<ol class="escolha-etapas">${['Escolha o clube', 'Perfil do treinador', 'Assinatura'].map((nome, i) =>
+    `<li${i === atual ? ' aria-current="step"' : ''}>${nome}</li>`).join('')}</ol>`;
+}
+
+function perfilCarreira(c, clubes) {
+  const { perfil, etapa } = ui.escolhaClube, contrato = etapa === 'contrato';
+  const campo = (id, label) => `<label>${label}<input id="perfil-${id}" required maxlength="60" value="${esc(perfil[id])}" data-digitar="editarPerfilCarreira|${id}"></label>`;
+  return `<div class="escolha"><header class="escolha-topo">
+    <button type="button" class="btn fantasma" data-acao="voltarEtapaCarreira">${icone('voltar')}${contrato ? 'Editar perfil' : 'Escolher outro clube'}</button>
+    ${etapasCarreira(contrato ? 2 : 1)}</header>
+    <div class="escolha-corpo carreira-entrada"><section class="card">
+      <div class="escolha-nome">${crest(c, 'g')}<div><p class="muted">${esc(c.name)}</p><h1>${contrato ? 'Contrato de treinador' : 'Perfil do treinador'}</h1></div></div>
+      ${contrato ? `<p>Na carreira <b>${esc(perfil.carreira)}</b>, <b>${esc(perfil.nome)}</b> assume o comando do <b>${esc(c.name)}</b>.</p>
+        <p>Nacionalidade: ${esc(perfil.nacionalidade)}</p>
+        <p>Objetivo da diretoria: ${esc(expectativa(c, clubes))} e fechar a temporada com caixa positivo.</p>
+        <div class="carreira-assinatura">${retratoTreinador(perfil.visual)}<div><small>Assinatura do treinador</small><strong>${esc(perfil.nome)}</strong></div></div>
+        <button type="button" class="btn" data-acao="assinarCarreira">Assinar e começar temporada</button>` :
+        `${campo('carreira', 'Nome da carreira')}
+        <fieldset><legend>Visual do treinador</legend><div class="carreira-visuais">${Object.keys(VISUAIS_TREINADOR).map(id =>
+          `<label><input class="sr" type="radio" name="visual" value="${id}" data-mudar="editarPerfilCarreira|visual"${perfil.visual === id ? ' checked' : ''}>${retratoTreinador(id)}<span class="visual-selecionado" aria-hidden="true">${icone('ok', { tam: 14 })}</span></label>`).join('')}</div></fieldset>
+        ${campo('nome', 'Nome do treinador')}
+        ${campo('nacionalidade', 'Nacionalidade')}
+        <button type="button" class="btn" data-acao="reverContrato">Revisar contrato</button>`}
+    </section></div></div>`;
+}
+
 export function vInicio() {
   const { pais, serie, busca, ordem, id } = ui.escolhaClube;
   const clubes = clubesPreparados(pais);
+  if (['perfil', 'contrato'].includes(ui.escolhaClube.etapa)) return perfilCarreira(clubes.find(c => c.id === id), clubes);
   const series = divsOf(clubes);
   const ativa = series.includes(serie) ? serie : series[0];
   const rotuloBusca = pais === BRASIL ? 'Buscar clube ou estado' : 'Buscar clube';
@@ -172,8 +243,8 @@ export function vInicio() {
     <header class="escolha-topo">
       <button type="button" class="btn fantasma" data-acao="go|menu">${icone('voltar')}Tela inicial</button>
       <img src="img/logo/simbolo.svg" alt="Boleiro Manager" width="28" height="28">
-      <ol class="escolha-etapas"><li aria-current="step">Escolha o clube</li><li>Comece a temporada</li></ol>
-      ${!varios ? `<div class="escolha-confirmar">${atual ? `<span class="escolha-resumo">${crest(atual)}<span><b>${esc(atual.name)}</b><small class="muted">Força ${atual.strength} · ${esc(expectativa(atual, clubes))}</small></span></span>` : ''}<button type="button" class="btn botao-jogar" ${atual ? `data-acao="newGame|${esc(atual.id)}"` : 'disabled'}>${icone('play')}Começar temporada</button></div>` : ''}
+      ${varios ? '' : etapasCarreira(0)}
+      ${!varios ? `<div class="escolha-confirmar">${atual ? `<span class="escolha-resumo">${crest(atual)}<span><b>${esc(atual.name)}</b><small class="muted">Força ${atual.strength} · ${esc(expectativa(atual, clubes))}</small></span></span>` : ''}<button type="button" class="btn botao-jogar" ${atual ? `data-acao="configurarCarreira|${esc(atual.id)}"` : 'disabled'}>${icone('play')}Continuar</button></div>` : ''}
     </header>
     <div class="escolha-corpo">
       <h1>Escolha seu clube</h1><p class="muted">Escolha o país, a divisão e o clube que você quer comandar.</p>

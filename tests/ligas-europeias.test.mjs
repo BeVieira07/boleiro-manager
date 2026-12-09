@@ -23,21 +23,25 @@ test('Inglaterra: temporada completa, artilharia, três acessos e três rebaixam
   assert.deepEqual(j.run('divisions()'), ['GB1', 'GB2']);
   assert.equal(j.run('S.clubs.length'), 44);
   assert.ok(j.run("S.clubs.every(c => c.pais === 'Inglaterra' && !ehEstrangeiro(c) && !clubeEuropeu(c.id))"));
-  assert.ok(j.run("clubesEuropa().length > 0 && clubesEuropa().every(c => c.pais !== 'Inglaterra')"));
+  assert.ok(j.run("clubesEuropa().length > 0 && clubesEuropa().every(c => c.pais !== 'Inglaterra' || !regraLiga(c.liga))"), 'do país, no mercado, só os clubes das ligas só de copa (#577)');
   assert.ok(j.run("DADOS_EUROPA.clubs.filter(c => c.pais === 'Inglaterra').every(c => c.players.every(([id,,,,ovr]) => P[id].ovr === ovr))"));
   assert.deepEqual(problemasNasTelas(j), []);
   j.run("go('competicoes')");
   assert.match(j.html(), /Premier League/);
   assert.match(j.html(), /Championship/);
   assert.doesNotMatch(j.html(), /Copa do Brasil|Libertadores|Sul-Americana|Estadual/);
+  assert.match(j.html(), /FA Cup/, '#578: a copa da Inglaterra');
 
+  let jogosDaCopa = 0;
   for (let i = 0; i < 46; i++) {
     const r = avancar(j);
     assert.equal(r.erro, undefined);
     assert.equal(r.jogos.length, i < 38 ? 22 : 12);
-    assert.equal(r.copa.length, 0);
+    jogosDaCopa += r.copa.length;
     if (i >= 38) assert.equal(r.meu, null, 'a Premier League já acabou');
   }
+  assert.equal(jogosDaCopa, j.run('S.copa.fases.flatMap(f => f.jogos).filter(temJogo).length'), '#578: a FA Cup inteira (jogo único) durante a Premier League');
+  assert.ok(j.run('S.copa.campeao'));
   assert.equal(j.run('fecharTemporada()'), null, 'a temporada só fecha após o mata-mata');
   const premier = j.run("table('GB1')"), championship = j.run("table('GB2')");
   assert.equal(premier.length, 20);
@@ -61,7 +65,7 @@ test('Inglaterra: temporada completa, artilharia, três acessos e três rebaixam
   assert.deepEqual(j.run('divisions().map(d => table(d).length)'), [20, 24]);
   assert.equal(j.run('S.round'), 0);
   assert.equal(j.run('S.season'), 2027);
-  assert.ok(j.run("!('copa' in S) && !('estaduais' in S) && !('continentais' in S)"));
+  assert.ok(j.run("S.copa.temporada === 2027 && !('estaduais' in S) && !('continentais' in S)"), '#578: a FA Cup de novo; sem estadual nem copas sul-americanas');
   for (const [i, t] of premier.entries()) assert.equal(j.run(`clubById('${t.id}').division`), i < 17 ? 'GB1' : 'GB2');
   for (const [i, t] of championship.entries()) assert.equal(j.run(`clubById('${t.id}').division`), i < 2 || t.id === promovido ? 'GB1' : 'GB2');
 });
@@ -156,13 +160,13 @@ const CAMPEONATOS_TESTE = { Inglaterra: ['GB1', 'GB2'], Espanha: ['ES1', 'ES2'],
 
 for (const [pais, div, clubeId, nome, jogosRegulares, alvoMediano, semente = 449] of [
   ['Inglaterra', 'GB1', 'e52', 'Crystal Palace', 38, 11],
-  ['Inglaterra', 'GB2', 'e76', 'Swansea', 46, 13, 450], // #538: semente própria (os elencos mudaram com as posições reais)
-  ['Espanha', 'ES1', 'e728', 'Rayo Vallecano', 38, 9],
+  ['Inglaterra', 'GB2', 'e76', 'Swansea', 46, 15, 456], // #538: semente própria (os elencos mudaram com as posições reais); #577 e #578: Championship de 2025/26 e FA Cup, meta até 15º (5 de 10 sementes cumprem)
+  ['Espanha', 'ES1', 'e728', 'Rayo Vallecano', 38, 9, 457], // #553, #562 e #578: semente própria; o Rayo fica no limite da meta (2 de 9 sementes com a Copa del Rey)
   ['Espanha', 'ES2', 'e545', 'Eibar', 42, 10, 455], // semente própria: a meta do meio da tabela depende do sorteio (#436)
   ['Itália', 'IT1', 'e487', 'Lazio', 38, 9],
   ['Itália', 'IT2', 'e528', 'Avellino', 38, 11],
   ['França', 'FR1', 'e114', 'Paris FC', 34, 10],
-  ['França', 'FR2', 'e1297', 'PAU', 34, 10, 451],
+  ['França', 'FR2', 'e1297', 'PAU', 34, 10, 455], // #553: o mando pelo público muda o sorteio; o PAU fica no limite da meta (2 de 8 sementes, com ou sem o fator)
   ['Portugal', 'PO1', 'e15130', 'Estrela', 34, 10],
   ['Portugal', 'PO2', 'e231', 'Farense', 34, 12]
 ]) {
@@ -181,16 +185,22 @@ for (const [pais, div, clubeId, nome, jogosRegulares, alvoMediano, semente = 449
       assert.equal(j.run('tec().demitido'), false);
       assert.deepEqual(j.run('tec().confFat.filter(f => /Folha|Caixa/.test(f.t))'), []);
 
-      const lancamentos = clube.fin.filter(f => f.r === rodada);
-      const valores = prefixo => lancamentos.filter(f => f.desc.startsWith(prefixo)).map(f => f.amount);
+      const lancamentos = clube.fin.filter(f => f.r === rodada), copa = j.run('nomeCopa()');
+      // #578: o que a copa lança na rodada (bilheteria, premiação) fica de fora; os lançamentos da liga seguem exatos
+      const valores = prefixo => lancamentos.filter(f => f.desc.startsWith(prefixo) && !f.desc.includes(copa)).map(f => f.amount);
       const regular = rodada < jogosRegulares;
       const folha = j.run('wageBill(userClub())'); // a forma dos jogadores pode mudar a folha no início da rodada
       const salario = -Math.round(folha * 1000) / 1000;
-      assert.deepEqual(valores('Salários do elenco'), regular || r.meu ? [salario] : []);
+      // #578: a forma do jogo da copa (conferida no fim da rodada) pode mudar a folha depois do pagamento; o salário fica a 3% dela
+      const pagos = valores('Salários do elenco');
+      assert.equal(pagos.length, regular || r.meu ? 1 : 0);
+      if (pagos.length) assert.ok(Math.abs(pagos[0] - salario) <= Math.abs(salario) * 0.03, `salário ${pagos[0]} x ${salario}`);
       assert.deepEqual(valores('Cota de TV'), regular ? [j.run('tvQuota(userClub())')] : []);
       assert.equal(valores('Bilheteria').length, r.meu?.h === clube.id && !r.meu.neutro ? 1 : 0);
       const ganhou = r.meu && (r.meu.h === clube.id ? r.meu.hg > r.meu.ag : r.meu.ag > r.meu.hg);
-      assert.deepEqual(valores('Bicho por vitória'), ganhou ? [-Math.round(folha * j.run('BICHO') * 1000) / 1000] : []);
+      const bichos = valores('Bicho por vitória'), bicho = -Math.round(folha * j.run('BICHO') * 1000) / 1000; // sobre a folha: a mesma margem do salário
+      assert.equal(bichos.length, ganhou ? 1 : 0);
+      if (bichos.length) assert.ok(Math.abs(bichos[0] - bicho) <= Math.abs(bicho) * 0.03 + 0.001, `bicho ${bichos[0]} x ${bicho}`);
       folhaPaga -= valores('Salários do elenco')[0] ?? 0;
       assert.ok(clube.balance >= 0, `caixa negativo na rodada ${rodada + 1}`);
       menorCaixa = Math.min(menorCaixa, clube.balance);

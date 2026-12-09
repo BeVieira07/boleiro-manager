@@ -14,6 +14,7 @@
    no ao vivo muda o placar, como a liga faz com a forma (formaPendente). E.pendente = a data jogada e ainda não concluída.
    shortcut: a pré-temporada não paga cota de TV nem salários. Estado de antes da #132 não tem S.estaduais: os estaduais começam na temporada seguinte. */
 import { registrarTitulo } from './carreira.mjs';
+import { rendaDoJogo } from './estadio.mjs';
 import { S, addFin, addNews, bilheteriaBase, clubById, divOf, ehHumano, tecDoClube } from './estado.mjs';
 import { aplicarConfianca } from './diretoria.mjs';
 import { jogoDaPerna, noticiaAutores, penaltisDaVolta, placarDaPerna } from './gols-copa.mjs';
@@ -177,7 +178,7 @@ function concluirData(d) {
 // bilheteria (metade da de um jogo da liga): não depende do placar, entra na hora
 function bilheteria(tor, g) {
   const H = clubById(g.h), A = clubById(g.a);
-  if (ehHumano(H)) addFin(`Bilheteria ${tor.nome} vs ${A.name}`, Math.round(Math.max(0, bilheteriaBase(H)) * 50) / 100, H);
+  if (ehHumano(H)) addFin(`Bilheteria ${tor.nome} vs ${A.name}`, Math.round(rendaDoJogo(H, g, bilheteriaBase(H) / 2) * 100) / 100, H);
 }
 // notícia com o placar final, só para clube com técnico
 function noticiaDoJogo(tor, g, fase) {

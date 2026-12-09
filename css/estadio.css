@@ -1,0 +1,96 @@
+/* ================= #550: estádio do clube e público do jogo ================= */
+
+/* cartão do Painel: foto (ou desenho nas cores do clube) em cima, nome e números embaixo */
+.estadio-card{padding:0;overflow:hidden}
+.estadio-foto{position:relative;aspect-ratio:2/1;background:var(--painel3)}
+.estadio-foto .estadio-svg,.estadio-foto img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.estadio-foto img{object-fit:cover}
+/* #563: crédito da foto do Wikimedia Commons, no canto; some com a foto (onerror tira o img) */
+.estadio-credito{display:none;position:absolute;right:0;bottom:0;max-width:100%;margin:0;padding:2px 6px;border-top-left-radius:var(--r-sm);
+  background:rgb(8 10 12 / .7);color:#e9eef2;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.estadio-foto img+.estadio-credito{display:block}
+.estadio-credito a{color:inherit}
+.estadio-info{padding:var(--e3) 18px var(--e4)}
+.estadio-info .t3{margin-bottom:2px}
+.estadio-info>p{margin:0}
+.estadio-numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--e2) var(--e4);margin:var(--e3) 0 0}
+.estadio-numeros dt{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.estadio-numeros dd{margin:2px 0 0;font:700 20px/1.1 var(--f-titulo);color:var(--texto);font-variant-numeric:tabular-nums}
+.estadio-numeros small{font:600 12px var(--f-texto);color:var(--texto2)}
+
+/* "Maracanã · 62.318 torcedores": no cabeçalho do ao vivo e nos resultados da rodada */
+.publico-jogo{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 var(--e3);color:var(--texto2);font-size:13px}
+.publico-jogo b{color:var(--texto);font-variant-numeric:tabular-nums}
+.publico-jogo .icone{color:var(--acento)}
+.cab-publico{margin:4px 0 0}
+.estadio-info .estadio-vazio{margin-top:var(--e2);font-size:13px}
+
+/* #552: preço do ingresso (três botões com a prévia do próximo jogo em casa) e reforma do estádio */
+.estadio-bloco{margin-top:var(--e4);padding-top:var(--e4);border-top:1px solid var(--linha2)}
+.estadio-bloco>p{margin:var(--e2) 0 0;font-size:13px}
+.estadio-bloco .card-topo{margin-bottom:var(--e2)}
+.ingressos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ingresso{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:8px 4px;border:1px solid var(--linha);border-radius:var(--r);
+  background:var(--painel3);color:var(--texto);font:inherit;cursor:pointer;text-align:center}
+.ingresso b{font-size:14px}
+.ingresso small{font-size:11px;color:var(--texto2);font-variant-numeric:tabular-nums}
+.ingresso:hover{border-color:var(--texto2)}
+.ingresso.on{border:2px solid var(--acento);padding:7px 3px;background:var(--acento-fundo)}
+.estadio-bloco table{width:100%}
+.estadio-bloco td.melhora{color:var(--verde-claro);font-weight:700}
+.estadio-bloco .acoes{display:flex;align-items:center;gap:var(--e3);flex-wrap:wrap;justify-content:flex-start;margin-top:var(--e3)}
+.ingresso small .icone{vertical-align:-1px;margin-right:3px}
+@media(max-width:520px){.estadio-bloco table{font-size:13px}.estadio-bloco th,.estadio-bloco td{padding-inline:6px;white-space:normal}}
+
+/* ================= #551: animações do jogo ao vivo ================= */
+.vivo-cab{position:relative}
+
+/* entrada no estádio: cobre o cabeçalho por ~2,8 s; clicar em qualquer lugar pula */
+/* o conteúdo fica no alto (no celular o cabeçalho é bem mais alto que a tela) e a foto ocupa até 460 px, com o resto escuro */
+.vivo-intro{position:absolute;inset:0;z-index:6;display:grid;place-items:start center;overflow:hidden;border-radius:inherit;cursor:pointer;
+  background:#0d1013;animation:intro-sai .4s ease 2.4s forwards}
+.vivo-intro .estadio-foto{position:absolute;top:0;left:0;right:0;height:min(100%,460px);aspect-ratio:auto;animation:intro-zoom 2.8s ease-out both}
+.vivo-intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 10 12 / .5),rgb(8 10 12 / .78) 300px,#0d1013 460px)}
+.intro-conteudo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:var(--e3);padding:var(--e4);
+  margin-top:clamp(var(--e5),9vh,110px);text-align:center;animation:entra .5s ease .15s both}
+.intro-estadio{display:flex;align-items:center;gap:8px;margin:0;font:italic 800 clamp(24px,4vw,40px)/1 var(--f-titulo);text-transform:uppercase;color:#fff}
+.intro-estadio .icone{color:var(--acento);flex:none}
+.intro-times{display:flex;align-items:center;gap:var(--e5)}
+.intro-times .crest.g{width:72px;height:72px}
+.intro-x{font:700 22px var(--f-titulo);color:#e9eef2}
+.intro-publico{margin:0;color:#e9eef2;font-size:15px}
+.intro-publico b{font:700 32px/1 var(--f-titulo);color:#fff;font-variant-numeric:tabular-nums}
+@keyframes intro-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes intro-sai{to{opacity:0;visibility:hidden}}
+@media(max-width:620px){.intro-times .crest.g{width:52px;height:52px}.intro-publico b{font-size:26px}}
+
+/* gol: faixa nas cores de quem marcou cruzando o topo do cabeçalho, e confete; não bloqueia os botões */
+.gol-festa{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none;border-radius:inherit}
+.gol-faixa{position:absolute;left:0;right:0;top:var(--e3);display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 12px;
+  padding:10px var(--e4);color:#fff;background:linear-gradient(90deg,var(--cor),#0d1013 28%,#0d1013 72%,var(--cor));
+  box-shadow:0 6px 18px rgb(0 0 0 / .45);animation:gol-faixa 2.1s cubic-bezier(.2,.8,.2,1) both}
+.gol-faixa b{font:italic 800 34px/1 var(--f-titulo);text-transform:uppercase;letter-spacing:.02em}
+.gol-faixa span{font-weight:700;font-size:17px}
+.gol-faixa small{font-size:13px;color:#cfd6dd}
+.gol-confete i{position:absolute;top:-12px;left:var(--x);width:7px;height:12px;border-radius:2px;background:var(--cor);
+  animation:confete 1.8s ease-in var(--d) both}
+.gol-confete i:nth-child(3n){background:#fff}
+.gol-confete i:nth-child(4n){background:var(--ouro)}
+@keyframes gol-faixa{0%{transform:translateX(-105%)}14%,80%{transform:none}100%{transform:translateX(105%)}}
+@keyframes confete{from{transform:translateY(0) rotate(0)}to{transform:translateY(480px) rotate(var(--r));opacity:.2}}
+
+/* torcida desenhada em volta do mini campo: mais cheia quanto maior a ocupação; ondula no gol */
+.mapa-torcida{position:relative;padding:6px;background:#0f1418}
+.mapa-torcida::before{content:"";position:absolute;inset:0;opacity:calc(.2 + .8 * var(--ocup,.5));
+  background:radial-gradient(circle,var(--mapa-h) 1.3px,transparent 1.7px) 0 0/6px 5px,radial-gradient(circle,#e9eef2 1px,transparent 1.4px) 3px 2px/6px 5px}
+.mapa-torcida.festa::before{animation:torcida-festa 1.4s ease}
+@keyframes torcida-festa{0%,100%{background-position:0 0,3px 2px;filter:none}20%{background-position:0 -2px,3px 0;filter:brightness(1.8)}
+  40%{background-position:0 1px,3px 3px}60%{background-position:0 -2px,3px 0;filter:brightness(1.6)}80%{background-position:0 1px,3px 3px}}
+@media(max-width:799px){.mapa-torcida{padding:4px}}
+
+/* opção "Animações" desligada (Configurações): igual ao "reduzir movimento" do sistema */
+.sem-animacao *,.sem-animacao *::before,.sem-animacao *::after{animation:none!important;transition:none!important}
+/* #563: na entrada do estádio, o crédito sai da foto (que tem zoom e fica sob o degradê) e vai para o canto de cima */
+.vivo-intro .estadio-credito{display:none!important}
+.intro-credito{position:absolute;top:0;right:0;z-index:2;max-width:100%;margin:0;padding:2px 8px;border-radius:0 0 0 var(--r-sm);
+  background:rgb(8 10 12 / .7);color:#e9eef2;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

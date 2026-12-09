@@ -1,4 +1,5 @@
 import { ELENCO_MIN, elencoMax, jogadorDaOferta } from '../../core/base.mjs';
+import { regraLiga } from '../../core/campeonatos.mjs';
 import { loanOf, wageBill } from '../../core/emprestimos.mjs';
 import { DIVS, P, S, clubById, divOf, divisions, ehHumano, jogaNoBrasil, tec, userClub } from '../../core/estado.mjs';
 import { clubeDe, competicaoDe, ehEstrangeiro, todosEstrangeiros } from '../../core/estrangeiros.mjs';
@@ -6,6 +7,7 @@ import { clubesEuropa, ligasEuropa } from '../../core/europa.mjs';
 import { aceitarOferta, alternarEmprestimo, alternarVenda, comprarJa as comprarJaCore, podeProporCompra, precoPedido, proporCompra, recusarOferta, valorVendaRapida, venderJa } from '../../core/mercado.mjs';
 import { posDNome } from '../../core/posicoes.mjs';
 import { propostas } from '../../core/propostas.mjs';
+import { contrasDeCompra, responderContraCompra } from '../../core/mercado.mjs';
 import { esc, money } from '../../core/utils.mjs';
 import { potTag } from './base.mjs';
 import { ovrChip, stat, tag } from '../componentes.mjs';
@@ -28,7 +30,7 @@ import { avisar, confirmar, pedirValor } from '../avisos.mjs';
    máximo (listaMercado); busca e posição só mexem na tabela, então digitar não redesenha a tela (filtrarMercado). */
 const LIMITE = 120;
 const ABAS = [['todos', 'Todos os jogadores', 'pessoas'], ['venda', 'À venda', 'etiqueta'], ['emprestimo', 'Para empréstimo', 'trocar'],
-  ['clube', 'Por clube', 'escudo'], ['propostas', 'Propostas', 'financas'], ['observados', 'Observados', 'observados']];
+  ['clube', 'Por clube', 'escudo'], ['propostas', 'Propostas', 'financas'], ['contras', 'Contrapropostas', 'trocar'], ['observados', 'Observados', 'observados']];
 const ORDEM = { pos: 'posição', nome: 'nome', idade: 'idade', ovr: 'força', pot: 'potencial', valor: 'valor', salario: 'salário' };
 const todosOsClubes = () => [...S.clubs, ...todosEstrangeiros(), ...clubesEuropa()]; // #172: clubes estrangeiros das copas; #355: e os europeus
 const clubesPor = () => Object.fromEntries(todosOsClubes().map(c => [c.id, c]));
@@ -40,7 +42,9 @@ const PAISES = () => [['', 'Todos os países'], ...(jogaNoBrasil() ? [['br', 'Br
   ...(todosEstrangeiros().length ? [['ext', 'Libertadores e Sul-Americana']] : []),
   ...[...new Set([...(jogaNoBrasil() ? [] : [S.pais]), ...ligasEuropa().map(l => l.pais)])].map(p => [p, p])];
 const doPais = (c, pais) => !pais || (pais === 'br' ? !c.pais && !ehEstrangeiro(c) : pais === 'ext' ? !!c.torneio : c.pais === pais);
-const ligasDoPais = pais => !pais || pais === 'br' || pais === S.pais ? divisions().map(d => [d, DIVS[d]]) : ligasEuropa().filter(l => l.pais === pais).map(l => [l.id, l.nome]);
+const ligasEuropaDe = (pais, soCopa) => ligasEuropa().filter(l => l.pais === pais && (!soCopa || !regraLiga(l.id))).map(l => [l.id, l.nome]);
+// no país do jogo, as divisões e as ligas só de copa (#577: League One e League Two na carreira inglesa)
+const ligasDoPais = pais => !pais || pais === 'br' ? divisions().map(d => [d, DIVS[d]]) : pais === S.pais ? [...divisions().map(d => [d, DIVS[d]]), ...ligasEuropaDe(pais, true)] : ligasEuropaDe(pais);
 // país, liga, clube e valor máximo (antes de aba, posição e busca)
 const listaMercado = ({ ignorarClube = false, observados = null } = {}) => {
   const uc = userClub(), f = ui.mf, C = clubesPor();
@@ -147,7 +151,7 @@ function indicadores(uc) {
     ${stat({ rotulo: 'Suas propostas', valor: minhas, unid: 'aguardando resposta' })}</div>`;
 }
 function abas(L, clubes, recebidas, observados) {
-  const n = { todos: L.length, venda: contaAba(L, 'venda'), emprestimo: contaAba(L, 'emprestimo'), clube: clubes, propostas: recebidas, observados };
+  const n = { todos: L.length, venda: contaAba(L, 'venda'), emprestimo: contaAba(L, 'emprestimo'), clube: clubes, propostas: recebidas, contras:contrasDeCompra().length, observados };
   return `<div class="mer-abas" role="group" aria-label="Lista do mercado">${ABAS.map(([k, rot, ic]) => `<button type="button" class="mer-aba${ui.mf.aba === k ? ' on' : ''}" aria-pressed="${ui.mf.aba === k}" data-acao="filtrarMercado|aba|${k}">${icone(ic, { tam: 16 })}${rot}<span class="n">${n[k]}</span></button>`).join('')}</div>`;
 }
 function porClube(jogadores, f) {
@@ -182,6 +186,7 @@ export function vMercado() {
   const observados = observadosAtuais(); // #419
   const topo = `<div class="figma-mercado">${indicadores(uc)}${abas(base, totalClubes, recebidas.length, observados.size)}`;
   if (f.aba === 'propostas') return `${topo}${listarPropostas(recebidas)}</div>`;
+  if (f.aba === 'contras') return `${topo}${painelContrapropostas()}</div>`;
   const lista = listaDaAba(observados, base);
   const r = porClubeAberta ? null : corpoMercado(observados, lista);
   const ligas = ligasDoPais(f.pais), paises = PAISES(), exterior = paises.length > 2; // #172, #355: com clubes estrangeiros, o país vira filtro
@@ -204,6 +209,27 @@ export function vMercado() {
     <thead><tr>${th('Pos', 'pos', f, a, 'c-pos')}${th('Jogador', 'nome', f, a, 'c-nome')}${th('Clube', '', f, a)}${th('Idade', 'idade', f, a, 'n')}${th('Força', 'ovr', f, a, 'c')}${th('Potencial', 'pot', f, a)}${th('Valor', 'valor', f, a, 'n')}${th('Salário', 'salario', f, a, 'n c-sal')}${th('Situação', '', f, a)}${th('Negociar', '', f, a)}</tr></thead>
     <tbody id="corpoMercado">${r.linhas}</tbody></table></div></section>`}</div>`;
 }
+function painelContrapropostas(){
+  const ofertas = contrasDeCompra();
+  if (!ofertas.length) return '<section class="card"><h2 class="t3">Contrapropostas de compra</h2><p class="muted">Quando um clube pedir outro valor por um jogador, você poderá responder aqui.</p></section>';
+  return `<ul class="mer-propostas" aria-label="Contrapropostas de compra">${ofertas.map(o => `<li class="card mer-contra">
+    <div><div class="club">${clubeDe(o.vendedor) ? crest(clubeDe(o.vendedor)) : ''}${esc(o.clube)}</div><h2 class="t3">${esc(o.jogador)}</h2></div>
+    <dl><div><dt>Sua oferta</dt><dd>${money(o.lance,3)}</dd></div><div><dt>Pedido do clube</dt><dd><strong>${money(o.valor,3)}</strong></dd></div></dl>
+    <p>${esc(o.motivo)}</p><small class="muted">Válida até a rodada ${o.ate+1}</small>
+    <div class="acoes"><button type="button" class="btn" data-acao="decidirContra|aceitar|${esc(o.id)}">Aceitar por ${money(o.valor,3)}</button>
+    <button type="button" class="btn sec" data-acao="decidirContra|recusar|${esc(o.id)}">Recusar</button></div></li>`).join('')}</ul>`;
+}
+export function decidirContra(acao,id){
+  const o = contrasDeCompra().find(x=>x.id===id);
+  if(!o){avisar('A contraproposta expirou.','info');render();return}
+  const aceitar = acao === 'aceitar';
+  const responder = () => {
+    if(ui.liga)return mercadoLiga({tipo:aceitar?'aceitarContraCompra':'recusarContraCompra',id});
+    const r=responderContraCompra(id,aceitar); feito(r,r.msg);
+  };
+  if(aceitar) confirmar({titulo:`Contratar ${o.jogador}?`,texto:`Pagar ${money(o.valor,3)} ao ${o.clube}. Caixa disponível: ${money(userClub().balance)}.`,ok:'Fechar negócio'},responder);
+  else responder();
+}
 export function makeBid(pid){
   const p=P[pid],seller=clubeDe(p.clubId);
   const e=podeProporCompra(pid);if(e){avisar(e,'erro');return}
@@ -211,14 +237,10 @@ export function makeBid(pid){
   pedirValor({titulo:`Proposta por ${p.name}`,texto:`${posDNome(p)}, força ${p.ovr}, do ${seller.name}.\nValor de mercado: ${money(p.value)}${p.contrato!=null?` (contrato: ${p.contrato} temporada${p.contrato>1?'s':''})`:''}. Seu caixa: ${money(caixa)}.`,rotulo:'Quanto oferecer',sufixo:'milhões',valor:p.value.toFixed(1).replace('.',','),ok:'Enviar proposta',
     validar:v=>isNaN(v)||v<=0?'Digite um valor maior que zero, em milhões (ex.: 4,5).':v>caixa?`O caixa só tem ${money(caixa)}.`:''},
     v=>{if(ui.liga)return mercadoLiga({tipo:'compra',pid,valor:v}); // #35: na liga, a IA responde no servidor
-      const r=proporCompra(pid,v);
+      const r=proporCompra(pid,v,{guardar:true});
       if(r.erro){avisar(r.erro,'erro');return}
       save();render();
-      if(!r.contra){avisar(r.msg,r.ok?'ok':'info');return}
-      const {valor,motivo,responder}=r.contra;
-      confirmar({titulo:`Contraproposta por ${p.name}`,texto:`${seller.name} recusou ${money(v)}, mas aceita vender por ${money(valor,3)}. ${motivo}`,ok:`Aceitar por ${money(valor,3)}`,cancelar:'Recusar'},()=>{
-        const compra=responder(valor);feito(compra,compra.msg);
-      },()=>responder());
+      avisar(r.msg,r.ok?'ok':'info');
     });
 }
 // tela

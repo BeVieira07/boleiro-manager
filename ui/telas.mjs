@@ -1,7 +1,7 @@
 import { clubeCont } from '../core/continental.mjs';
 import { FOLHA_LIMITE, folhaSobreReceita, receitaEsperada } from '../core/diretoria.mjs';
 import { vCarreira } from './clube/diretoria.mjs';
-import { vConfig } from './inicio/configuracoes.mjs';
+import { prefs, vConfig } from './inicio/configuracoes.mjs';
 import { wageBill } from '../core/emprestimos.mjs';
 import { escalarMelhores } from '../core/escalacao.mjs';
 import { DIVS, S, clubById, divOf, divisions, hasTwoDivs, jogaNoBrasil, reindex, rodadasDaDivisao, table, tec, tvQuota, userClub, zonasDaDivisao } from '../core/estado.mjs';
@@ -33,6 +33,7 @@ import { mostrarConvites } from './clube/convites.mjs';
 import { vLanding } from './inicio/landing.mjs';
 import { vTecnico } from './clube/tecnico.mjs';
 import { gravarRota } from './rotas.mjs';
+import { linhaPublico } from './clube/estadio.mjs';
 
 /* ================= telas ================= */
 // #65: ao trocar de tela, o foco vai para o conteúdo (teclado e leitor de tela começam pelo título)
@@ -67,6 +68,8 @@ function carregarEuropa(){
 }
 export function render(){
   if(S)carregarEuropa();
+  // #578: os convidados da copa europeia (fora de S.clubs) vêm da base da Europa; até ela chegar a tela espera, e carregarEuropa redesenha
+  if(S?.copa?.convidados?.length&&!europaCarregada()){document.getElementById('app').innerHTML='<p class="muted" role="status">Carregando os clubes da copa…</p>';return}
   if(!S&&!['inicio','landing','ligas','lobby','config'].includes(ui.view))ui.view='menu';
   if(S&&telaDeCompeticao(ui.view))ui.view='competicoes'; // #409: Classificação, Artilharia e as telas de cada copa viraram a página Competições
   if(S&&!TITULOS[ui.view])ui.view='clube';
@@ -80,6 +83,7 @@ export function render(){
   const selecao=typeof at?.selectionStart==='number'?[at.selectionStart,at.selectionEnd]:null;
   document.body.classList.toggle('em-jogo',!!S);
   aplicarTema(S?userClub():null); // #541: as cores do clube do técnico da vez
+  document.documentElement?.classList?.toggle('sem-animacao',prefs().animacoes===false); // #551
   document.getElementById('lateral').innerHTML=lateral();
   const V={menu:vMenu,landing:vLanding,inicio:vInicio,clube:vClube,elenco:vElenco,escalacao:vEscalacao,base:vBase,competicoes:vCompeticoes,jogos:vJogos,mercado:vMercado,financas:vFin,tecnico:vTecnico,rodada:vRodada,aovivo:vAoVivo,ligas:vLigas,lobby:vLobby,liga:vLigaJogo,config:vConfig,carreira:vCarreira};
   const topo=S?barraAcoes(TITULOS[ui.view]):['menu','inicio','landing'].includes(ui.view)?'':`<div class="topo-simples"><button class="btn fantasma" data-acao="go|menu">${icone('voltar')}Tela inicial</button></div>`;
@@ -142,7 +146,8 @@ export function vRodada(){
   if(!ui.lastRound)return vClube();
   const me=tec().clubId,d=curDiv(),pre=ui.lastRound.pre!=null; // pre: data do estadual na pré-temporada (#132)
   const fase=fasePlayoff(ui.lastRound.round-1);
-  return `${pre?`<p class="muted">Data ${ui.lastRound.pre+1} da pré-temporada encerrada.</p>${jogosEstadual(ui.lastRound.pre)}`:`<p class="muted">${fase?`Resultados · ${fase}`:`Rodada ${ui.lastRound.round} encerrada.`}</p>${fase?'':divTabs()}${listaJogos(fase?ui.lastRound.games:ui.lastRound.games.filter(g=>inDiv(g,d)),me)}${jogosCopa(ui.lastRound.round-1)}${jogosContinentais(ui.lastRound.round-1)}`}
+  const meu=ui.lastRound.games?.find(g=>g.h===me||g.a===me);
+  return `${linhaPublico(meu)}${pre?`<p class="muted">Data ${ui.lastRound.pre+1} da pré-temporada encerrada.</p>${jogosEstadual(ui.lastRound.pre)}`:`<p class="muted">${fase?`Resultados · ${fase}`:`Rodada ${ui.lastRound.round} encerrada.`}</p>${fase?'':divTabs()}${listaJogos(fase?ui.lastRound.games:ui.lastRound.games.filter(g=>inDiv(g,d)),me)}${jogosCopa(ui.lastRound.round-1)}${jogosContinentais(ui.lastRound.round-1)}`}
   <div class="row" style="margin-top:var(--e4)">${S.round<S.fixtures.length?botaoRodada('btn big',`${icone('play',{tam:16})}Jogar ${rotuloRodada()}`):''}<button class="btn sec" data-acao="go|tabela">Ver classificação</button><button class="btn sec" data-acao="go|clube">Painel do clube</button></div>`;
 }
 

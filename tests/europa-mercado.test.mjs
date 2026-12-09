@@ -9,7 +9,7 @@ const reabrir = j => { const id = j.run('S.saveId'); j.run('voltarMenu()'); j.ac
 test('os clubes europeus entram no mercado sem entrar no save', () => {
   const semEuropa = carregarJogo({ boot: true }); semEuropa.run(`newGame('${clubeDaSerie(semEuropa)}')`);
   const j = novo();
-  assert.equal(j.run('clubesEuropa().length'), 198);
+  assert.equal(j.run('clubesEuropa().length'), 246);
   assert.equal(j.run("clubesEuropa().filter(c=>c.pais==='Portugal').length"), 36);
   assert.ok(j.run('clubesEuropa().every(c=>c.players.every(p=>P[p.id]===p&&p.value>0&&p.wage>0&&p.contrato>=1&&p.pot>=p.ovr&&p.pd))'));
   assert.ok(j.run('JSON.stringify(S).length') < semEuropa.run('JSON.stringify(S).length') * 1.01, 'o save não cresce');
@@ -60,7 +60,7 @@ test('save de antes recebe os clubes europeus ao abrir, e o Mercado filtra por p
   const j = novo();
   j.run('delete S.europa;salvarJogo()');
   reabrir(j);
-  assert.equal(j.run('clubesEuropa().length'), 198);
+  assert.equal(j.run('clubesEuropa().length'), 246);
   j.acao('go|mercado');
   assert.match(j.html(), /<option value="Inglaterra"/);
   j.acao('filtrarMercado|pais', 'Portugal');
@@ -79,7 +79,7 @@ test('liga com amigos: o servidor compra da Europa e o estado da liga não carre
     const r=acaoMercadoLiga(estado,'u1',{tipo:'emprestimoJa',pid:c.players.find(x=>x.emprestar)?.id||p.id});
     return {r,tamanho:JSON.stringify(S).length,europeus:clubesEuropa().length}})()`);
   assert.equal(r.r.erro, undefined);
-  assert.equal(r.europeus, 198);
+  assert.equal(r.europeus, 246);
   assert.ok(r.tamanho < 900000, `estado da liga: ${r.tamanho}`);
 });
 
@@ -94,4 +94,17 @@ test('europeu emprestado que fez gol e voltou fica fora da artilharia e do resum
   assert.deepEqual(problemasNasTelas(j, ['competicoes', 'artilharia']), []);
   j.run('S.round=S.fixtures.length;S.seasonClosed=0;fecharTemporada()');
   assert.ok(!j.run('S.history[0].scorer').includes('(99)'));
+});
+
+test('#577: League One e League Two só jogam a copa: no mercado, fora da escolha de clube', () => {
+  const j = carregarJogo({ boot: true, europa: true });
+  assert.deepEqual(j.run("['GB2', 'GB3', 'GB4'].map(l => DADOS_EUROPA.clubs.filter(c => c.liga === l).length)"), [24, 24, 24]);
+  assert.deepEqual(j.run("[...new Set(dadosParaCarreira(DADOS_EUROPA, 'Inglaterra').map(c => c.division))].sort()"), ['GB1', 'GB2']);
+  j.run("criarJogo(DADOS_EUROPA.clubs.find(c => c.liga === 'GB1').id, DADOS_EUROPA, { pais: 'Inglaterra' })");
+  j.acao('go|mercado');
+  j.acao('filtrarMercado|pais', 'Inglaterra');
+  assert.deepEqual([...j.html().matchAll(/<option value="(GB\d)"/g)].map(m => m[1]), ['GB1', 'GB2', 'GB3', 'GB4']);
+  j.acao('filtrarMercado|liga', 'GB4');
+  assert.match(j.html().split('id="corpoMercado"')[1], /League Two/);
+  assert.doesNotMatch(j.html().split('id="corpoMercado"')[1], /League One|Championship|Premier League/, 'só jogadores da League Two');
 });
