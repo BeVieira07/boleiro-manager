@@ -44,3 +44,176 @@
   .clube-escolha .crest{width:40px;height:40px}
   .escolha-setores{justify-content:flex-start;margin-top:4px}
 }
+/* Perfil e histórico do treinador */
+.carreira-pagina {
+  --carreira-espaco: clamp(14px, 2vw, 24px);
+  display: grid;
+  gap: var(--carreira-espaco);
+  overflow-wrap: anywhere;
+}
+.carreira-pagina .card { margin: 0; min-width: 0; }
+
+.carreira-perfil {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 28%);
+  align-items: center;
+  gap: var(--e5);
+  padding: clamp(16px, 3vw, 34px);
+  border-top: 2px solid var(--acento);
+  background:
+    linear-gradient(112deg, var(--acento-esc), var(--painel) 64%),
+    var(--painel);
+}
+.carreira-identidade {
+  display: grid;
+  grid-template-columns: clamp(80px, 9vw, 132px) minmax(0, 1fr);
+  gap: var(--e5);
+  align-items: center;
+}
+.carreira-retrato {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--acento);
+  border-radius: var(--r-lg);
+  background: var(--painel3);
+  color: var(--muted);
+}
+.carreira-retrato .retrato-treinador { width: 100%; height: 100%; border-radius: 0; }
+.carreira-retrato > .icone { width: 44px; height: 44px; }
+.carreira-identidade h2 {
+  margin: 0;
+  font: italic 800 clamp(34px, 5vw, 64px)/.98 var(--f-titulo);
+  text-transform: uppercase;
+}
+.carreira-identidade p { margin: var(--e2) 0 0; }
+.carreira-identidade .carreira-save {
+  margin: 0 0 var(--e2);
+  color: var(--texto2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.carreira-vinculo, .carreira-identidade .btn { margin-top: var(--e3); }
+.carreira-vinculo { color: var(--texto); font-weight: 700; }
+.carreira-identidade .btn { white-space: normal; }
+.carreira-reputacao {
+  padding: var(--e4);
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--painel3);
+}
+.carreira-reputacao p { display: grid; gap: var(--e1); margin: 0 0 var(--e3); color: var(--texto2); }
+.carreira-reputacao strong { color: var(--ouro); font: 700 32px/1 var(--f-titulo); }
+.carreira-reputacao .barra {
+  background: var(--linha);
+  mask-image: repeating-linear-gradient(to right, #000 0, #000 calc(20% - 4px), transparent calc(20% - 4px), transparent 20%);
+}
+
+.carreira-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e3);
+  margin: 0;
+}
+.carreira-resumo > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--e2);
+  align-items: center;
+  padding: var(--e4);
+  border: 1px solid var(--linha);
+  border-radius: var(--r-lg);
+  background: var(--painel3);
+}
+.carreira-resumo dt { display: flex; align-items: center; gap: var(--e2); color: var(--texto2); }
+.carreira-resumo dt .icone { color: var(--ouro); }
+.carreira-resumo dd { margin: 0; font: 700 36px/1 var(--f-titulo); font-variant-numeric: tabular-nums; }
+
+.carreira-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--carreira-espaco);
+  align-items: start;
+}
+.carreira-painel { padding: var(--e5); }
+.carreira-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  margin: 0 0 var(--e4);
+  font-size: clamp(23px, 3vw, 28px);
+}
+.carreira-titulo .icone { color: var(--ouro); }
+.carreira-vazio { margin: 0; padding: var(--e4); background: var(--painel3); border-radius: var(--r); }
+.carreira-passagens, .carreira-trofeus ul, .carreira-base { list-style: none; padding: 0; margin: 0; }
+.carreira-passagens { display: grid; gap: var(--e2); }
+.carreira-passagem {
+  min-width: 0;
+  padding: var(--e3) var(--e4);
+  border: 1px solid var(--linha2);
+  border-left: 3px solid var(--linha);
+  border-radius: var(--r);
+  background: var(--painel3);
+}
+.carreira-passagem.atual { border-left-color: var(--acento); }
+.carreira-passagem-topo, .carreira-trofeus li, .carreira-base li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e2) var(--e3);
+}
+.carreira-passagem-topo { flex-wrap: wrap; font-weight: 700; }
+.carreira-situacao { color: var(--texto2); font-size: 12px; }
+.carreira-passagem.atual .carreira-situacao { color: var(--ouro-claro); }
+.carreira-periodo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2) var(--e5);
+  margin: var(--e2) 0 0;
+  font-size: 12px;
+}
+.carreira-periodo dt { color: var(--muted); }
+.carreira-periodo dd { margin: 2px 0 0; }
+
+.carreira-trofeus { display: grid; gap: var(--e2); }
+.carreira-trofeus > div { padding: var(--e3); border: 1px solid var(--linha2); border-radius: var(--r); background: var(--painel3); }
+.carreira-trofeus ul { display: grid; gap: var(--e2); }
+.carreira-trofeus h3 { letter-spacing: .04em; }
+.carreira-tabela { min-width: 420px; }
+.carreira-tabela tbody th { position: static; background: transparent; color: var(--texto); font-size: inherit; letter-spacing: normal; }
+.carreira-tabela td { white-space: normal; }
+.carreira-tabela .carreira-posicao { font-weight: 700; }
+.carreira-base li { padding: var(--e2) 0; }
+.carreira-base li + li { border-top: 1px solid var(--linha); }
+.carreira-base-clube { display: flex; align-items: center; gap: var(--e2); margin-top: 4px; font-size: 12px; }
+.carreira-base-clube .crest { width: 20px; height: 20px; }
+.carreira-ovr { display: grid; justify-items: end; color: var(--muted); font-size: 11px; }
+.carreira-ovr strong { color: var(--ouro); font: 700 24px/1 var(--f-titulo); }
+
+@media(max-width: 760px) {
+  .carreira-grid, .carreira-perfil { grid-template-columns: minmax(0, 1fr); }
+  .carreira-perfil { gap: var(--e3); }
+  .carreira-reputacao { padding: var(--e3); }
+  .carreira-reputacao p { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e2); }
+  .carreira-reputacao strong { font-size: 26px; }
+}
+@media(max-width: 540px) {
+  .carreira-identidade { gap: var(--e3); }
+  .carreira-resumo { gap: 6px; }
+  .carreira-resumo > div { grid-template-columns: 1fr; align-content: start; gap: 5px; padding: var(--e2); }
+  .carreira-resumo dt { display: block; min-height: 2.9em; font-size: 12px; }
+  .carreira-resumo dt .icone { display: none; }
+  .carreira-resumo dd { font-size: 28px; }
+  .carreira-painel { padding: var(--e3); }
+  .carreira-tabela { min-width: 0; font-size: 12px; }
+  .carreira-tabela th, .carreira-tabela td { padding: 7px 4px; white-space: normal; }
+  .carreira-tabela th { letter-spacing: 0; }
+  .carreira-tabela tbody th, .carreira-tabela th:nth-child(4), .carreira-tabela .carreira-posicao { white-space: nowrap; }
+  .carreira-tabela .club { gap: 4px; }
+  .carreira-tabela .crest { display: none; }
+  .carreira-tabela td:nth-child(3) { min-width: 48px; }
+  .carreira-tabela td:last-child .club { flex-wrap: wrap; }
+}
