@@ -67,6 +67,14 @@ test('a escolha filtra por estado e abre a campanha só depois da confirmação'
   assert.match(j.html(), /Nome da carreira/);
   assert.equal((j.html().match(/type="radio" name="visual"/g) || []).length, 8);
   assert.doesNotMatch(j.html(), /grisalho\.jpg/);
+  const seletor = j.html().match(/<select id="perfil-nacionalidade"[^>]*>[\s\S]*?<\/select>/)?.[0];
+  assert.ok(seletor);
+  assert.match(seletor, /<option value="Brasileira" selected>Brasileira<\/option>/);
+  for (const nacionalidade of ['Argentina', 'Portuguesa', 'Espanhola', 'Francesa', 'Japonesa']) {
+    assert.ok(seletor.includes(`<option value="${nacionalidade}">${nacionalidade}</option>`));
+  }
+  j.acao('editarPerfilCarreira|nacionalidade', 'Inexistente');
+  assert.equal(j.run('ui.escolhaClube.perfil.nacionalidade'), 'Brasileira');
   j.acao('editarPerfilCarreira|nacionalidade', 'Angolana');
   j.acao('editarPerfilCarreira|carreira', 'Do banco ao título');
   j.acao('editarPerfilCarreira|visual', 'barba');
@@ -77,6 +85,7 @@ test('a escolha filtra por estado e abre a campanha só depois da confirmação'
   assert.match(j.html(), /Nacionalidade: Angolana/);
   j.acao('voltarEtapaCarreira');
   assert.match(j.html(), /value="Rui"/);
+  assert.match(j.html(), /<option value="Angolana" selected>/);
   j.acao('reverContrato');
   j.acao('assinarCarreira');
   assert.equal(j.run('tec().nome'), 'Rui');
@@ -87,4 +96,10 @@ test('a escolha filtra por estado e abre a campanha só depois da confirmação'
   assert.ok(ficha.includes(j.run('money(userClub().balance)')));
   assert.ok(ficha.includes(j.run('money(wageBill(userClub()))')));
   assert.ok(ficha.includes(j.run('tec().meta.texto')));
+
+  j.run("abrirSave(indiceSaves().list[0].id); go('tecnico')");
+  assert.match(j.html(), /Nacionalidade: Angolana/);
+
+  j.run("tec().nacionalidade = 'Luso-brasileira'; save(); abrirSave(indiceSaves().list[0].id); go('tecnico')");
+  assert.match(j.html(), /Nacionalidade: Luso-brasileira/);
 });
