@@ -79,7 +79,7 @@
   .esc .campo .linha{gap:2px}
   .esc .campo .carta{padding-inline:1px}
   .esc .carta-vaga{padding-inline:2px}
-  .esc .carta-pot .estrelas{font-size:8px}
+  .esc .carta-pot .estrelas{letter-spacing:-1px}
   .esc .carta .foto-jog{max-width:100%;height:auto;aspect-ratio:1}
   .esc .banco-topo .chips,.esc .banco-topo .acoes{min-width:0;max-width:100%}
 }
