@@ -176,21 +176,23 @@ export function vEscalacao() {
     <div class="chips" role="group" aria-label="Formação">${Object.keys(FORMS).map(f => chip(f, `setFormation|${f}`, uc.formation === f)).join('')}</div></div>
   <div class="esc">
     ${campoHtml(uc)}
-    <div class="esc-lado">
-      <section class="card"><div class="card-topo"><h2 class="t3">Força do time</h2><div class="acoes">${P[ui.selEsc] ? botaoFicha(P[ui.selEsc]) : ''}<button class="btn sm" data-acao="escalarMelhoresTela">Escalar melhores</button></div></div>
-        <p class="muted titulares">Titulares: <b class="${xi.length === 11 ? 'ok' : 'bad'}">${xi.length}/11</b> · energia média <b>${xi.length ? Math.round(xi.reduce((t, id) => t + energiaDe(P[id]), 0) / xi.length) : 0}</b></p>
-        ${setoresHtml(pw, xi)}
-      </section>
-      ${avisos.length ? `<section class="aviso-posicao" role="status">${icone('alerta', { tam: 20 })}<div><b>${avisos.length} aviso${avisos.length > 1 ? 's' : ''} na escalação</b>
-        <ul>${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
-        ${sug.map(x => `<button class="btn sm" data-acao="trocarTitulares|${x.a}|${x.b}">Trocar ${esc(P[x.a].name)} e ${esc(P[x.b].name)} de vaga (+${x.ganho}%)</button>`).join('')}</div></section>` : ''}
-    </div>
+    <section class="card banco-cartoes" aria-labelledby="banco-titulo">
+      <div class="banco-conteudo">
+      <div class="banco-topo"><h2 id="banco-titulo" class="sr">Banco de reservas</h2>
+        <div class="chips" role="group" aria-label="Banco de reservas">${chip(`Banco ${noBanco.length}`, 'abaBanco|banco', aba === 'banco')}${chip(`Não relacionados ${fora.length}`, 'abaBanco|fora', aba === 'fora')}</div>
+        <div class="acoes"><button class="btn sm sec" data-acao="trocasSugeridasTela">Trocas sugeridas</button><button class="btn sm" data-acao="deixarIaEscalar">Deixar a IA escalar</button></div></div>
+      ${(aba === 'banco' ? noBanco : fora).length ? `<ul class="grade-banco">${(aba === 'banco' ? noBanco : fora).map(cartao).join('')}</ul>` : `<p class="muted">${aba === 'banco' ? 'Ninguém disponível para o banco.' : 'Todo o elenco disponível está relacionado.'}</p>`}
+      <p class="muted nota">Até ${BANCO_MAX} relacionados, sempre com um goleiro reserva quando houver. Toque em um titular e depois em um cartão para trocar; para mudar quem vai para o banco, toque em um relacionado e depois em um não relacionado (na outra aba).</p>
+      </div>
+    </section>
   </div>
-  <section class="card banco-cartoes" aria-labelledby="banco-titulo">
-    <div class="banco-topo"><h2 id="banco-titulo" class="sr">Banco de reservas</h2>
-      <div class="chips" role="group" aria-label="Banco de reservas">${chip(`Banco ${noBanco.length}`, 'abaBanco|banco', aba === 'banco')}${chip(`Não relacionados ${fora.length}`, 'abaBanco|fora', aba === 'fora')}</div>
-      <div class="acoes"><button class="btn sm sec" data-acao="trocasSugeridasTela">Trocas sugeridas</button><button class="btn sm" data-acao="deixarIaEscalar">Deixar a IA escalar</button></div></div>
-    ${(aba === 'banco' ? noBanco : fora).length ? `<ul class="grade-banco">${(aba === 'banco' ? noBanco : fora).map(cartao).join('')}</ul>` : `<p class="muted">${aba === 'banco' ? 'Ninguém disponível para o banco.' : 'Todo o elenco disponível está relacionado.'}</p>`}
-    <p class="muted nota">Até ${BANCO_MAX} relacionados, sempre com um goleiro reserva quando houver. Toque em um titular e depois em um cartão para trocar; para mudar quem vai para o banco, toque em um relacionado e depois em um não relacionado (na outra aba).</p>
-  </section>`;
+  <div class="esc-lado">
+    <section class="card"><div class="card-topo"><h2 class="t3">Força do time</h2><div class="acoes">${P[ui.selEsc] ? botaoFicha(P[ui.selEsc]) : ''}<button class="btn sm" data-acao="escalarMelhoresTela">Escalar melhores</button></div></div>
+      <p class="muted titulares">Titulares: <b class="${xi.length === 11 ? 'ok' : 'bad'}">${xi.length}/11</b> · energia média <b>${xi.length ? Math.round(xi.reduce((t, id) => t + energiaDe(P[id]), 0) / xi.length) : 0}</b></p>
+      ${setoresHtml(pw, xi)}
+    </section>
+    ${avisos.length ? `<section class="aviso-posicao" role="status">${icone('alerta', { tam: 20 })}<div><b>${avisos.length} aviso${avisos.length > 1 ? 's' : ''} na escalação</b>
+      <ul>${avisos.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+      ${sug.map(x => `<button class="btn sm" data-acao="trocarTitulares|${x.a}|${x.b}">Trocar ${esc(P[x.a].name)} e ${esc(P[x.b].name)} de vaga (+${x.ganho}%)</button>`).join('')}</div></section>` : ''}
+  </div>`;
 }

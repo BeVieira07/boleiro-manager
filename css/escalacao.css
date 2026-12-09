@@ -27,7 +27,7 @@
 .carta.indisp .carta-vaga{background:var(--perigo-claro);color:var(--perigo-esc)}
 .carta.indisp .carta-nota{color:var(--perigo-claro)}
 .carta.vazia{border-style:dashed;color:var(--texto2);cursor:default}
-.esc-lado{min-width:0}
+.esc-lado{min-width:0;margin-top:var(--e4)}
 .titulares{margin:0 0 var(--e3)}
 /* #542: força por setor e condição em números grandes */
 .setores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3);margin:0 0 var(--e2)}
@@ -46,7 +46,7 @@
 .reserva:hover{background:var(--painel2)}
 .reserva.sel{background:var(--ouro-esc);box-shadow:inset 3px 0 var(--ouro)}
 @media(max-width:900px){
-  .esc{grid-template-columns:minmax(0,1fr)}
+  .esc{gap:var(--e2)}
   .campo{min-height:500px;padding:20px 6px}
   .carta{min-width:0;flex:1 1 0;max-width:96px;min-height:80px;padding:6px 3px}
   .carta-nome{font-size:12px}
@@ -67,7 +67,22 @@
 /* Pênaltis: ordem dos batedores e cantos preferidos */
 
 /* ---- banco em cartões (#519): Escalação e janela do jogo ao vivo ---- */
-.banco-cartoes{margin-top:var(--e4)}
+.esc .banco-cartoes{min-width:0;margin:0;align-self:stretch;position:relative}
+.esc .banco-conteudo{position:absolute;inset:var(--e3);overflow:auto}
+.esc .grade-banco{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+@media(max-width:620px){
+  .esc .banco-conteudo{inset:4px}
+  .esc .banco-topo .chip,.esc .banco-topo .btn{max-width:100%;white-space:normal;padding-inline:4px}
+  .esc .cb-topo{flex-wrap:wrap}
+  .esc{grid-template-columns:minmax(0,1fr) clamp(108px,30vw,150px);gap:4px}
+  .esc .campo{padding-inline:2px}
+  .esc .campo .linha{gap:2px}
+  .esc .campo .carta{padding-inline:1px}
+  .esc .carta-vaga{padding-inline:2px}
+  .esc .carta-pot .estrelas{letter-spacing:-1px}
+  .esc .carta .foto-jog{max-width:100%;height:auto;aspect-ratio:1}
+  .esc .banco-topo .chips,.esc .banco-topo .acoes{min-width:0;max-width:100%}
+}
 .banco-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e3);margin-bottom:var(--e3)}
 .banco-topo .acoes{display:flex;flex-wrap:wrap;gap:var(--e2)}
 .grade-banco{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3)}
