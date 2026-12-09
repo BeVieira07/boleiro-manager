@@ -24,6 +24,17 @@ const ORDENS = {
   nome: ['Nome', (a, b) => a.name.localeCompare(b.name, 'pt-BR')],
   caixa: ['Caixa', (a, b) => b.balance - a.balance]
 };
+const NACIONALIDADE_PADRAO = 'Brasileira';
+const NACIONALIDADES = [
+  'Alemã', 'Angolana', 'Argentina', 'Australiana', 'Austríaca', 'Belga', 'Boliviana',
+  'Brasileira', 'Cabo-verdiana', 'Camaronesa', 'Canadense', 'Chilena', 'Chinesa',
+  'Colombiana', 'Costa-riquenha', 'Croata', 'Dinamarquesa', 'Egípcia', 'Equatoriana',
+  'Escocesa', 'Espanhola', 'Estadunidense', 'Francesa', 'Ganesa', 'Grega', 'Holandesa',
+  'Inglesa', 'Irlandesa', 'Italiana', 'Japonesa', 'Marfinense', 'Marroquina', 'Mexicana',
+  'Moçambicana', 'Neozelandesa', 'Nigeriana', 'Norueguesa', 'Paraguaia', 'Peruana',
+  'Polonesa', 'Portuguesa', 'Senegalesa', 'Sul-africana', 'Sul-coreana', 'Sueca',
+  'Suíça', 'Turca', 'Ucraniana', 'Uruguaia', 'Venezuelana'
+];
 const preparados = new Map();
 const paisesDoNovoJogo = [BRASIL, ...Object.keys(CAMPEONATOS)];
 
@@ -161,7 +172,7 @@ export function configurarCarreira(id) {
   if (ui.novos.length || !clubesPreparados(escolha.pais).some(c => c.id === id)) return;
   escolha.id = id;
   escolha.etapa = 'perfil';
-  escolha.perfil ??= { carreira: '', nome: '', visual: 'curto', nacionalidade: 'Brasileira' };
+  escolha.perfil ??= { carreira: '', nome: '', visual: 'curto', nacionalidade: NACIONALIDADE_PADRAO };
   go('inicio');
 }
 
@@ -169,13 +180,14 @@ export function editarPerfilCarreira(campo, valor) {
   const { perfil, etapa } = ui.escolhaClube;
   if (etapa !== 'perfil') return;
   if (campo === 'visual' && Object.hasOwn(VISUAIS_TREINADOR, valor)) perfil.visual = valor;
-  if (['nome', 'carreira', 'nacionalidade'].includes(campo)) perfil[campo] = valor.slice(0, 60);
+  if (campo === 'nacionalidade' && NACIONALIDADES.includes(valor)) perfil.nacionalidade = valor;
+  if (['nome', 'carreira'].includes(campo)) perfil[campo] = valor.slice(0, 60);
 }
 
 export function reverContrato() {
   const escolha = ui.escolhaClube;
   if (escolha.etapa !== 'perfil') return;
-  for (const campo of ['carreira', 'nome', 'nacionalidade']) {
+  for (const campo of ['carreira', 'nome']) {
     escolha.perfil[campo] = escolha.perfil[campo].trim();
     if (!escolha.perfil[campo]) {
       const input = document.getElementById('perfil-' + campo);
@@ -220,7 +232,13 @@ function perfilCarreira(c, clubes) {
         <fieldset><legend>Visual do treinador</legend><div class="carreira-visuais">${Object.keys(VISUAIS_TREINADOR).map(id =>
           `<label><input class="sr" type="radio" name="visual" value="${id}" data-mudar="editarPerfilCarreira|visual"${perfil.visual === id ? ' checked' : ''}>${retratoTreinador(id)}<span class="visual-selecionado" aria-hidden="true">${icone('ok', { tam: 14 })}</span></label>`).join('')}</div></fieldset>
         ${campo('nome', 'Nome do treinador')}
-        ${campo('nacionalidade', 'Nacionalidade')}
+        <label>Nacionalidade
+          <select id="perfil-nacionalidade" data-mudar="editarPerfilCarreira|nacionalidade">
+            ${NACIONALIDADES.map(nacionalidade =>
+              `<option value="${nacionalidade}"${perfil.nacionalidade === nacionalidade ? ' selected' : ''}>${nacionalidade}</option>`
+            ).join('')}
+          </select>
+        </label>
         <button type="button" class="btn" data-acao="reverContrato">Revisar contrato</button>`}
     </section></div></div>`;
 }
