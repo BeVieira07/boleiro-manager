@@ -22,6 +22,8 @@ test('comprar da Europa: o jogador sai do clube europeu e não volta ao reabrir 
   assert.ok(pid);
   reabrir(j);
   assert.ok(j.run(`userClub().players.some(p=>p.id==='${pid}')`));
+  j.acao('go|elenco');
+  assert.ok(j.html().includes(`src="https://media.api-sports.io/football/players/${pid.slice(1)}.png"`));
   assert.equal(j.run(`clubesEuropa().filter(c=>c.players.some(p=>p.id==='${pid}')).length`), 0);
   const ids = j.run('[...S.clubs,...clubesEuropa()].flatMap(c=>c.players.map(p=>p.id))');
   assert.equal(ids.length, new Set(ids).size, 'nenhum jogador em dois clubes');
@@ -67,6 +69,7 @@ test('save de antes recebe os clubes europeus ao abrir, e o Mercado filtra por p
   assert.deepEqual([...j.html().matchAll(/<option value="(PO\d)"/g)].map(m => m[1]), ['PO1', 'PO2']);
   j.acao('filtrarMercado|liga', 'PO2');
   assert.match(j.html(), /Liga Portugal 2/);
+  assert.match(j.html(), /<img src="https:\/\/media\.api-sports\.io\/football\/players\/\d+\.png"/);
   assert.doesNotMatch(j.html().split('id="corpoMercado"')[1], /Série [ABCD]|Liga Portugal<\/span>/, 'só jogadores da Liga Portugal 2');
   assert.deepEqual(problemasNasTelas(j, ['mercado']), []);
 });

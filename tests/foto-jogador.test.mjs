@@ -10,6 +10,9 @@ test('#542: foto real quando há, sempre com a camisa do clube por baixo; endere
   assert.match(com, /<img src="https:\/\/media\.api-sports\.io\/football\/players\/123\.png" alt="" loading="lazy"/);
   assert.match(com, /class="camisa-svg"[^]*fill="#c4122e"[^]*>9<\/text>/);
   assert.match(com, /aria-hidden="true"/);
+  const importado = fotoJogador({ id: 'p439032', name: 'Rubén Montero', number: 33 }, c);
+  assert.match(importado, /<img src="https:\/\/media\.api-sports\.io\/football\/players\/439032\.png" alt="" loading="lazy"/);
+  assert.doesNotMatch(fotoJogador({ id: 'sc121_439032', name: 'Jovem', photo: null }, c), /<img/);
   assert.doesNotMatch(fotoJogador({ name: 'B', number: 5, photo: null }, c), /<img/);
   assert.doesNotMatch(fotoJogador({ name: 'C', number: 5, photo: 'javascript:alert(1)' }, c), /<img|javascript/);
   assert.doesNotMatch(fotoJogador({ name: 'D', number: 5, photo: 'https://x.com/a.png" onload="alert(1)' }, c), /onload|<img/);
