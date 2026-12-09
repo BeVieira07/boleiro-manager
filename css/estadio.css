@@ -49,7 +49,9 @@
 /* o conteúdo fica no alto (no celular o cabeçalho é bem mais alto que a tela) e a foto ocupa até 460 px, com o resto escuro */
 .vivo-intro{position:absolute;inset:0;z-index:6;display:grid;place-items:start center;overflow:hidden;border-radius:inherit;cursor:pointer;
   background:#0d1013;animation:intro-sai .4s ease 2.4s forwards}
-.vivo-intro .estadio-foto{position:absolute;top:0;left:0;right:0;height:min(100%,460px);aspect-ratio:auto;animation:intro-zoom 2.8s ease-out both}
+.vivo-intro .estadio-foto{position:absolute;top:0;left:0;right:0;height:min(100%,460px);aspect-ratio:auto;background:transparent;animation:intro-zoom 2.8s ease-out both}
+.vivo-intro .estadio-foto:has(>img) .estadio-svg,
+.vivo-intro .estadio-foto img:not(.foto-carregada){visibility:hidden}
 .vivo-intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(8 10 12 / .5),rgb(8 10 12 / .78) 300px,#0d1013 460px)}
 .intro-conteudo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:var(--e3);padding:var(--e4);
   margin-top:clamp(var(--e5),9vh,110px);text-align:center;animation:entra .5s ease .15s both}
@@ -91,6 +93,6 @@
 /* opção "Animações" desligada (Configurações): igual ao "reduzir movimento" do sistema */
 .sem-animacao *,.sem-animacao *::before,.sem-animacao *::after{animation:none!important;transition:none!important}
 /* #563: na entrada do estádio, o crédito sai da foto (que tem zoom e fica sob o degradê) e vai para o canto de cima */
-.vivo-intro .estadio-credito{display:none!important}
+.vivo-intro:not(:has(.foto-carregada)) .intro-credito{display:none}
 .intro-credito{position:absolute;top:0;right:0;z-index:2;max-width:100%;margin:0;padding:2px 8px;border-radius:0 0 0 var(--r-sm);
   background:rgb(8 10 12 / .7);color:#e9eef2;font-size:11px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -28,10 +28,11 @@ export function estadioSvg(c) {
   </svg>`;
 }
 /** Foto do estádio por cima do desenho; se a foto não carregar, ela some e o desenho aparece. */
-export function fotoEstadioHtml(c, e = estadioDe(c)) {
+export function fotoEstadioHtml(c, e = estadioDe(c), { entrada = false } = {}) {
   // #563: crédito da foto do Commons (autor e licença); some junto com a foto se ela não carregar (CSS: só depois do img)
-  const credito = e.foto && e.pagina ? `<p class="estadio-credito">Foto: ${esc(e.credito || 'Wikimedia Commons')} · <a href="${esc(e.pagina)}" target="_blank" rel="noopener">Commons</a></p>` : '';
-  return `<div class="estadio-foto">${estadioSvg(c)}${e.foto ? `<img src="${esc(e.foto)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">${credito}` : ''}</div>`;
+  const credito = !entrada && e.foto && e.pagina ? `<p class="estadio-credito">Foto: ${esc(e.credito || 'Wikimedia Commons')} · <a href="${esc(e.pagina)}" target="_blank" rel="noopener">Commons</a></p>` : '';
+  const carga = entrada ? 'fetchpriority="high" onload="this.classList.add(\'foto-carregada\')"' : 'loading="lazy"';
+  return `<div class="estadio-foto">${estadioSvg(c)}${e.foto ? `<img src="${esc(e.foto)}" alt="" ${carga} decoding="async" onerror="this.remove()">${credito}` : ''}</div>`;
 }
 
 /** Jogos em casa do clube nesta temporada que já têm público. */

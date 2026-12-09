@@ -29,7 +29,12 @@ test('#563: o cartão do estádio mostra o crédito com link para o arquivo; fot
   const id = j.run('Object.keys(ESTADIOS).find(id => ESTADIOS[id][4])'), e = j.run(`estadioDe({ id: '${id}' })`);
   const html = j.run(`fotoEstadioHtml({ id: '${id}', name: 'Teste', color: '#123456' })`);
   assert.ok(html.includes(`<img src="${e.foto}"`));
+  assert.match(html, /loading="lazy"/);
   assert.ok(html.includes(`<p class="estadio-credito">Foto: ${j.run(`esc(estadioDe({ id: '${id}' }).credito)`)} · <a href="${e.pagina}" target="_blank" rel="noopener">Commons</a></p>`), html);
+  const entrada = j.run(`fotoEstadioHtml({ id: '${id}', name: 'Teste' }, undefined, { entrada: true })`);
+  assert.ok(entrada.includes(`<img src="${e.foto}"`));
+  assert.match(entrada, /fetchpriority="high" onload="[^"]*foto-carregada/);
+  assert.doesNotMatch(entrada, /loading="lazy"|estadio-credito/);
   const api = j.run('Object.keys(ESTADIOS).find(id => !ESTADIOS[id][4] && ESTADIOS[id][3])');
   if (api) assert.doesNotMatch(j.run(`fotoEstadioHtml({ id: '${api}', name: 'Teste' })`), /estadio-credito/);
 });

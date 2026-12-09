@@ -19,8 +19,8 @@ export const animacoesLigadas = () => typeof globalThis.matchMedia === 'function
 export function htmlIntro(v) {
   const H = clubById(v.g.h), A = clubById(v.g.a), e = estadioDe(H);
   return `<div class="vivo-intro" id="av-intro" data-acao="avPularIntro">
-    ${v.g.neutro ? `<div class="estadio-foto">${estadioSvg(H)}</div>` : fotoEstadioHtml(H, e)}
-    ${!v.g.neutro && e.pagina ? `<p class="intro-credito">Foto: ${esc(e.credito || 'Wikimedia Commons')} · Wikimedia Commons</p>` : ''}
+    ${v.g.neutro ? `<div class="estadio-foto">${estadioSvg(H)}</div>` : fotoEstadioHtml(H, e, { entrada: true })}
+    ${!v.g.neutro && e.foto && e.pagina ? `<p class="intro-credito">Foto: ${esc(e.credito || 'Wikimedia Commons')} · Wikimedia Commons</p>` : ''}
     <div class="intro-conteudo">
       <p class="intro-estadio">${icone('estadio')}${esc(v.g.neutro ? 'Campo neutro' : e.nome)}</p>
       <div class="intro-times">${crest(H, 'g')}<span class="intro-x" aria-hidden="true">x</span><span class="sr">contra</span>${crest(A, 'g')}</div>
