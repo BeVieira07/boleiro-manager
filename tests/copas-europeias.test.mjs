@@ -56,6 +56,20 @@ test('Coppa Italia: os mais fortes folgam na primeira fase e a semifinal é em i
   assert.deepEqual(problemasNasTelas(j), []);
 });
 
+test('#580: as quatro copas convidam clubes da terceira divisão sem abrir as ligas para carreira', () => {
+  for (const [pais, liga, inferior, vagas] of [
+    ['Espanha', 'ES1', 'ES3', 22], ['Itália', 'IT1', 'IT3', 4],
+    ['França', 'FR1', 'FR3', 17], ['Portugal', 'PO1', 'PO3', 20]
+  ]) {
+    const j = iniciar(pais, liga);
+    const convidados = j.run('S.copa.convidados.map(id => clubById(id))');
+    assert.equal(convidados.length, vagas, pais);
+    assert.ok(convidados.every(c => c.liga === inferior && c.players.length >= 11));
+    assert.equal(j.run(`divisions().includes('${inferior}')`), false);
+    if (inferior === 'IT3') assert.deepEqual(convidados.map(c => c.id).sort(), ['e1584','e1709','e516','e9539']);
+  }
+});
+
 test('Copa del Rey: o jogo único é na casa do clube da divisão mais baixa', () => {
   const j = iniciar('Espanha', 'ES1');
   assert.equal(j.run('nomeCopa()'), 'Copa del Rey');

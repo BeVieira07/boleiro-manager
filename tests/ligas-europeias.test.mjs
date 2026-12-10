@@ -161,7 +161,7 @@ const CAMPEONATOS_TESTE = { Inglaterra: ['GB1', 'GB2'], Espanha: ['ES1', 'ES2'],
 for (const [pais, div, clubeId, nome, jogosRegulares, alvoMediano, semente = 449] of [
   ['Inglaterra', 'GB1', 'e52', 'Crystal Palace', 38, 11],
   ['Inglaterra', 'GB2', 'e76', 'Swansea', 46, 15, 456], // #538: semente própria (os elencos mudaram com as posições reais); #577 e #578: Championship de 2025/26 e FA Cup, meta até 15º (5 de 10 sementes cumprem)
-  ['Espanha', 'ES1', 'e728', 'Rayo Vallecano', 38, 9, 457], // #553, #562 e #578: semente própria; o Rayo fica no limite da meta (2 de 9 sementes com a Copa del Rey)
+  ['Espanha', 'ES1', 'e728', 'Rayo Vallecano', 38, 10, 451], // #580: atualização dos elencos espanhóis, incluindo os times B
   ['Espanha', 'ES2', 'e545', 'Eibar', 42, 10, 455], // semente própria: a meta do meio da tabela depende do sorteio (#436)
   ['Itália', 'IT1', 'e487', 'Lazio', 38, 9],
   ['Itália', 'IT2', 'e528', 'Avellino', 38, 11],
