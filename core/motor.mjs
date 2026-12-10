@@ -3,6 +3,7 @@ import { jogarContinentais } from './continental.mjs';
 import { rodadaOlheiros } from './olheiros.mjs';
 import { concluirCopa, jogarCopa } from './copa.mjs';
 import { renovarPropostasDeClubes } from './carreira.mjs';
+import { acompanharPromessas, avisarJovemDaBase } from './celular.mjs';
 import { limparEventosAntigos } from './aovivo.mjs';
 import { anotarTitulares, atualizarEnergia, energiaDaSaidaForcada, fatorEnergia } from './energia.mjs';
 import { atualizarConfianca } from './diretoria.mjs';
@@ -159,6 +160,7 @@ export function jogarRodada({ adiarCopa = false, assistir = null, cansacoNoJogo 
   const jogoDe=c=>games.find(g=>g.h===c.id||g.a===c.id);
   for(const t of ativos){
     const uc=clubDo(t),mine=jogoDe(uc),div=divOf(uc);
+    acompanharPromessas(t,mine);
     const regular=brasil||S.round<rodadasDaDivisao(div);
     if(regular)addFin(`Cota de TV — rodada ${S.round+1}`,tvQuota(uc),uc);
     if(mine&&mine.h===uc.id&&!mine.neutro){
@@ -217,6 +219,7 @@ function concluirRodada(games){
   for(const t of tecnicos().filter(t=>!t.demitido)){
     const uc=clubDo(t), jogo=games.find(g=>g.h===uc.id||g.a===uc.id);
     if(jogaNoBrasil()||S.round<=rodadasDaDivisao(divOf(uc))||jogo)atualizarConfianca(t,jogo);
+    if (!t.demitido) avisarJovemDaBase(t);
     if(uc.balance<0)addNews('⚠️ Caixa negativo! Venda jogadores para equilibrar as contas.',uc.id);
   }
   renovarPropostasDeClubes();

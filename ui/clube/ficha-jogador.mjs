@@ -15,6 +15,7 @@ import { icone } from '../icones.mjs';
 import { negociar } from './mercado.mjs';
 import { botaoObservar, observadosAtuais } from './observados.mjs';
 import { crest, openModal } from '../partida/partida.mjs';
+import { fotoJogador } from './foto.mjs';
 import { posTag } from './posicoes.mjs';
 
 export function botaoFicha(p, origem = '') {
@@ -46,7 +47,7 @@ export function abrirFicha(pid, origem) {
   const preco = p.listed && !ehHumano(c) && !loanOf(pid) ? [['Preço pedido', money(precoPedido(pid))]] : [];
   const acoes = negociar(p, c, { soImediatas: origem !== 'mercado' });
   const forma = Number(p.forma) || 0;
-  openModal(`<h2>${esc(p.name)}</h2>
+  openModal(`<h2 class="ficha-nome">${fotoJogador(p, c)} ${esc(p.name)}</h2>
     <p class="ficha-clube">${crest(c)} <b>${esc(c.name)}</b> <span class="muted">${esc(ehEstrangeiro(c) ? competicaoDe(c) : DIVS[divOf(c)])}</span></p>
     ${situacao ? `<div class="row">${situacao}</div>` : ''}
     ${dados([

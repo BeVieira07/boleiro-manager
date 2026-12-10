@@ -12,12 +12,14 @@ const falso = () => new Proxy(function () {}, {
   get: (t, k) => k === 'value' ? '5' : k === 'checked' ? false : k === Symbol.toPrimitive ? () => '' : falso(),
   set: () => true, apply: () => falso()
 });
-const amb = { app: '', alertas: [], ls: {}, limite: Infinity, campos: {} };
+const amb = { app: '', modal: '', alertas: [], ls: {}, limite: Infinity, campos: {} };
 // campo de formulário com valor definido pelo teste (j.campo(id, valor))
 const campo = id => new Proxy(falso(), { get: (t, k) => k === 'value' ? amb.campos[id] : k === 'checked' ? !!amb.campos[id] : falso() });
 const appEl = new Proxy({}, { set: (t, k, v) => { if (k === 'innerHTML') amb.app = v; return true }, get: () => falso() });
+const modalEl = new Proxy({}, { set: (t, k, v) => { if (k === 'innerHTML') amb.modal = v; return true },
+  get: (t, k) => k === 'innerHTML' ? amb.modal : falso() });
 globalThis.__TESTE__ = true;
-globalThis.document = { getElementById: id => id === 'app' ? appEl : id in amb.campos ? campo(id) : falso(), querySelector: () => falso(), querySelectorAll: () => [], createElement: () => falso(), body: falso(), addEventListener() {} };
+globalThis.document = { getElementById: id => id === 'app' ? appEl : id === 'mbox' ? modalEl : id in amb.campos ? campo(id) : falso(), querySelector: () => falso(), querySelectorAll: () => [], createElement: () => falso(), body: falso(), addEventListener() {} };
 globalThis.window = { scrollTo() {}, addEventListener() {} };
 globalThis.localStorage = {
   getItem: k => amb.ls[k] ?? null,
@@ -69,7 +71,7 @@ const avaliar = new Function('escopo', 'codigo', 'with (escopo) { return eval(co
 export function carregarJogo({ boot = false, landing = false, ls = {}, limiteLs = Infinity, estaduais = false, continentais = false, europa = false, semente = 20261115 } = {}) {
   Math.random = sorteioFixo(semente);
   ESTADUAIS.ligados = estaduais; CONTINENTAIS.ligados = continentais; definirBaseEuropa(europa ? DADOS_EUROPA : null);
-  amb.app = ''; amb.alertas = []; amb.ls = ls; amb.limite = limiteLs; amb.campos = {};
+  amb.app = ''; amb.modal = ''; amb.alertas = []; amb.ls = ls; amb.limite = limiteLs; amb.campos = {};
   usarEstado(null); Object.assign(ui, JSON.parse(UI_INICIAL)); salvarJogo.avisou = false;
   if (boot) { main.iniciar(); if (!landing) main.executar('go|menu') }
   return { run: c => avaliar(escopo, c), ls: amb.ls, alertas: amb.alertas, html: () => amb.app, acao: (spec, ...extra) => main.executar(spec, extra), campo: (id, v) => { amb.campos[id] = v }, main };

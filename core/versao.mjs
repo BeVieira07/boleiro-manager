@@ -17,6 +17,7 @@ import { definirMeta, migrarDiretoria } from './diretoria.mjs';
 import { DIVS, S, clubDo, divOf, ehHumano, jogaNoBrasil, migrarTecnicos, reindex, startBalance, tecnicos, usarEstado } from './estado.mjs';
 import { limparEventosAntigos } from './aovivo.mjs';
 import { prepararEstrangeiro } from './estrangeiros.mjs';
+import { migrarCelular } from './celular.mjs';
 import { migrarPenaltis } from './penaltis.mjs';
 import { POSD, atribuirPosicoes, migrarPosicoes, numerarElenco, simplificarPosicoes } from './posicoes.mjs';
 import { baseEuropa } from './europa.mjs';
@@ -105,6 +106,7 @@ const MIGRACOES = [
   s => { for (const c of [...s.clubs, ...Object.values(s.continentais?.estrangeiros ?? {})]) numerarElenco(c) }, // 26: camisas repetidas no mesmo elenco (#416)
   s => { for (const c of s.clubs) { delete c.cobradores; delete c.cantos } }, // 27: sem o quadro de pênaltis na Escalação, vale a ordem automática (#537)
   s => migrarPosicoesReais(s), // 28: posições reais no meio e no ataque (#538)
+  s => migrarCelular(s), // 29: respostas do celular por clube e temporada (#572, #573)
 ];
 /** #538: o meio e o ataque voltam às posições reais (VOL, MC, MEI, PE, ATA, PD). Quem está nos dados recebe a de lá;
  *  os outros (base, jogadores gerados, sem casamento) são redistribuídos pela camisa e pelo equilíbrio do elenco. */

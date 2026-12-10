@@ -108,7 +108,12 @@ export function aplicarDisponibilidade(games){
       if(e.t==='lesao')P[e.pid].inj=e.rodadas;
       else if(e.t==='vermelho')suspenderPorVermelho(P[e.pid],SUSPENSAO_POR_EXPULSAO);
       else continue;
-      addNews(noticiaDe(e),g[e.side]);
+      const medico = e.t === 'lesao' ? { celular: {
+        id: `medico-${S.round}-${g.uf ? S.estaduais?.dia : 'liga'}-${g.h}-${g.a}-${e.pid}`,
+        ano: S.season, clubeOrigem: g[e.side], de: 'Médico', ic: 'lesao', pid: e.pid, assunto: 'Lesão de ' + e.name,
+        texto: `${e.name} ficará fora por ${e.rodadas} ${e.rodadas === 1 ? 'rodada' : 'rodadas'}.`
+      } } : undefined;
+      addNews(noticiaDe(e),g[e.side],S.round,medico);
     }
     const data = g.uf ? `estadual|${g.uf}|${S.estaduais?.dia}` : S.round;
     g.amarelos = { rodada: S.round, chave: `${S.season}|${data}|${g.h}|${g.a}`, contagens: {} };

@@ -12,6 +12,7 @@ import { escolherIngresso, reformarEstadio } from './estadio.mjs';
 import { RODADA_ESTADUAL } from './estadual.mjs';
 import { BANCO_MAX } from './lances.mjs';
 import { contratarOlheiro, dispensarDoRelatorio, trazerDoRelatorio } from './olheiros.mjs';
+import { responderEntrevista, responderReserva } from './celular.mjs';
 import { P, S, addNewsTodos, clubById, clubDo, criarJogo, ehHumano, tec, tecnicos, usarTecnico, userClub } from './estado.mjs';
 import { migrarSave } from './versao.mjs';
 import { aceitarOferta, alternarEmprestimo, alternarVenda, comprarJa, proporCompra, recusarOferta, responderContraCompra, venderJa } from './mercado.mjs';
@@ -126,6 +127,8 @@ const MERCADO = {
   contratarOlheiro: a => contratarOlheiro({ n: a.n, temporadas: a.temporadas, pos: a.pos, liga: a.liga }), // #531: conferido lá
   trazerRelatorio: a => trazerDoRelatorio(String(a.id)),
   dispensarRelatorio: a => dispensarDoRelatorio(String(a.id)),
+  responderReserva: a => responderReserva(String(a.pid), Number(a.opcao)),
+  responderEntrevista: a => responderEntrevista(String(a.id), Number(a.opcao)),
   focoBase: a => escolherFocoBase(String(a.pid), a.foco ? String(a.foco) : null), // #493
   rodarJovem: a => emprestarParaRodar(String(a.pid)), // #495
   assinarBase: a => assinarContratoBase(String(a.pid)), // #499

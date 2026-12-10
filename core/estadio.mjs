@@ -93,13 +93,19 @@ function pontosRecentes(id, n = 5) {
   return j ? pts / j : null;
 }
 
+export function classicoLocal(H, A) {
+  if (!H || !A) return false;
+  const cidade = estadioDe(H).cidade;
+  return Boolean(cidade && cidade === estadioDe(A).cidade);
+}
+
 /** Público do jogo g ({h, a} e o tipo: copa, playoff, final, uf, continental). Nunca passa da capacidade do mandante.
  *  rodada: só para a prévia de um jogo futuro (o sorteio próprio depende da rodada). */
 export function publicoDoJogo(g, H = clubById(g.h), A = clubById(g.a), rodada = S.round) {
-  const eh = estadioDe(H), ea = estadioDe(A), tipo = tipoDoJogo(g), ppg = pontosRecentes(H.id), cap = capacidade(H);
+  const tipo = tipoDoJogo(g), ppg = pontosRecentes(H.id), cap = capacidade(H);
   const fase = ppg == null ? 1 : 0.8 + 0.4 * ppg / 3; // 0,8 em má fase a 1,2 ganhando tudo
   const adversario = clamp(1 + 0.015 * ((A.strength ?? 60) - (H.strength ?? 60)), 0.85, 1.3);
-  const classico = eh.cidade && eh.cidade === ea.cidade ? 1.4 : H.uf && H.uf === A.uf ? 1.1 : 1;
+  const classico = classicoLocal(H, A) ? 1.4 : H.uf && H.uf === A.uf ? 1.1 : 1;
   const sorte = 0.92 + 0.16 * mulberry32(hashStr(`${S.seed}|${S.season}|${rodada}|${g.h}|${g.a}|${tipo}|pub`))();
   const clube = ingressoDe(H).publico * (1 + regraEstadio(H).atrai); // #552: preço do ingresso e reformas
   return clamp(Math.round(torcidaDe(H) * PESO[tipo] * fase * adversario * classico * sorte * clube), Math.min(200, cap), cap);

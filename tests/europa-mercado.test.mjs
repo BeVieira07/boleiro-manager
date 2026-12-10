@@ -24,6 +24,9 @@ test('comprar da Europa: o jogador sai do clube europeu e não volta ao reabrir 
   assert.ok(j.run(`userClub().players.some(p=>p.id==='${pid}')`));
   j.acao('go|elenco');
   assert.ok(j.html().includes(`src="https://media.api-sports.io/football/players/${pid.slice(1)}.png"`));
+  j.acao('abrirFicha|' + pid);
+  assert.ok(j.run("document.getElementById('mbox').innerHTML").includes(`src="https://media.api-sports.io/football/players/${pid.slice(1)}.png"`));
+  assert.match(j.run(`cartaoBanco(P['${pid}'])`), /<img src="https:\/\/media\.api-sports\.io\/football\/players\/\d+\.png"/);
   assert.equal(j.run(`clubesEuropa().filter(c=>c.players.some(p=>p.id==='${pid}')).length`), 0);
   const ids = j.run('[...S.clubs,...clubesEuropa()].flatMap(c=>c.players.map(p=>p.id))');
   assert.equal(ids.length, new Set(ids).size, 'nenhum jogador em dois clubes');

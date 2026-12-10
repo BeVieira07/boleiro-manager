@@ -2,6 +2,117 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { carregarJogo, clubeDaSerie } from './jogo.mjs';
 
+const modal = j => j.run("document.getElementById('mbox').innerHTML");
+
+test('#572: promessa vale pelos dois jogos e o jogador manda nova mensagem pelo resultado', () => {
+  for (const cumprida of [true, false]) {
+    const j = carregarJogo({ boot:true });
+    j.run("newGame('c127'); S.round = 3; for (const p of userClub().players) p.jt = 3");
+    const id = j.run("userClub().players[0].jt = 0; userClub().players[0].forma = 0; userClub().players[0].id");
+    j.acao('responderCelular|reserva-' + id + '|0');
+    j.run(`{
+      const p = P['${id}'], t = tec(), clube = userClub().id;
+      acompanharPromessas(t, {h:clube, escalacoes:{h:{xi:[p.id]}}});
+      S.round++;
+      acompanharPromessas(t, {h:clube, escalacoes:{h:{xi:${cumprida} ? [p.id] : []}}});
+      S.round++;
+    }`);
+    assert.equal(j.run(`P['${id}'].forma`), cumprida ? 0.65 : -0.65);
+    const recado = j.run('mensagensCelular()').find(m => m.id === 'promessa-' + id);
+    assert.match(recado.assunto, cumprida ? /Obrigado/ : /Ainda quero/);
+    assert.equal(recado.rodada, 5);
+  }
+});
+
+test('#572: ações na conversa usam a proposta e a confirmação de renovação do jogo', async () => {
+  const j = carregarJogo({ boot:true });
+  j.run("newGame('c127'); userClub().players.forEach(p => p.contrato = 3); userClub().players[0].contrato = 1");
+  const id = j.run("userClub().players[0].id");
+  j.acao('abrirCelular|contratos');
+  assert.match(modal(j), new RegExp('renovarContratoCelular\\|' + id));
+  j.acao('renovarContratoCelular|' + id);
+  assert.ok(j.alertas.some(m => /pede \d+% de aumento/.test(m)));
+  j.run(`tec().offers = ['teste1','teste2'].map(id => ({id,pid:userClub().players.at(-1).id,from:'c121',amount:15,until:3}))`);
+  j.acao('abrirCelular|oferta-teste1');
+  assert.match(modal(j), /Aceitar proposta/);
+  await j.acao('propostaCelular|oferta-teste1|recusar');
+  assert.equal(j.run("tec().offers.some(o => o.id === 'teste1')"), false);
+  const negociado = j.run('tec().offers[0].pid');
+  await j.acao('propostaCelular|oferta-teste2|aceitar');
+  assert.equal(j.run(`P['${negociado}'].clubId`), 'c121');
+});
+
+test('#573: médico, base, torcida, diretoria e imprensa refletem os fatos da rodada', () => {
+  const j = carregarJogo({ boot:true });
+  j.run(`{
+    newGame('c127');
+    S.estaduais = null;
+    const c = userClub(), p = c.players[0], rival = S.clubs.find(x => x.name === 'Fluminense');
+    const partida = {h:c.id, a:rival.id, hg:2, ag:1, pub:capacidade(c), ev:[{t:'lesao', pid:p.id, name:p.name, side:'h', m:10, rodadas:3}]};
+    S.fixtures[0] = [partida];
+    S.fixtures[1] = [{h:rival.id, a:c.id}];
+    aplicarDisponibilidade([partida]);
+    S.round = 1;
+    const jovem = c.base[0]; jovem.age = 18; jovem.faixa = [3,4];
+    avisarJovemDaBase(tec());
+    tec().confFat = [{t:'Vitória',v:1.5}];
+  }`);
+  const mensagens = j.run('mensagensCelular()');
+  assert.match(mensagens.find(m => m.de === 'Médico').texto, /3 rodadas/);
+  assert.match(mensagens.find(m => m.de === 'Torcida').assunto, /Vitória no clássico/);
+  assert.match(mensagens.find(m => m.de === 'Base').assunto, /chance/);
+  assert.match(mensagens.find(m => m.de === 'Diretoria').texto, /Confiança.*Vitória/);
+  assert.deepEqual(mensagens.map(m => m.rodada), mensagens.map(m => m.rodada).sort((a,b) => b-a));
+  const imprensa = mensagens.find(m => m.de === 'Imprensa');
+  assert.equal(imprensa.rodada, 2);
+  assert.equal(imprensa.respostas.length, 3);
+  const antes = j.run('tec().conf');
+  j.acao('responderCelular|' + imprensa.id + '|2');
+  assert.equal(j.run('tec().conf'), antes + 1);
+  j.acao('responderCelular|' + imprensa.id + '|2');
+  assert.equal(j.run('tec().conf'), antes + 1);
+  j.acao('abrirCelular');
+  assert.match(modal(j), /Rodada 2/);
+});
+
+test('#573: o relatório chega ao celular e permite trazer ou dispensar o jovem', async () => {
+  const j = carregarJogo({ boot:true });
+  j.run(`newGame('c127'); userClub().balance = 100;
+    contratarOlheiro({n:4,temporadas:1,pos:['geral'],liga:'A'});
+    userClub().olheiros[0].faltam = 1; S.round = 6; rodadaOlheiros()`);
+  const [primeiro, segundo] = j.run("mensagensCelular().filter(m => m.destino === 'olheiro')");
+  assert.equal(primeiro.rodada, 6);
+  j.acao('abrirCelular|' + primeiro.id);
+  assert.match(modal(j), /Trazer para a base/);
+  await j.acao('relatorioCelular|' + primeiro.id + '|trazer');
+  assert.ok(j.run(`userClub().base.some(p => p.id === '${primeiro.jovem}')`));
+  await j.acao('relatorioCelular|' + segundo.id + '|dispensar');
+  assert.equal(j.run('mensagensCelular()').some(m => m.id === segundo.id), false);
+});
+
+test('#573: a torcida reage ao público do estadual e o aviso aparece uma vez', () => {
+  const j = carregarJogo({ boot:true, estaduais:true });
+  j.run(`{
+    newGame('c127');
+    const c = userClub(), rival = S.clubs.find(x => x.name === 'Fluminense');
+    const torneio = torneioDe(c.id);
+    torneio.rodadas[0] = [{h:c.id,a:rival.id}];
+  }`);
+  assert.equal(j.run("mensagensCelular().find(m => m.de === 'Imprensa')?.rodada"), 1);
+  j.run('lateral()');
+  j.run(`{
+    const c = userClub(), rival = S.clubs.find(x => x.name === 'Fluminense'), torneio = torneioDe(c.id);
+    Object.assign(torneio.rodadas[0][0], {hg:0,ag:2,pub:capacidade(c)});
+    torneio.rodadas[1] = [{h:c.id,a:rival.id,hg:1,ag:1,pub:100}];
+    S.estaduais.dia = 1;
+  }`);
+  assert.equal(j.run("mensagensCelular().find(m => m.de === 'Torcida')?.assunto"), 'Estádio lotado');
+  j.run('lateral(); lateral()');
+  assert.equal(j.alertas.filter(m => m === 'Nova mensagem de Torcida').length, 1);
+  j.run('S.estaduais.dia = 2');
+  assert.equal(j.run("mensagensCelular().find(m => m.de === 'Torcida')?.assunto"), 'Arquibancadas vazias');
+});
+
 test('celular usa dados do clube e preserva leitura e resposta no save', () => {
   const j = carregarJogo({ boot:true });
   j.run(`newGame('${clubeDaSerie(j)}')`);
