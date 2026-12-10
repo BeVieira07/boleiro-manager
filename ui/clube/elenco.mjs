@@ -88,12 +88,13 @@ export function filtrarElenco(campo, valor) {
 }
 
 /** Renovação de contrato (#49): mostra o que o jogador pede e, confirmado, faz a proposta (ele pode recusar). */
-export function renovar(pid) {
+export function renovar(pid, aoFinal) {
   const p = P[pid], q = pedidoRenovacao(pid);
   if (q.erro) { avisar(q.erro, 'erro'); return }
   confirmar({ titulo: `Renovar com ${p.name}?`, texto: `Ele pede ${Math.round(q.aumento * 100)}% de aumento: o salário vai de ${money(p.wage)} para ${money(q.salario)} por rodada, e o contrato passa de ${p.contrato} para ${q.anos} temporadas. Ele pode recusar.${seAposenta(p) ? ` Atenção: ${p.name} se aposenta no fim da temporada, então o contrato não vale até o fim.` : ''}`, ok: 'Propor renovação' }, () => {
-    if (ui.liga) return mercadoLiga({ tipo: 'renovar', pid }); // na liga, a resposta é sorteada no servidor (#35)
+    if (ui.liga) return mercadoLiga({ tipo: 'renovar', pid }).then(r => { if (r) aoFinal?.() }); // na liga, a resposta é sorteada no servidor (#35)
     const r = renovarContrato(pid); save(); render(); avisar(r.erro || r.msg, r.erro ? 'erro' : r.ok ? 'ok' : 'aviso');
+    aoFinal?.();
   });
 }
 

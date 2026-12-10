@@ -1,4 +1,4 @@
-import { ELENCO_MIN, checarRevelacoes, potInicial, tetoOvr, virarBase } from './base.mjs';
+import { ELENCO_MIN, checarRevelacoes, crescimentoJovem, potInicial, tetoOvr, virarBase } from './base.mjs';
 import { gerarConvites, registrarTitulo } from './carreira.mjs';
 import { CONTRATO_NOVO, vencerContratos } from './contratos.mjs';
 import { criarContinentais, vagasBrasileiras } from './continental.mjs';
@@ -82,7 +82,8 @@ export function iniciarTemporada(){
       p.o0=p.ovr;p.forma=0;
       const aposenta=seAposenta(p); // #418: a mesma regra do aviso
       p.age++;
-      const d=p.age<=21?ri(1,4):p.age<=24?ri(0,3):p.age<=29?ri(-1,1):p.age<=32?ri(-2,0):ri(-4,-1);
+      const ganho=p.age<=21?ri(1,4):p.age<=24?ri(0,3):p.age<=29?ri(-1,1):p.age<=32?ri(-2,0):ri(-4,-1);
+      const d=crescimentoJovem(p,ganho,p.jt>=MINUTAGEM[1][0]?1:0.6);
       p.ovr=clamp(d>0?Math.max(p.ovr,Math.min(p.ovr+d,tetoOvr(p))):p.ovr+d,40,95);p.oT=p.ovr;p.goals=0; // sobe só até o potencial (#50); oT: o teto da forma conta depois da idade (#44)
       const bm=bonusMinutagem(p);if(bm){p.ovr=Math.min(p.ovr+bm,Math.max(p.ovr,tetoOvr(p)));p.oT=p.ovr;addNews(`⏱️ ${p.name} ganhou rodagem como titular e subiu para ${p.ovr}.`,c.id)}delete p.jt; // #494
       if(aposenta){addNews(`👋 ${p.name} se aposentou.`,c.id);saiuDoJogo(p);continue}

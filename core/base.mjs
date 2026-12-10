@@ -27,6 +27,13 @@ export const tetoOvr = p => (p.pot == null ? 95 : Math.max(p.pot, 40));
 /** Faixa do potencial, de 1 a 5 estrelas. */
 export const estrelasPot = p => clamp(Math.ceil(((p.pot ?? p.ovr) - 55) / 8), 1, 5);
 
+/** O ganho sorteado também define quanto do potencial um jovem promissor alcança a cada virada. */
+export function crescimentoJovem(p, ganho, ritmo = 1) {
+  if (p.age > 24 || p.pot == null || estrelasPot(p) < 4) return ganho;
+  const margem = tetoOvr(p) - p.ovr;
+  return Math.max(ganho, Math.ceil(margem * (0.34 + ganho * 0.035) * ritmo));
+}
+
 /* ---------- investimento nas categorias de base (#490) ----------
    c.baseNivel = 1 a 5 (sem o campo: 1, o comportamento de antes). Cada nível: jovens por temporada, chance de craque,
    pontos a mais no potencial, crescimento na virada [mín, máx], custo para chegar nele e manutenção por temporada.
@@ -62,8 +69,9 @@ export function novoJovem(c, k, r = rnd) {
   const nv = regraBase(c);
   const p = fakePlayer({ id: c.id, players: c.base || [] }, k, pick(POS_BASE, r), r, [16, 18]);
   p.id = 'b' + p.id; // não se confunde com os gerados por ensureSquad
-  p.ovr = clamp(c.strength - 16 + ri(-4, 6, r), 40, 80);
-  p.pot = r() < nv.craque ? clamp(c.strength + ri(8, 14, r) + nv.pot, p.ovr + 8, 95) : clamp(p.ovr + ri(5, 14, r) + nv.pot, p.ovr, Math.min(95, c.strength + 6 + nv.pot));
+  p.ovr = clamp(c.strength - 16 + ri(-4, 6, r), 40, 79);
+  const tetoNormal = Math.max(p.ovr, Math.min(79, c.strength + 6 + nv.pot));
+  p.pot = r() < nv.craque ? clamp(c.strength + ri(8, 14, r) + nv.pot, p.ovr + 8, 95) : clamp(p.ovr + ri(5, 14, r) + nv.pot, p.ovr, tetoNormal);
   p.faixa = faixaInicial(p, c); // #492
   p.goals = 0; p.listed = false; p.contrato = CONTRATO_NOVO; refreshEconomics(p); p.clubId = c.id;
   return p;
@@ -82,7 +90,9 @@ export function virarBase() {
     const fica = [], [a, b] = regraBase(c).cresce, manut = manutencaoBase(c);
     if (manut > 0) addFin(`Manutenção da base (nível ${nivelBase(c)})`, -manut, c); // #490
     for (const p of c.base || []) {
-      p.age++; p.ovr = Math.min(tetoOvr(p), p.ovr + treinar(p, c, ri(a, b))); refreshEconomics(p); estreitar(p, c);
+      p.age++;
+      const ganho = crescimentoJovem(p, treinar(p, c, ri(a, b)));
+      p.ovr = Math.min(tetoOvr(p), p.ovr + ganho); refreshEconomics(p); estreitar(p, c);
       if (p.age === IDADE_PROFISSIONAL && !p.salarioPro && !p.pedido) pedirContrato(p, c); // #499
       if (p.age > BASE_IDADE_MAX) addNews(`🚪 ${p.name} passou da idade da base e foi dispensado.`, c.id); else fica.push(p);
     }

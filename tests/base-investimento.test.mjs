@@ -39,7 +39,7 @@ test('nível alto: mais jovens, mais potencial, mais craques', () => {
 
 test('na virada: manutenção nas finanças e crescimento maior', () => {
   const j = novo();
-  j.run('userClub().baseNivel=5;userClub().base.forEach(p=>{p.pot=95;p.age=16})');
+  j.run('userClub().baseNivel=5;userClub().base.forEach(p=>{p.pot=79;p.age=16})');
   const antes = j.run('Object.fromEntries(userClub().base.map(p=>[p.id,p.ovr]))'), manut = j.run('manutencaoBase(userClub())');
   jogarTemporada(j); virarTemporada(j);
   assert.ok(j.run('S.clubs.flatMap(c=>c.fin||[])').some(f => f.desc === 'Manutenção da base (nível 5)' && Math.abs(f.amount + manut) < 1e-9));

@@ -61,8 +61,11 @@ function chancesComCansaco(H, A, ph, pa, th, ta, neutro, casa = 1) {
 
 // Os números e autores de cada perna ficam na ordem dos clubes no confronto.
 export function placarDaPerna(g, volta) {
-  return volta ? { h: g.ag, a: g.hg, autores: { h: g.autores.a, a: g.autores.h } }
+  const placar = volta ? { h: g.ag, a: g.hg, autores: { h: g.autores.a, a: g.autores.h } }
     : { h: g.hg, a: g.ag, autores: g.autores };
+  if (g.pub != null) placar.pub = g.pub;
+  if (g.neutro) placar.neutro = true;
+  return placar;
 }
 
 export function jogoDaPerna(confronto, volta) {
@@ -70,6 +73,8 @@ export function jogoDaPerna(confronto, volta) {
   const h = volta ? 'a' : 'h', a = volta ? 'h' : 'a';
   const g = { h: confronto[h], a: confronto[a], hg: p?.[h] ?? null, ag: p?.[a] ?? null };
   if (p?.autores) g.autores = { h: p.autores[h], a: p.autores[a] };
+  if (p?.pub != null) g.pub = p.pub;
+  if (p?.neutro) g.neutro = true;
   if (volta && confronto.pen) g.pen = confronto.pen; // #267: a disputa aparece nos resultados da volta
   return g;
 }

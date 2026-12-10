@@ -167,6 +167,7 @@ export async function mercadoLiga(acao, msgOk) {
   if (!r) return;
   if (await carregar(L.id)) render();
   const msg = r.msg || msgOk; if (msg) avisar(msg, r.aceita === false ? 'info' : 'ok');
+  return r;
 }
 
 let recusando = false;

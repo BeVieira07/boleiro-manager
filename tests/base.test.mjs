@@ -6,6 +6,32 @@ import { carregarJogo, clubeDaSerie, jogarRodada, jogarTemporada, virarTemporada
 const novo = (div = 'A', i = 10) => { const j = carregarJogo({ boot: true }); j.run(`newGame('${clubeDaSerie(j, div, i)}')`); return j };
 const todos = 'S.clubs.flatMap(c=>c.players)';
 
+test('#462: jovens comuns predominam e quem tem potencial alto e joga chega perto do teto', () => {
+  const j = novo();
+  const r = j.run(`(() => {
+    const rng = mulberry32(462), clubes = ['A','B','C','D'].map(div => S.clubs.filter(c => c.division === div)[10]);
+    const base = clubes.flatMap(c => Array.from({ length: 300 }, (_, i) => novoJovem(c, i, rng)));
+    let sucesso = 0, abaixoDoTeto = true;
+    for (let i = 0; i < 300; i++) {
+      const p = { age: ri(17, 18, rng), ovr: ri(53, 66, rng), pot: ri(80, 94, rng), jt: 25 };
+      const normal = { ...p, pot: 73 };
+      while (p.age < 24) {
+        for (const jovem of [p, normal]) {
+          jovem.age++;
+          const ganho = crescimentoJovem(jovem, jovem.age <= 21 ? ri(1, 4, rng) : ri(0, 3, rng), 1);
+          jovem.ovr = Math.min(tetoOvr(jovem), jovem.ovr + ganho + bonusMinutagem(jovem));
+          if (jovem.ovr > jovem.pot) abaixoDoTeto = false;
+        }
+      }
+      if (p.ovr >= 80) sucesso++;
+    }
+    return { comuns: base.filter(p => estrelasPot(p) <= 3).length / base.length, sucesso, abaixoDoTeto };
+  })()`);
+  assert.ok(r.comuns >= 0.8 && r.comuns < 1);
+  assert.ok(r.sucesso >= 210, `${r.sucesso} de 300 alcançaram overall 80`);
+  assert.equal(r.abaixoDoTeto, true);
+});
+
 test('jogo novo: todo jogador tem potencial igual ou acima do overall, e os jovens têm mais margem', () => {
   const j = novo();
   assert.equal(j.run(`${todos}.every(p=>Number.isInteger(p.pot)&&p.pot>=p.ovr&&p.pot<=95)`), true);
