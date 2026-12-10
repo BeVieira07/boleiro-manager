@@ -9,8 +9,8 @@ const reabrir = j => { const id = j.run('S.saveId'); j.run('voltarMenu()'); j.ac
 test('os clubes europeus entram no mercado sem entrar no save', () => {
   const semEuropa = carregarJogo({ boot: true }); semEuropa.run(`newGame('${clubeDaSerie(semEuropa)}')`);
   const j = novo();
-  assert.equal(j.run('clubesEuropa().length'), 246);
-  assert.equal(j.run("clubesEuropa().filter(c=>c.pais==='Portugal').length"), 36);
+  assert.equal(j.run('clubesEuropa().length'), 327);
+  assert.equal(j.run("clubesEuropa().filter(c=>c.pais==='Portugal').length"), 56);
   assert.ok(j.run('clubesEuropa().every(c=>c.players.every(p=>P[p.id]===p&&p.value>0&&p.wage>0&&p.contrato>=1&&p.pot>=p.ovr&&p.pd))'));
   assert.ok(j.run('JSON.stringify(S).length') < semEuropa.run('JSON.stringify(S).length') * 1.01, 'o save não cresce');
   assert.doesNotMatch(j.run('JSON.stringify(S)'), /"liga":"GB1"/);
@@ -62,11 +62,11 @@ test('save de antes recebe os clubes europeus ao abrir, e o Mercado filtra por p
   const j = novo();
   j.run('delete S.europa;salvarJogo()');
   reabrir(j);
-  assert.equal(j.run('clubesEuropa().length'), 246);
+  assert.equal(j.run('clubesEuropa().length'), 327);
   j.acao('go|mercado');
   assert.match(j.html(), /<option value="Inglaterra"/);
   j.acao('filtrarMercado|pais', 'Portugal');
-  assert.deepEqual([...j.html().matchAll(/<option value="(PO\d)"/g)].map(m => m[1]), ['PO1', 'PO2']);
+  assert.deepEqual([...j.html().matchAll(/<option value="(PO\d)"/g)].map(m => m[1]), ['PO1', 'PO2', 'PO3']);
   j.acao('filtrarMercado|liga', 'PO2');
   assert.match(j.html(), /Liga Portugal 2/);
   assert.match(j.html(), /<img src="https:\/\/media\.api-sports\.io\/football\/players\/\d+\.png"/);
@@ -82,7 +82,7 @@ test('liga com amigos: o servidor compra da Europa e o estado da liga não carre
     const r=acaoMercadoLiga(estado,'u1',{tipo:'emprestimoJa',pid:c.players.find(x=>x.emprestar)?.id||p.id});
     return {r,tamanho:JSON.stringify(S).length,europeus:clubesEuropa().length}})()`);
   assert.equal(r.r.erro, undefined);
-  assert.equal(r.europeus, 246);
+  assert.equal(r.europeus, 327);
   assert.ok(r.tamanho < 900000, `estado da liga: ${r.tamanho}`);
 });
 

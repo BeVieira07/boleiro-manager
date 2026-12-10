@@ -30,10 +30,19 @@ const LIGAS = {
   PO2: { api: 95, nome: 'Liga Portugal 2', pais: 'Portugal', clubes: 18, centro: 60 },
   // #577: só jogam a copa nacional (não estão em CAMPEONATOS: fora da escolha de clube e da aba Mundo)
   GB3: { api: 41, nome: 'League One', pais: 'Inglaterra', clubes: 24, centro: 63 },
-  GB4: { api: 42, nome: 'League Two', pais: 'Inglaterra', clubes: 24, centro: 59 }
+  GB4: { api: 42, nome: 'League Two', pais: 'Inglaterra', clubes: 24, centro: 59 },
+  ES3: { api: [435, 436], nome: 'Primera Federación', pais: 'Espanha', clubes: 40, centro: 61, listas: ['ES3'] },
+  IT3: { nome: 'Serie C', pais: 'Itália', clubes: 4, centro: 60, listas: [] },
+  FR3: { api: 63, nome: 'National', pais: 'França', clubes: 17, centro: 59, listas: ['FR3'] },
+  PO3: { api: 865, nome: 'Liga 3', pais: 'Portugal', clubes: 20, centro: 55, listas: ['PO3'] }
 };
 // Calendários oficiais de 2025/26 e ids da API-Football. Extras vieram da terceira divisão.
 const COMPOSICOES = {
+  ES2: {
+    fonte: 'https://www.laliga.com/calendario-2025-2026/laliga-hypermotion',
+    ids: [534, 535, 537, 544, 545, 713, 715, 720, 722, 723, 724, 726, 731, 732, 799, 4665, 5254, 9580],
+    extras: [725, 8157, 9585, 10139] // Cultural Leonesa, Andorra, Real Sociedad B e Ceuta
+  },
   IT1: {
     fonte: 'https://img.legaseriea.it/vimages/68542726/259%20-%20anticipi%20e%20posticipi%20Serie%20A%20Enilive%2025-26%20%281-3%5E%29.pdf',
     ids: [487, 488, 489, 490, 492, 494, 495, 496, 497, 499, 500, 502, 503, 504, 505, 520, 523, 801, 867, 895]
@@ -78,11 +87,32 @@ const COMPOSICOES = {
     fonte: 'https://en.wikipedia.org/wiki/2025%E2%80%9326_EFL_League_Two',
     ids: [1334, 1336, 1342, 1345, 1347, 1348, 1352, 1353, 1360, 1361, 1362, 1363, 1365, 1367, 1370, 1372, 1376, 1381, 1819, 1832, 1842, 1844],
     extras: [1349, 1369] // Oldham e Barnet, da National League
+  },
+  ES3: {
+    fonte: 'https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202526',
+    ids: [711, 714, 716, 730, 4666, 4907, 5251, 5267, 5275, 5281, 9390, 9416, 9418, 9570, 9571, 9575, 9579, 9584, 9595, 9597, 9601, 9604, 9612, 9742, 9765, 10140],
+    extras: [593, 719, 5253, 5262, 5278, 9384, 9407, 9409, 9578, 9593, 9632, 9692, 9900, 15359]
+  },
+  IT3: {
+    fonte: 'https://img.legaseriea.it/vimages/689a0cf1/TABELLONE_COPPA%20ITALIA_2025-26.pdf',
+    ids: [],
+    extras: [516, 1584, 1709, 9539] // Ternana, Vicenza, Rimini e Audace Cerignola
+  },
+  FR3: {
+    fonte: 'https://www.fff.fr/article/15160-les-decisions-du-belfa-du-18-aout-2025.html',
+    ids: [89, 103, 105, 107, 115, 430, 431, 1300, 1302, 3131, 3221, 9238, 9930],
+    extras: [88, 3069, 3179, 3229]
+  },
+  PO3: {
+    fonte: 'https://pt.wikipedia.org/wiki/Liga_3_de_2025%E2%80%9326',
+    ids: [236, 237, 239, 246, 809, 4718, 4725, 4733, 4792, 4801, 4872, 6367, 6369, 17692],
+    extras: [232, 245, 4726, 4762, 4778, 22089]
   }
 };
 // Listas da API (2024/25) em que se procuram os clubes de uma composição: 1ª e 2ª divisão juntas; da 3ª para baixo, a de cima, a própria e a de baixo (#577)
-function listasDe(liga) {
-  if (!COMPOSICOES[liga]) return [liga];
+function listasDe(liga, composicoes) {
+  if (LIGAS[liga].listas) return LIGAS[liga].listas;
+  if (!composicoes[liga]) return [liga];
   const pais = liga.slice(0, 2), n = Number(liga.slice(2));
   return (n <= 2 ? [1, 2] : [n - 1, n, n + 1]).map(d => pais + d).filter(id => LIGAS[id]);
 }
@@ -151,7 +181,7 @@ function listarTimes(raw, ligas) {
   return [...times.values()];
 }
 
-async function coletar(raw, ligas, { baixar, chave, esperar, informar, hoje, salvarRaw }) {
+async function coletar(raw, ligas, { baixar, chave, esperar, informar, hoje, salvarRaw, composicoes }) {
   async function api(path) {
     const res = await baixar(API + path, {
       headers: { 'x-apisports-key': chave }, signal: AbortSignal.timeout(30000)
@@ -178,30 +208,42 @@ async function coletar(raw, ligas, { baixar, chave, esperar, informar, hoje, sal
     return api(path);
   }
 
-  const listas = [...new Set(ligas.flatMap(listasDe))];
+  const listasDaLiga = liga => listasDe(liga, composicoes);
+  const listas = [...new Set(ligas.flatMap(listasDaLiga))];
   for (const liga of listas) {
     if (raw.times[liga] || pedidos >= orcamento) continue;
     informar(`Consultando clubes de ${liga} (${TEMPORADA_API})…`);
-    const dados = await pedir(`/teams?league=${LIGAS[liga].api}&season=${TEMPORADA_API}`);
-    if (!Array.isArray(dados.response) || !dados.response.length ||
-        dados.response.some(({ team }) => !idApi(team?.id) || !team.name)) {
-      throw new Error(`Lista de clubes inválida ou vazia em ${liga}.`);
+    const apis = [LIGAS[liga].api].flat(), grupos = [];
+    for (const id of apis) {
+      const chave = apis.length === 1 ? liga : `${liga}-${id}`;
+      if (!raw.times[chave] && pedidos < orcamento) {
+        const dados = await pedir(`/teams?league=${id}&season=${TEMPORADA_API}`);
+        if (!Array.isArray(dados.response) || !dados.response.length ||
+            dados.response.some(({ team }) => !idApi(team?.id) || !team.name)) {
+          throw new Error(`Lista de clubes inválida ou vazia em ${liga} (${id}).`);
+        }
+        raw.times[chave] = dados;
+        salvarRaw();
+      }
+      if (raw.times[chave]) grupos.push(raw.times[chave]);
     }
-    raw.times[liga] = dados;
-    salvarRaw();
+    if (apis.length > 1 && grupos.length === apis.length) {
+      raw.times[liga] = { response: grupos.flatMap(g => g.response) };
+      salvarRaw();
+    }
   }
 
   // #577: quem está numa composição pedida não entra de novo pela estimativa (Leicester na lista da Premier League de 2024/25)
-  const compostos = new Set(ligas.filter(id => COMPOSICOES[id]).flatMap(id => [...COMPOSICOES[id].ids, ...(COMPOSICOES[id].extras || [])]));
-  const times = listarTimes(raw, ligas.filter(liga => !COMPOSICOES[liga])).filter(({ team }) => !compostos.has(team.id));
+  const compostos = new Set(ligas.filter(id => composicoes[id]).flatMap(id => [...composicoes[id].ids, ...(composicoes[id].extras || [])]));
+  const times = listarTimes(raw, ligas.filter(liga => !composicoes[liga])).filter(({ team }) => !compostos.has(team.id));
   const timesBase = new Map(listarTimes(raw, listas).map(({ team }) => [team.id, team]));
   raw.timesExtras ??= {};
   const timesExtras = new Map(Object.values(raw.timesExtras).map(team => [team.id, team]));
   let faltamBuscas = 0;
   let faltamClubes = 0;
-  for (const liga of ligas.filter(id => COMPOSICOES[id])) {
-    const { ids, extras = [] } = COMPOSICOES[liga];
-    const temListas = listasDe(liga).every(id => raw.times[id]);
+  for (const liga of ligas.filter(id => composicoes[id])) {
+    const { ids, extras = [] } = composicoes[liga];
+    const temListas = listasDaLiga(liga).every(id => raw.times[id]);
     const clubes = ids.map(id => timesBase.get(id)).filter(Boolean);
     if (temListas && clubes.length !== ids.length) {
       throw new Error(`Clubes de ${liga} ausentes nas listas da API: ${ids.filter(id => !timesBase.has(id)).join(', ')}.`);
@@ -234,7 +276,7 @@ async function coletar(raw, ligas, { baixar, chave, esperar, informar, hoje, sal
   }
 
   const naoListadas = listas.filter(liga => !raw.times[liga]);
-  const clubesEmListasPendentes = naoListadas.filter(liga => !COMPOSICOES[liga])
+  const clubesEmListasPendentes = naoListadas.filter(liga => !composicoes[liga])
     .reduce((n, liga) => n + LIGAS[liga].clubes, 0);
   const faltam = times.filter(({ team }) => !raw.elencos[team.id]).length +
     faltamBuscas + faltamClubes + naoListadas.length + clubesEmListasPendentes;
@@ -379,7 +421,7 @@ export function posicoesReais(dados, jogadoresTm, ajustes = {}, data = '2025-09-
   return { casados, total };
 }
 
-function montarClubes(raw, times, clubesTm, jogadoresTm, ajustes, informar) {
+function montarClubes(raw, times, clubesTm, jogadoresTm, ajustes, informar, composicoes) {
   const casamentos = casarClubes(times, clubesTm.map(c => ({ ...c, tokens: nomeClube(c.name) })), ajustes.clubes || {}, informar);
   const porId = new Map(jogadoresTm.map(j => [j.player_id, j]));
   const porClube = new Map(), porSobrenome = new Map();
@@ -400,7 +442,7 @@ function montarClubes(raw, times, clubesTm, jogadoresTm, ajustes, informar) {
     const primeira = `${origem.slice(0, 2)}1`;
     const noTopo = tm?.domestic_competition_id === primeira && Number(tm.last_season) === TEMPORADA_TM;
     const ligaEstimativa = noTopo ? primeira : `${origem.slice(0, 2)}2`;
-    const liga = COMPOSICOES[origem] ? origem : ligaEstimativa;
+    const liga = composicoes[origem] ? origem : ligaEstimativa;
     if (liga !== origem) informar(`Composição 2025/26: ${team.name} (${origem} → ${liga}).`);
     const id = `e${team.id}`;
     const data = raw.datasElencos[team.id];
@@ -486,8 +528,9 @@ async function baixarEscudos(times, raiz, baixar, informar) {
 }
 
 export async function importarEuropa({ ligas, chave, raiz = '.', baixar = fetch, esperar = dormir, informar = console.log,
-  hoje = () => new Date().toISOString().slice(0, 10) }) {
+  hoje = () => new Date().toISOString().slice(0, 10), composicoes = COMPOSICOES }) {
   const codigos = [...new Set(ligas.map(id => id.trim().toUpperCase()))];
+  if (codigos.includes('ES3') && !codigos.includes('ES2')) codigos.unshift('ES2');
   if (!codigos.length || codigos.some(id => !Object.hasOwn(LIGAS, id))) {
     throw new Error(`Use --ligas=${PADRAO} ou escolha entre ${Object.keys(LIGAS).join(', ')}.`);
   }
@@ -497,17 +540,17 @@ export async function importarEuropa({ ligas, chave, raiz = '.', baixar = fetch,
   const cache = join(dir, 'europa-2025-raw.json');
   const raw = lerJson(cache, { times: {}, elencos: {}, datasElencos: {} });
   const { times, pedidos, faltam } = await coletar(raw, codigos, {
-    baixar, chave, esperar, informar, hoje, salvarRaw: () => salvar(cache, JSON.stringify(raw))
+    baixar, chave, esperar, informar, hoje, composicoes, salvarRaw: () => salvar(cache, JSON.stringify(raw))
   });
   if (faltam) return { pedidos, faltam };
 
   const [clubesTm, jogadoresTm] = await Promise.all(['clubs', 'players'].map(nome => carregarDataset(nome, dir, baixar)));
   const ajustes = lerJson(join(dir, 'europa-casamentos.json'), {});
-  const { clubs: importados, casamentos } = montarClubes(raw, times, clubesTm, jogadoresTm, ajustes, informar);
+  const { clubs: importados, casamentos } = montarClubes(raw, times, clubesTm, jogadoresTm, ajustes, informar, composicoes);
   let clubesSemPar = 0;
   for (const pais of new Set(codigos.map(id => id.slice(0, 2)))) {
     const primeira = `${pais}1`;
-    if (COMPOSICOES[primeira]) continue;
+    if (composicoes[primeira]) continue;
     const topo = clubesTm.filter(c => c.domestic_competition_id === primeira && Number(c.last_season) === TEMPORADA_TM);
     if (!topo.length) throw new Error(`Transfermarkt sem clubes de ${primeira} em 2025/26.`);
     if (codigos.includes(primeira) && codigos.includes(`${pais}2`)) {
@@ -522,7 +565,7 @@ export async function importarEuropa({ ligas, chave, raiz = '.', baixar = fetch,
   const anterior = lerJson(saida, { ligas: [], clubs: [] });
   const ids = new Set(importados.map(c => c.id));
   const jogadoresNovos = new Set(importados.flatMap(c => c.players.map(p => p.id)));
-  const ligasVerificadas = codigos.filter(liga => COMPOSICOES[liga]);
+  const ligasVerificadas = codigos.filter(liga => composicoes[liga]);
   const clubesAnteriores = anterior.clubs.filter(c => !ids.has(c.id) && !ligasVerificadas.includes(c.liga)).map(c => {
     const players = c.players.filter(p => {
       if (!jogadoresNovos.has(p.id)) return true;
@@ -539,8 +582,9 @@ export async function importarEuropa({ ligas, chave, raiz = '.', baixar = fetch,
   const elencosInvalidos = clubs.filter(c => {
     const temGoleiro = c.players.some(p => p.pd === 'GOL');
     if (!temGoleiro) informar(`Elenco sem goleiro: ${c.id} ${c.name}.`);
-    if (c.players.length < 18) informar(`Elenco com menos de 18 jogadores: ${c.id} ${c.name} (${c.players.length}).`);
-    return !temGoleiro || c.players.length < 18;
+    const minimo = LIGAS[c.liga].listas ? 11 : 18;
+    if (c.players.length < minimo) informar(`Elenco com menos de ${minimo} jogadores: ${c.id} ${c.name} (${c.players.length}).`);
+    return !temGoleiro || c.players.length < minimo;
   }).length;
   avisarColisoes(clubs, dir, informar);
 
@@ -548,7 +592,7 @@ export async function importarEuropa({ ligas, chave, raiz = '.', baixar = fetch,
   const ligasSaida = Object.entries(LIGAS).filter(([id]) => presentes.has(id)).map(([id, { nome, pais }]) => (
     { id, nome, pais, divisao: Number(id.at(-1)) }
   ));
-  const fontesOficiais = ligasSaida.filter(liga => COMPOSICOES[liga.id]).map(liga => `${liga.nome} (${COMPOSICOES[liga.id].fonte})`);
+  const fontesOficiais = ligasSaida.filter(liga => composicoes[liga.id]).map(liga => `${liga.nome} (${composicoes[liga.id].fonte})`);
   const composicao = fontesOficiais.length
     ? `Os calendários oficiais de 2025/26 definem os clubes de ${fontesOficiais.join(', ')}. Para as demais ligas, vale o critério original. ${FONTES.composicao}`
     : FONTES.composicao;

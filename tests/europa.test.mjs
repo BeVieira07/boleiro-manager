@@ -44,7 +44,7 @@ function ambiente(t) {
   const raiz = mkdtempSync(join(tmpdir(), 'boleiro-europa-'));
   t.after(() => rmSync(raiz, { recursive: true, force: true }));
   const chamadas = [], pausas = [], avisos = [];
-  const opcoes = { raiz, ligas: ['ES1', 'ES2'], chave: 'fixture', hoje: () => '2026-06-30',
+  const opcoes = { raiz, ligas: ['ES1', 'ES2'], chave: 'fixture', composicoes: {}, hoje: () => '2026-06-30',
     esperar: async ms => pausas.push(ms), informar: msg => avisos.push(msg) };
   async function baixar(url, { headers }) {
     const { hostname, pathname, search } = new URL(url);
@@ -173,9 +173,18 @@ test('Ligue 2 usa os clubes do calendário oficial e retoma a busca de promovido
   assert.equal(existsSync(join(dir, 'europa-2025.json')), false);
 });
 
-test('elencos europeus publicados têm ids válidos, posições do jogo, goleiro e pelo menos 18 jogadores', {
+test('elencos europeus publicados têm ids válidos, posições do jogo, goleiro e jogadores suficientes', {
   skip: !existsSync(arquivoReal) && 'elencos reais ainda não importados'
-}, () => validarFormato(JSON.parse(readFileSync(arquivoReal)), 18));
+}, () => {
+  const dados = JSON.parse(readFileSync(arquivoReal));
+  validarFormato(dados, 11);
+  assert.ok(dados.clubs.filter(c => !['ES3', 'IT3', 'FR3', 'PO3'].includes(c.liga)).every(c => c.players.length >= 18));
+  for (const [liga, total] of [['ES3',40], ['IT3',4], ['FR3',17], ['PO3',20]]) {
+    const clubes = dados.clubs.filter(c => c.liga === liga);
+    assert.equal(clubes.length, total, liga);
+    for (const c of clubes) assert.ok(readFileSync(new URL(`../${c.logo}`, import.meta.url)).subarray(0,8).equals(png.subarray(0,8)), c.logo);
+  }
+});
 
 test('Itália e França publicam os 76 clubes dos calendários de 2025/26 com escudos PNG', () => {
   const { clubs, fontes } = JSON.parse(readFileSync(arquivoReal));
